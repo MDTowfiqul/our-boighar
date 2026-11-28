@@ -1,0 +1,34 @@
+# Mirror the day's Our Boighar Facebook posts to Telegram.
+#
+# HOW TO INSTALL (workflow files cannot be pushed via the API — 403):
+# create this file through the GitHub web UI at
+#   .github/workflows/daily-posts.yml
+# in the our-boighar repo, and put announce-daily-posts.py (same folder
+# here) at scripts/announce-daily-posts.py in the repo.
+# Reuses the existing repo secrets TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+# and TELEGRAM_TOPIC_ID — no new secret needed.
+#
+# Trigger: the daily poster cron commits .github/daily-plan.json (produced
+# by poster.py pick) to main; this workflow posts each item in it to the
+# Our Boighar Telegram topic. The new-books announcer only watches
+# _books/**, so this file does not trigger it.
+
+name: Mirror daily posts to Telegram
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/daily-plan.json'
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post the day's picks to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_TOPIC_ID: ${{ secrets.TELEGRAM_TOPIC_ID }}
+        run: python3 scripts/announce-daily-posts.py .github/daily-plan.json
