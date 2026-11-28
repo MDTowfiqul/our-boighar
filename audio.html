@@ -4,224 +4,936 @@ title: "অডিও"
 description: "Our Boighar অডিও — ইসলামিক বক্তৃতা, কুরআন তিলাওয়াত, নাশিদ আর অডিওবুক।"
 permalink: /audio/
 ---
+<link rel="stylesheet" href="{{ '/assets/css/audio-player.css' | relative_url }}">
+<style>
+  .a-cover{width:56px;height:56px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#17222d;color:#e8ecef;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px}
+  .a-cover>*{width:100%;height:100%}
+  .a-cover img{object-fit:cover;display:block}
+  .a-cover-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .a-cover-sm{width:40px;height:40px;font-size:16px;border-radius:10px}
+  .a-chev{transition:transform .2s ease}
+  .a-chev.open{transform:rotate(180deg)}
+</style>
 <main class="max-w-4xl mx-auto px-3 sm:px-4 mt-6">
-  <!-- DESIGN SAMPLE NOTICE: the audio system is not live yet. Everything
-       below is sample content showing the design — no playable tracks,
-       durations or progress exist yet. -->
-  <div class="ob-card p-4 sm:p-5 flex items-start gap-3" style="border-color:var(--gold)">
-    <svg class="ob-ic ob-ic-lg gold-text mt-0.5" aria-hidden="true"><use href="#ob-ic-info"/></svg>
-    <div>
-      <p class="font-bold text-sm sm:text-base" data-bn="এটি অডিও পাতার ডিজাইন নমুনা" data-en="This is a design sample of the audio page">এটি অডিও পাতার ডিজাইন নমুনা</p>
-      <p class="text-sm leading-relaxed mt-1" style="color:var(--muted)" data-bn="অডিও ব্যবস্থা এখনও চালু হয়নি — নিচের ট্র্যাক, সময় আর অগ্রগতি নমুনা মাত্র, আসল তথ্য নয়। এখানে শুধু ইসলামিক অডিও থাকবে — লাইভ রেডিও বা নাটক নয়।" data-en="The audio system is not live yet — the tracks, times and progress below are samples only, not real data. Only Islamic audio will live here — no live radio or drama.">অডিও ব্যবস্থা এখনও চালু হয়নি — নিচের ট্র্যাক, সময় আর অগ্রগতি নমুনা মাত্র, আসল তথ্য নয়। এখানে শুধু ইসলামিক অডিও থাকবে — লাইভ রেডিও বা নাটক নয়।</p>
-    </div>
-  </div>
-
   <!-- PAGE HEADER -->
   <header class="mt-6">
     <p class="ob-eyebrow" data-bn="শুনুন" data-en="Listen">শুনুন</p>
     <h1 class="serif text-2xl sm:text-3xl font-semibold mt-1 flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-music"/></svg><span data-bn="ইসলামিক অডিও" data-en="Islamic audio">ইসলামিক অডিও</span></h1>
     <p class="text-sm mt-1" style="color:var(--muted)" data-bn="কুরআন তিলাওয়াত, বক্তৃতা, নাশিদ আর অডিওবুক — যেখানে থেমেছিলেন, সেখান থেকেই শুনুন।" data-en="Qur'an recitation, lectures, nasheed and audiobooks — pick up right where you left off.">কুরআন তিলাওয়াত, বক্তৃতা, নাশিদ আর অডিওবুক — যেখানে থেমেছিলেন, সেখান থেকেই শুনুন।</p>
+    <p id="a-counts" class="text-sm font-bold mt-2" style="color:var(--muted)"><span data-bn="লোড হচ্ছে…" data-en="Loading…">লোড হচ্ছে…</span></p>
   </header>
 
-  <!-- SEARCH (filters the sample tracks below) -->
+  <!-- LANGUAGE PILLS (rendered from the data: only languages present) -->
+  <section class="mt-5" aria-labelledby="a-langs-h">
+    <h2 id="a-langs-h" class="sr-only" data-bn="ভাষা" data-en="Language">ভাষা</h2>
+    <div id="a-langs" class="flex flex-wrap gap-2">
+      <p class="text-sm" style="color:var(--muted)" data-bn="লোড হচ্ছে…" data-en="Loading…">লোড হচ্ছে…</p>
+    </div>
+  </section>
+
+  <!-- COLLECTION TABS (rendered from the data, with real counts) -->
+  <section class="mt-5" aria-labelledby="a-tabs-h">
+    <h2 id="a-tabs-h" class="sr-only" data-bn="কালেকশন" data-en="Collections">কালেকশন</h2>
+    <div id="a-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Audio collections">
+      <p class="text-sm" style="color:var(--muted)" data-bn="লোড হচ্ছে…" data-en="Loading…">লোড হচ্ছে…</p>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
   <div class="mt-5 flex items-center rounded-2xl p-1.5 gap-1 max-w-2xl" style="background:var(--surface);border:1px solid var(--line)">
     <span class="pl-2.5" style="color:var(--muted)">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
+      <svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-search"/></svg>
     </span>
     <label for="a-search" class="sr-only" data-bn="অডিও খুঁজুন" data-en="Search audio">অডিও খুঁজুন</label>
     <input id="a-search" type="search" class="flex-1 px-2 py-2.5 bg-transparent text-base min-w-0" placeholder="অডিও খুঁজুন..." data-bn-ph="অডিও খুঁজুন..." data-en-ph="Search audio...">
   </div>
 
-  <!-- RESUME WHERE YOU LEFT OFF (sample) -->
-  <section class="mt-6" aria-labelledby="a-resume-h">
-    <h2 id="a-resume-h" class="serif text-xl font-semibold" data-bn="যেখানে থেমেছিলেন" data-en="Where you left off">যেখানে থেমেছিলেন</h2>
-    <div class="ob-card relative p-4 sm:p-5 mt-3">
-      <span class="ob-bookmark-tab" aria-hidden="true"></span>
-      <div class="flex items-start gap-3">
-        <span class="ob-chip-ic accent-soft-bg"><svg class="ob-ic ob-ic-lg accent-text" aria-hidden="true"><use href="#ob-ic-book-open"/></svg></span>
-        <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold" style="color:var(--muted)"><span class="px-2 py-0.5 rounded-full" style="background:var(--gold-soft);color:var(--gold)" data-bn="নমুনা" data-en="Sample">নমুনা</span> <span data-bn="অডিওবুক" data-en="Audiobook">অডিওবুক</span></p>
-          <h3 class="font-bold mt-1 leading-snug">নমুনা অডিওবুক — সীরাতে নববী, পর্ব ১</h3>
-          <p class="text-sm mt-0.5" style="color:var(--muted)" data-bn="নমুনা পাঠক · মোট ৪৫ মিনিট (নমুনা)" data-en="Sample narrator · 45 min total (sample)">নমুনা পাঠক · মোট ৪৫ মিনিট (নমুনা)</p>
-          <div class="mt-3 h-2 rounded-full overflow-hidden" style="background:var(--line)" role="img" aria-label="Sample progress: 40 percent">
-            <div class="h-full accent-bg rounded-full" style="width:40%"></div>
-          </div>
-          <p class="text-xs mt-1.5" style="color:var(--muted)" data-bn="নমুনা অগ্রগতি: ৪০% শোনা হয়েছে" data-en="Sample progress: 40% listened">নমুনা অগ্রগতি: ৪০% শোনা হয়েছে</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2 mt-4">
-        <button type="button" disabled class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-play"/></svg><span data-bn="শুনতে থাকুন" data-en="Continue listening">শুনতে থাকুন</span></button>
-        <button type="button" disabled class="font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" style="background:var(--surface);border:1px solid var(--line)" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-download"/></svg><span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></button>
-      </div>
-      <p class="text-xs mt-3" style="color:var(--muted)" data-bn="চালু হলে এখানে আপনার শেষ শোনা অডিওটি দেখা যাবে, আর অফলাইনে শোনার জন্য ডাউনলোড করা যাবে।" data-en="Once live, your last-listened audio will appear here, with download for offline listening.">চালু হলে এখানে আপনার শেষ শোনা অডিওটি দেখা যাবে, আর অফলাইনে শোনার জন্য ডাউনলোড করা যাবে।</p>
-    </div>
-  </section>
-
-  <!-- CATEGORY TABS -->
-  <section class="mt-7" aria-labelledby="a-cats-h">
-    <h2 id="a-cats-h" class="sr-only" data-bn="অডিওর ধরন" data-en="Audio types">অডিওর ধরন</h2>
-    <div id="a-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Audio categories">
-      <button type="button" role="tab" aria-selected="true" data-a-tab="all" class="a-tab on rounded-full px-4 py-2 text-sm font-bold transition accent-bg text-white" data-bn="সব অডিও" data-en="All audio">সব অডিও</button>
-      <button type="button" role="tab" aria-selected="false" data-a-tab="tilawat" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="কুরআন তিলাওয়াত" data-en="Qur'an recitation">কুরআন তিলাওয়াত</button>
-      <button type="button" role="tab" aria-selected="false" data-a-tab="lecture" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="বক্তৃতা" data-en="Lectures">বক্তৃতা</button>
-      <button type="button" role="tab" aria-selected="false" data-a-tab="nasheed" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="নাশিদ" data-en="Nasheed">নাশিদ</button>
-      <button type="button" role="tab" aria-selected="false" data-a-tab="audiobook" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="অডিওবুক" data-en="Audiobooks">অডিওবুক</button>
-    </div>
-  </section>
-
-  <!-- FEATURED AUDIO (sample) -->
-  <section class="mt-5" aria-labelledby="a-featured-h">
-    <h2 id="a-featured-h" class="serif text-xl font-semibold" data-bn="বিশেষ অডিও" data-en="Featured audio">বিশেষ অডিও</h2>
-    <article class="ob-card relative p-4 sm:p-5 mt-3">
-      <span class="ob-bookmark-tab" aria-hidden="true"></span>
-      <div class="flex items-start gap-3">
-        <span class="ob-chip-ic accent-soft-bg"><svg class="ob-ic ob-ic-lg accent-text" aria-hidden="true"><use href="#ob-ic-music"/></svg></span>
-        <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold" style="color:var(--muted)"><span class="px-2 py-0.5 rounded-full" style="background:var(--gold-soft);color:var(--gold)" data-bn="নমুনা" data-en="Sample">নমুনা</span> <span data-bn="কুরআন তিলাওয়াত" data-en="Qur'an recitation">কুরআন তিলাওয়াত</span></p>
-          <h3 class="font-bold mt-1 leading-snug">নমুনা তিলাওয়াত — সূরা আল-ফাতিহা</h3>
-          <p class="text-sm mt-0.5" style="color:var(--muted)" data-bn="নমুনা ক্বারী · ২ মিনিট (নমুনা) · উৎস: YouTube (পরিকল্পিত)" data-en="Sample reciter · 2 min (sample) · Source: YouTube (planned)">নমুনা ক্বারী · ২ মিনিট (নমুনা) · উৎস: YouTube (পরিকল্পিত)</p>
-        </div>
-      </div>
-      <div class="flex flex-wrap gap-2 mt-4">
-        <button type="button" disabled class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-play"/></svg><span data-bn="শুনুন" data-en="Listen">শুনুন</span></button>
-        <button type="button" disabled class="font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" style="background:var(--surface);border:1px solid var(--line)" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-download"/></svg><span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></button>
-      </div>
-    </article>
-  </section>
-
-  <!-- TRACK LISTS (sample) -->
-  <section class="mt-7" aria-labelledby="a-list-h">
+  <!-- SPEAKER CHIPS (rendered from the data: speakers with 2+ items) -->
+  <section id="a-speakers-sec" class="mt-6 hidden" aria-labelledby="a-speakers-h">
     <div class="flex items-baseline justify-between px-0.5">
-      <h2 id="a-list-h" class="serif text-xl font-semibold" data-bn="অডিও তালিকা" data-en="Audio list">অডিও তালিকা</h2>
-      <span class="text-sm font-bold" style="color:var(--muted)" data-bn="নমুনা তালিকা" data-en="Sample list">নমুনা তালিকা</span>
+      <h2 id="a-speakers-h" class="serif text-lg font-semibold" data-bn="বক্তা" data-en="Speakers">বক্তা</h2>
+      <button id="a-speaker-clear" type="button" class="text-xs font-bold hidden items-center gap-1" style="color:var(--muted)"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-x"/></svg><span data-bn="মুছুন" data-en="Clear">মুছুন</span></button>
     </div>
-    <div id="a-tracks" class="mt-3 space-y-3">
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="tilawat" data-hay="নমুনা তিলাওয়াত সূরা আল-ফাতিহা কুরআন">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা তিলাওয়াত — সূরা আল-ফাতিহা</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">কুরআন তিলাওয়াত · নমুনা ক্বারী · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">২:০০</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="tilawat" data-hay="নমুনা তিলাওয়াত সূরা আল-ইখলাস কুরআন">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা তিলাওয়াত — সূরা আল-ইখলাস</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">কুরআন তিলাওয়াত · নমুনা ক্বারী · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">১:১৫</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="lecture" data-hay="নমুনা বক্তৃতা আকীদা সহজ পরিচয়">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা বক্তৃতা — আকীদার সহজ পরিচয়</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">বক্তৃতা · নমুনা বক্তা · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৩৮:২০</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="lecture" data-hay="নমুনা বক্তৃতা নামাজের গুরুত্ব">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা বক্তৃতা — নামাজের গুরুত্ব</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">বক্তৃতা · নমুনা বক্তা · <span data-bn="উৎস: Google Drive (পরিকল্পিত)" data-en="Source: Google Drive (planned)">উৎস: Google Drive (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৫২:১০</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="nasheed" data-hay="নমুনা নাশিদ হামদ">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা নাশিদ — হামদ</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">নাশিদ · নমুনা শিল্পী · <span data-bn="উৎস: Telegram (পরিকল্পিত)" data-en="Source: Telegram (planned)">উৎস: Telegram (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৪:৩০</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
-      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="audiobook" data-hay="নমুনা অডিওবুক সীরাতে নববী পর্ব ১">
-        <div class="flex items-center gap-3">
-          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
-          <div class="min-w-0 flex-1">
-            <h3 class="font-bold leading-snug">নমুনা অডিওবুক — সীরাতে নববী, পর্ব ১</h3>
-            <p class="text-xs mt-0.5" style="color:var(--muted)">অডিওবুক · নমুনা পাঠক · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
-          </div>
-          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৪৫:০০</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
-        </div>
-      </article>
+    <p class="text-xs mt-1" style="color:var(--muted)" data-bn="দুই বা তার বেশি অডিও আছে এমন বক্তা — চাপলে শুধু তাঁর অডিও দেখাবে।" data-en="Speakers with two or more items — tap one to show only their audio.">দুই বা তার বেশি অডিও আছে এমন বক্তা — চাপলে শুধু তাঁর অডিও দেখাবে।</p>
+    <div id="a-speakers" class="flex flex-wrap gap-2 mt-2"></div>
+  </section>
+
+  <!-- COLLECTION CARDS (rendered from the data) -->
+  <section class="mt-7" aria-labelledby="a-cards-h">
+    <h2 id="a-cards-h" class="serif text-xl font-semibold" data-bn="কালেকশন" data-en="Collections">কালেকশন</h2>
+    <div id="a-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+      <p class="text-sm" style="color:var(--muted)" data-bn="লোড হচ্ছে…" data-en="Loading…">লোড হচ্ছে…</p>
+    </div>
+  </section>
+
+  <!-- RESUME — rendered ONLY when window.OBAudio.resume() returns a saved item -->
+  <section id="a-resume" class="mt-7 hidden" aria-labelledby="a-resume-h">
+    <h2 id="a-resume-h" class="serif text-xl font-semibold" data-bn="যেখানে থেমেছিলেন" data-en="Where you left off">যেখানে থেমেছিলেন</h2>
+    <div id="a-resume-card" class="mt-3"></div>
+  </section>
+
+  <!-- ITEM LIST -->
+  <section id="a-list" class="mt-7" aria-labelledby="a-list-h">
+    <div class="flex items-baseline justify-between gap-2 px-0.5">
+      <h2 id="a-list-h" class="serif text-xl font-semibold" data-bn="অডিও তালিকা" data-en="Audio list">অডিও তালিকা</h2>
+      <span class="flex items-center gap-2">
+        <span id="a-result-count" class="text-sm font-bold" style="color:var(--muted)"></span>
+        <button id="a-clear-all" type="button" class="hidden text-xs font-bold items-center gap-1" style="color:var(--muted)"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-x"/></svg><span data-bn="ফিল্টার মুছুন" data-en="Clear filters">ফিল্টার মুছুন</span></button>
+      </span>
+    </div>
+    <div id="a-items" class="mt-3 space-y-3">
+      <p class="text-sm" style="color:var(--muted)" data-bn="লোড হচ্ছে…" data-en="Loading…">লোড হচ্ছে…</p>
     </div>
     <div id="a-nomatch" class="hidden ob-card text-center py-10 px-4 mt-3">
-      <p class="font-bold" data-bn="এই খোঁজে কোনো নমুনা অডিও মেলেনি।" data-en="No sample audio matches this search.">এই খোঁজে কোনো নমুনা অডিও মেলেনি।</p>
+      <p class="font-bold" data-bn="এই খোঁজে কিছু মেলেনি।" data-en="Nothing matches this search.">এই খোঁজে কিছু মেলেনি।</p>
+      <p class="mt-4"><button id="a-clear-filters" type="button" class="accent-bg text-white font-bold rounded-full px-5 py-2.5" data-bn="ফিল্টার মুছুন" data-en="Clear filters">ফিল্টার মুছুন</button></p>
+    </div>
+    <div id="a-load-error" class="hidden ob-card text-center py-10 px-4 mt-3">
+      <p class="font-bold" data-bn="অডিও তালিকা লোড করা যায়নি — পরে আবার চেষ্টা করুন।" data-en="The audio list could not be loaded — please try again later.">অডিও তালিকা লোড করা যায়নি — পরে আবার চেষ্টা করুন।</p>
     </div>
   </section>
 
-  <!-- HOW AUDIO WILL WORK -->
+  <!-- HOW AUDIO WORKS -->
   <section class="mt-8" aria-labelledby="a-how-h">
-    <h2 id="a-how-h" class="serif text-xl font-semibold" data-bn="অডিও কীভাবে আসবে" data-en="How audio will work">অডিও কীভাবে আসবে</h2>
+    <h2 id="a-how-h" class="serif text-xl font-semibold" data-bn="অডিও কীভাবে কাজ করে" data-en="How audio works">অডিও কীভাবে কাজ করে</h2>
     <div class="ob-card p-4 sm:p-5 mt-3">
       <ul class="space-y-2.5 text-sm leading-relaxed">
-        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="অডিও YouTube, Google Drive আর Telegram থেকে আসবে — কোনো বাড়তি খরচ ছাড়াই।" data-en="Audio will come from YouTube, Google Drive and Telegram — at no extra cost.">অডিও YouTube, Google Drive আর Telegram থেকে আসবে — কোনো বাড়তি খরচ ছাড়াই।</span></li>
-        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শোনার অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত হবে — যেখানে থেমেছিলেন, সেখান থেকেই শুনতে পারবেন।" data-en="Listening progress will be saved on your device — pick up right where you left off.">শোনার অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত হবে — যেখানে থেমেছিলেন, সেখান থেকেই শুনতে পারবেন।</span></li>
-        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="অফলাইনে শোনার জন্য ডাউনলোডের ব্যবস্থা থাকবে।" data-en="Downloads will be available for offline listening.">অফলাইনে শোনার জন্য ডাউনলোডের ব্যবস্থা থাকবে।</span></li>
-        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শুধু ইসলামিক অডিও — কোনো গান, নাটক বা লাইভ রেডিও নয়।" data-en="Islamic audio only — no music, drama or live radio.">শুধু ইসলামিক অডিও — কোনো গান, নাটক বা লাইভ রেডিও নয়।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="YouTube-এর অডিও এই পাতার প্লেয়ারেই বাজে — “শুনুন” চাপলেই চলবে।" data-en="YouTube audio plays right in this page's player — tap “Listen” and it plays.">YouTube-এর অডিও এই পাতার প্লেয়ারেই বাজে — “শুনুন” চাপলেই চলবে।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="YouTube ছাড়া অন্য উৎস — যেমন PDF, প্রবন্ধ বা ডাউনলোড পাতা — নতুন ট্যাবে খোলে।" data-en="Other sources — such as PDFs, articles or download pages — open in a new tab.">YouTube ছাড়া অন্য উৎস — যেমন PDF, প্রবন্ধ বা ডাউনলোড পাতা — নতুন ট্যাবে খোলে।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="MEGA ফোল্ডারের ক্ষেত্রে শুধু ফোল্ডার ID আর চাবি দেখানো হয় — কোনো লিংক বানানো হয় না।" data-en="For MEGA folders only the folder ID and key are shown — no link is made up.">MEGA ফোল্ডারের ক্ষেত্রে শুধু ফোল্ডার ID আর চাবি দেখানো হয় — কোনো লিংক বানানো হয় না।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শোনার অগ্রগতি শুধু আপনার ডিভাইসেই সংরক্ষিত হয় — কোনো অ্যাকাউন্ট লাগে না।" data-en="Listening progress is saved only on your device — no account needed.">শোনার অগ্রগতি শুধু আপনার ডিভাইসেই সংরক্ষিত হয় — কোনো অ্যাকাউন্ট লাগে না।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শুধু ইসলামিক অডিও — কোনো লাইভ রেডিও, গান বা নাটক নয়।" data-en="Islamic audio only — no live radio, music or drama.">শুধু ইসলামিক অডিও — কোনো লাইভ রেডিও, গান বা নাটক নয়।</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- BACK TO BOOKS -->
+  <!-- KEEP READING -->
   <section class="ob-card p-5 sm:p-6 mt-8 text-center">
-    <h2 class="serif text-xl font-semibold" data-bn="অডিও আসার আগ পর্যন্ত" data-en="Until the audio arrives">অডিও আসার আগ পর্যন্ত</h2>
-    <p class="text-sm mt-2 leading-relaxed" style="color:var(--muted)" data-bn="অডিও চালু না হওয়া পর্যন্ত বই পড়ুন — অডিও এলেই এখানে পাবেন।" data-en="Until the audio is live, keep reading — the audio will appear here when it arrives.">অডিও চালু না হওয়া পর্যন্ত বই পড়ুন — অডিও এলেই এখানে পাবেন।</p>
+    <h2 class="serif text-xl font-semibold" data-bn="আরও পড়ুন" data-en="Keep reading">আরও পড়ুন</h2>
+    <p class="text-sm mt-2 leading-relaxed" style="color:var(--muted)" data-bn="অডিও শোনার ফাঁকে বইও পড়তে পারেন — বইঘরের বইগুলো এখানেই আছে।" data-en="You can also read books between listens — the Boighar's books are right here.">অডিও শোনার ফাঁকে বইও পড়তে পারেন — বইঘরের বইগুলো এখানেই আছে।</p>
     <div class="flex flex-wrap justify-center gap-2 mt-5">
       <a href="{{ '/browse/' | relative_url }}" class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-book-open"/></svg><span data-bn="বই পড়ুন" data-en="Read books">বই পড়ুন</span></a>
       <a href="{{ '/forum/' | relative_url }}" class="font-bold rounded-full px-5 py-2.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="ফোরাম দেখুন" data-en="See the forum">ফোরাম দেখুন</a>
     </div>
   </section>
-</main>
 
+  <div id="ob-audio-mini"></div>
+  <div id="ob-audio-full"></div>
+  <script src="{{ '/assets/js/audio-player.js' | relative_url }}"></script>
 <script>
 (function(){
-  var currentTab = 'all';
-  var q = document.getElementById('a-search');
-  function apply(){
-    var needle = q ? q.value.trim().toLowerCase() : '';
-    var shown = 0;
-    document.querySelectorAll('.a-track').forEach(function(row){
-      var catOk = currentTab === 'all' || row.getAttribute('data-a-cat') === currentTab;
-      var hay = (row.getAttribute('data-hay') || '') + ' ' + row.textContent;
-      var qOk = !needle || hay.toLowerCase().indexOf(needle) !== -1;
-      var hit = catOk && qOk;
-      row.style.display = hit ? '' : 'none';
-      if (hit) shown++;
-    });
-    document.getElementById('a-nomatch').classList.toggle('hidden', shown > 0);
+  /* ---------- audio index rendering ----------
+     Data: assets/audio/audio-index.json
+       { generated, collections: [{ id, title_bn, title_en, kind, lang,
+           source, groups?: [{ id, title_bn, title_en, items }],
+           items?: [...] }] }
+     Item: { id, title, speaker|null, lang, type, url|null,
+             mega: { folder, key }|null, note|null, count|null,
+             children: [items], downloads: [{ title, type, url, mega }] }
+     Rules kept here, all from the data, nothing invented:
+     - counts are computed (collections / items incl. children / series);
+     - language pills only for languages present in the data;
+       an item with lang null shows under every language pill;
+     - speaker chips only for speakers with 2+ items in the current scope;
+     - series = an item with children, or with a count (episode count);
+     - a series row shows its episode count from item.count (else the
+       number of listed children) and expands to its children;
+     - YouTube items play in-page via window.OBAudio.openItem;
+       other sources open in a new tab; MEGA is shown as folder ID +
+       key as plain text, never as a link; items with no link are greyed
+       out with no action. When window.OBAudio is absent, a playable
+       item falls back to opening its URL in a new tab. */
+  var JSON_URL = '{{ "/assets/audio/audio-index.json" | relative_url }}';
+  var KIND = {
+    audiobook: ['অডিওবুক', 'Audiobook'],
+    nasheed: ['নাশিদ', 'Nasheed'],
+    lecture: ['বক্তৃতা', 'Lectures'],
+    ramadan: ['রমজান', 'Ramadan'],
+    tilawat: ['তিলাওয়াত', 'Tilawat'],
+    seerah: ['সীরাহ', 'Seerah']
+  };
+  var KIND_ICON = {
+    audiobook: 'book', nasheed: 'music', lecture: 'message',
+    ramadan: 'calendar', tilawat: 'book-open', seerah: 'book-open'
+  };
+  var LANGS = [['bn', 'বাংলা'], ['en', 'English'], ['ar', 'العربية']];
+  var TYPE_BADGE = {
+    youtube: 'YouTube', youtube_playlist: 'YouTube', youtube_channel: 'YouTube',
+    link: ['লিংক', 'Link'], pdf: 'PDF', article: ['প্রবন্ধ', 'Article'],
+    download: ['ডাউনলোড', 'Download'], mega: 'MEGA', nolink: ['লিংক নেই', 'No link']
+  };
+  var PLAYABLE = ['youtube', 'youtube_playlist'];
+  var EXTERNAL = ['youtube_channel', 'link', 'pdf', 'article', 'download'];
+  var state = { data: null, collection: 'all', lang: null, speaker: null, q: '', expanded: {} };
+
+  function byId(id){ return document.getElementById(id); }
+  function lang(){ return window.__obLang === 'en' ? 'en' : 'bn'; }
+  function t(bn, en){ return lang() === 'en' ? en : bn; }
+  function digits(n){
+    var s = String(n);
+    if (typeof window.__obDigits === 'function'){ try { return window.__obDigits(s); } catch (e) {} }
+    if (lang() === 'en') return s;
+    return s.replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; });
   }
-  document.querySelectorAll('.a-tab').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      currentTab = btn.getAttribute('data-a-tab');
-      document.querySelectorAll('.a-tab').forEach(function(b){
-        var on = b === btn;
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.classList.toggle('on', on);
-        b.classList.toggle('accent-bg', on);
-        b.classList.toggle('text-white', on);
+  function paintDigits(){ if (typeof window.__obPaintDigits === 'function'){ try { window.__obPaintDigits(); } catch (e) {} } }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function svgIcon(name, svgCls, wrapCls){
+    var wrap = el('span', wrapCls);
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', svgCls);
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#ob-ic-' + name);
+    svg.appendChild(use);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+  function isHttp(u){ return typeof u === 'string' && (u.indexOf('http://') === 0 || u.indexOf('https://') === 0); }
+  function fmtTime(sec){
+    var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return digits(m + ':' + (s < 10 ? '0' : '') + s);
+  }
+
+  /* ---------- data helpers ---------- */
+  function childrenOf(item){ return Array.isArray(item.children) ? item.children : []; }
+  function isSeries(item){
+    return childrenOf(item).length > 0 || (typeof item.count === 'number' && item.count > 0);
+  }
+  function itemsOf(col){ return Array.isArray(col.items) ? col.items : []; }
+  function groupsOf(col){ return Array.isArray(col.groups) ? col.groups : null; }
+  function collectionById(id){
+    var cols = state.data ? state.data.collections || [] : [];
+    for (var i = 0; i < cols.length; i++) if (cols[i].id === id) return cols[i];
+    return null;
+  }
+  function colTitle(c){ return lang() === 'en' ? (c.title_en || c.title_bn || c.id) : (c.title_bn || c.title_en || c.id); }
+  function groupTitle(g){ return lang() === 'en' ? (g.title_en || g.title_bn || g.id) : (g.title_bn || g.title_en || g.id); }
+  function kindLabel(kind){
+    var k = KIND[kind];
+    return k ? t(k[0], k[1]) : (kind || '');
+  }
+  function typeBadge(type){
+    var b = TYPE_BADGE[type];
+    if (b === undefined) return type || '';
+    return Array.isArray(b) ? t(b[0], b[1]) : b;
+  }
+  /* Flatten one collection into entries, keeping group + parent links so
+     a child can find its series and a series can find its children. */
+  function flatten(col){
+    var out = [];
+    function walk(list, group, parentEntry){
+      (list || []).forEach(function(it){
+        if (!it || typeof it !== 'object') return;
+        var e = { item: it, collection: col, group: group || null,
+                  parent: parentEntry ? parentEntry.item : null,
+                  parentEntry: parentEntry || null, kidEntries: [] };
+        if (parentEntry) parentEntry.kidEntries.push(e);
+        out.push(e);
+        walk(childrenOf(it), group, e);
       });
-      apply();
+    }
+    var g = groupsOf(col);
+    if (g){
+      g.forEach(function(gr){ walk(Array.isArray(gr.items) ? gr.items : [], gr, null); });
+    } else {
+      walk(itemsOf(col), null, null);
+    }
+    return out;
+  }
+  function allEntries(){
+    var out = [];
+    (state.data.collections || []).forEach(function(c){ out = out.concat(flatten(c)); });
+    return out;
+  }
+  function scopeEntries(){
+    if (state.collection === 'all') return allEntries();
+    var c = collectionById(state.collection);
+    return c ? flatten(c) : [];
+  }
+  function findItemById(id){
+    var found = null;
+    allEntries().forEach(function(e){ if (!found && String(e.item.id) === id) found = e; });
+    return found;
+  }
+
+  /* ---------- filters ---------- */
+  function langOk(item){ return !state.lang || !item.lang || item.lang === state.lang; }
+  function qOk(item){
+    if (!state.q) return true;
+    var hay = ((item.title || '') + ' ' + (item.speaker || '')).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+  function spkOk(item){ return !state.speaker || item.speaker === state.speaker; }
+  function matchEntry(e){ return langOk(e.item) && qOk(e.item) && spkOk(e.item); }
+  function ancestorMatch(e){
+    var a = e.parentEntry;
+    while (a){ if (matchEntry(a)) return true; a = a.parentEntry; }
+    return false;
+  }
+  function visibleEntry(e){ return matchEntry(e) || ancestorMatch(e); }
+  function hasVisibleDescendant(item){
+    var kids = childrenOf(item);
+    for (var i = 0; i < kids.length; i++){
+      if (langOk(kids[i]) || hasVisibleDescendant(kids[i])) return true;
+    }
+    return false;
+  }
+  /* Children shown in the structured view: a child shows when its own
+     language passes the filter, or one of its descendants does. */
+  function visibleChildren(e){
+    return e.kidEntries.filter(function(ce){
+      return langOk(ce.item) || hasVisibleDescendant(ce.item);
     });
+  }
+
+  /* ---------- player + cover (Worker 3's window.OBAudio) ---------- */
+  function openPlayable(item, col, pos){
+    if (window.OBAudio && typeof window.OBAudio.openItem === 'function'){
+      try { window.OBAudio.openItem(item, col, pos || 0); return; } catch (e) {}
+    }
+    if (item.url && isHttp(item.url) && typeof window.open === 'function'){
+      window.open(item.url, '_blank', 'noopener');
+    }
+  }
+  function coverNode(item, small){
+    var box = el('div', 'a-cover' + (small ? ' a-cover-sm' : ''));
+    var done = false;
+    try {
+      if (window.OBAudio && typeof window.OBAudio.cover === 'function'){
+        var c = window.OBAudio.cover(item.id, item.title, item.speaker || null);
+        if (c){
+          if (typeof c === 'string'){
+            if (c.charAt(0) === '<'){ box.innerHTML = c; done = true; }
+            else {
+              var img = el('img');
+              img.setAttribute('src', c);
+              img.setAttribute('alt', '');
+              box.appendChild(img);
+              done = true;
+            }
+          } else if (c.nodeType === 1){ box.appendChild(c); done = true; }
+        }
+      }
+    } catch (e) {}
+    if (!done){
+      var init = ((item.title || '').trim().charAt(0)) || '?';
+      box.appendChild(el('span', 'a-cover-fallback', init));
+    }
+    return box;
+  }
+
+  /* ---------- copy (MEGA folder ID + key, plain text) ---------- */
+  function fallbackCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('style', 'position:fixed;opacity:0');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyText(text, btn){
+    var doneLabel = t('কপি হয়েছে', 'Copied');
+    var old = btn.textContent;
+    function done(){
+      btn.textContent = doneLabel;
+      setTimeout(function(){ btn.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  /* ---------- row builders (all data text via textContent) ---------- */
+  function megaBox(mega, title){
+    var box = el('div', 'mt-2 rounded-xl p-2.5 text-xs');
+    box.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+    var h = el('p', 'font-bold flex items-center gap-1.5');
+    h.appendChild(svgIcon('folder', 'ob-ic ob-ic-sm', ''));
+    h.appendChild(document.createTextNode(title ? (title + ' · MEGA folder') : 'MEGA folder'));
+    box.appendChild(h);
+    var f = el('p', 'mt-1');
+    f.appendChild(document.createTextNode(t('ফোল্ডার: ', 'Folder: ')));
+    f.appendChild(el('code', null, String(mega.folder || '')));
+    box.appendChild(f);
+    if (mega.key){
+      var k = el('p', 'mt-0.5');
+      k.appendChild(document.createTextNode(t('চাবি: ', 'Key: ')));
+      k.appendChild(el('code', null, String(mega.key)));
+      box.appendChild(k);
+    }
+    var cp = el('button', 'mt-2 font-bold rounded-full px-3 py-1.5 accent-bg text-white', t('কপি করুন', 'Copy'));
+    cp.type = 'button';
+    cp.addEventListener('click', function(){
+      copyText(String(mega.folder || '') + (mega.key ? ('#' + mega.key) : ''), cp);
+    });
+    box.appendChild(cp);
+    return box;
+  }
+  function downloadsBlock(item){
+    if (!Array.isArray(item.downloads) || !item.downloads.length) return null;
+    var box = el('div', 'mt-2 space-y-1.5');
+    box.appendChild(el('p', 'text-xs font-bold', t('ডাউনলোড', 'Downloads')));
+    item.downloads.forEach(function(d){
+      if (!d || typeof d !== 'object') return;
+      if (d.mega){ box.appendChild(megaBox(d.mega, d.title || null)); }
+      else if (d.url && isHttp(d.url)){
+        var a = el('a', 'inline-flex items-center gap-1.5 text-xs font-bold rounded-full px-3 py-1.5');
+        a.href = d.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+        a.appendChild(svgIcon('download', 'ob-ic ob-ic-sm', ''));
+        a.appendChild(document.createTextNode(d.title || t('ডাউনলোড', 'Download')));
+        box.appendChild(a);
+      }
+      else if (d.title){ box.appendChild(el('p', 'text-xs', d.title)); }
+    });
+    return box;
+  }
+  function makeChevron(key, container, open){
+    var b = el('button', 'w-9 h-9 rounded-full flex items-center justify-center shrink-0', '');
+    b.type = 'button';
+    b.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', t('পর্বগুলো দেখুন', 'Show episodes'));
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ob-ic a-chev' + (open ? ' open' : ''));
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#ob-ic-chevron-down');
+    svg.appendChild(use);
+    b.appendChild(svg);
+    b.addEventListener('click', function(){
+      var nowHidden = container.classList.toggle('hidden');
+      var isOpen = !nowHidden;
+      state.expanded[key] = isOpen;
+      b.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      svg.classList.toggle('open', isOpen);
+    });
+    return b;
+  }
+  function buildRow(e, opts){
+    opts = opts || {};
+    var item = e.item, col = e.collection;
+    var noLink = item.type === 'nolink' ||
+      ((PLAYABLE.indexOf(item.type) !== -1 || EXTERNAL.indexOf(item.type) !== -1) && !item.url);
+    var row = el('div', 'flex items-start gap-3');
+    row.appendChild(coverNode(item, !!opts.small));
+    var body = el('div', 'min-w-0 flex-1');
+    body.appendChild(el('h4', 'font-bold leading-snug', item.title || ''));
+    if (item.speaker){
+      var mp = el('p', 'text-xs mt-0.5', item.speaker);
+      mp.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(mp);
+    }
+    if (opts.parentTitle){
+      var pp = el('p', 'text-xs mt-0.5', t('ধারাবাহিক: ', 'Series: ') + opts.parentTitle);
+      pp.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(pp);
+    }
+    var bl = el('p', 'mt-1.5 flex flex-wrap items-center gap-1.5');
+    var tb = typeBadge(item.type);
+    if (tb){
+      var badge = el('span', 'text-[11px] font-bold px-2 py-0.5 rounded-full', tb);
+      badge.setAttribute('style', 'background:var(--gold-soft);color:var(--gold)');
+      bl.appendChild(badge);
+    }
+    if (isSeries(item)){
+      var n = (typeof item.count === 'number' && item.count > 0) ? item.count : childrenOf(item).length;
+      if (n > 0){
+        var cs = el('span', 'text-xs font-bold', digits(n) + t('টি পর্ব', ' episodes'));
+        cs.setAttribute('style', 'color:var(--muted)');
+        bl.appendChild(cs);
+      }
+    }
+    body.appendChild(bl);
+    if (item.note){
+      var np = el('p', 'text-xs mt-1', item.note);
+      np.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(np);
+    }
+    if (item.type === 'mega'){
+      if (item.mega) body.appendChild(megaBox(item.mega, null));
+      else {
+        var mn = el('p', 'text-xs mt-1', t('লিংক নেই', 'No link'));
+        mn.setAttribute('style', 'color:var(--muted)');
+        body.appendChild(mn);
+      }
+    } else if (noLink){
+      var nn = el('p', 'text-xs mt-1', t('লিংক নেই', 'No link'));
+      nn.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(nn);
+    }
+    row.appendChild(body);
+    var act = el('div', 'flex items-center gap-1.5 shrink-0');
+    if (PLAYABLE.indexOf(item.type) !== -1 && item.url && isHttp(item.url)){
+      var b = el('button', 'accent-bg text-white font-bold rounded-full px-4 py-2 inline-flex items-center gap-1.5 text-sm', '');
+      b.type = 'button';
+      b.appendChild(svgIcon('play', 'ob-ic ob-ic-sm', ''));
+      b.appendChild(document.createTextNode(t('শুনুন', 'Listen')));
+      b.addEventListener('click', function(){ openPlayable(item, col, 0); });
+      act.appendChild(b);
+    } else if (item.type !== 'mega' && item.type !== 'nolink' && item.url && isHttp(item.url)){
+      var a = el('a', 'font-bold rounded-full px-4 py-2 inline-flex items-center gap-1.5 text-sm');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+      a.appendChild(svgIcon('link', 'ob-ic ob-ic-sm', ''));
+      a.appendChild(document.createTextNode(t('খুলুন', 'Open')));
+      act.appendChild(a);
+    }
+    if (opts.chevron) act.appendChild(opts.chevron);
+    if (act.childNodes.length) row.appendChild(act);
+    if (noLink) row.classList.add('opacity-60');
+    return row;
+  }
+  function entryKey(e){ return e.collection.id + ':' + (e.item.id || e.item.title || ''); }
+  function renderChildNode(ce){
+    var wrap = el('div');
+    var key = entryKey(ce);
+    var kids = visibleChildren(ce);
+    var chev = null, container = null, open = false;
+    if (kids.length){
+      open = !!state.expanded[key] || !!state.lang;
+      container = el('div', 'mt-3 ml-4 sm:ml-6 space-y-3 pt-3');
+      container.setAttribute('style', 'border-top:1px solid var(--line)');
+      if (!open) container.classList.add('hidden');
+      kids.forEach(function(k){ container.appendChild(renderChildNode(k)); });
+      chev = makeChevron(key, container, open);
+    }
+    wrap.appendChild(buildRow(ce, { small: true, chevron: chev }));
+    if (container) wrap.appendChild(container);
+    var dl = downloadsBlock(ce.item);
+    if (dl) wrap.appendChild(dl);
+    return wrap;
+  }
+  function renderItemCard(e){
+    var art = el('article', 'ob-card p-4 sm:p-5');
+    var key = entryKey(e);
+    var kids = visibleChildren(e);
+    var chev = null, container = null, open = false;
+    if (kids.length){
+      open = !!state.expanded[key] || !!state.lang;
+      container = el('div', 'mt-3 pt-3 space-y-3');
+      container.setAttribute('style', 'border-top:1px solid var(--line)');
+      if (!open) container.classList.add('hidden');
+      kids.forEach(function(k){ container.appendChild(renderChildNode(k)); });
+      chev = makeChevron(key, container, open);
+    }
+    art.appendChild(buildRow(e, { chevron: chev }));
+    var dl = downloadsBlock(e.item);
+    if (dl) art.appendChild(dl);
+    if (container) art.appendChild(container);
+    return art;
+  }
+  function renderFlatCard(e){
+    var art = el('article', 'ob-card p-4 sm:p-5');
+    art.appendChild(buildRow(e, { parentTitle: e.parent ? e.parent.title : null }));
+    var dl = downloadsBlock(e.item);
+    if (dl) art.appendChild(dl);
+    return art;
+  }
+
+  /* ---------- section renderers ---------- */
+  function renderCounts(){
+    var c = byId('a-counts');
+    if (!c) return;
+    while (c.firstChild) c.removeChild(c.firstChild);
+    if (!state.data){
+      c.appendChild(document.createTextNode(t('লোড হচ্ছে…', 'Loading…')));
+      return;
+    }
+    var cols = state.data.collections || [];
+    var entries = allEntries();
+    var series = entries.filter(function(e){ return isSeries(e.item); }).length;
+    function seg(n, bn, en){
+      var s = el('span');
+      var num = el('span', null, digits(n));
+      num.setAttribute('data-bn-digits', String(n));
+      s.appendChild(num);
+      s.appendChild(document.createTextNode(' ' + t(bn, en)));
+      return s;
+    }
+    c.appendChild(seg(cols.length, 'টি কালেকশন', 'collections'));
+    c.appendChild(document.createTextNode(' · '));
+    c.appendChild(seg(entries.length, 'টি আইটেম', 'items'));
+    c.appendChild(document.createTextNode(' · '));
+    c.appendChild(seg(series, 'টি সিরিজ', 'series'));
+    paintDigits();
+  }
+  function renderLangs(){
+    var wrap = byId('a-langs');
+    if (!wrap) return;
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    if (!state.data){
+      wrap.appendChild(el('p', 'text-sm', t('লোড হচ্ছে…', 'Loading…')));
+      return;
+    }
+    var counts = {};
+    allEntries().forEach(function(e){
+      var l = e.item.lang;
+      if (l === 'bn' || l === 'en' || l === 'ar') counts[l] = (counts[l] || 0) + 1;
+    });
+    LANGS.forEach(function(pair){
+      var code = pair[0], label = pair[1];
+      if (!counts[code]) return;
+      var b = el('button', 'rounded-full px-4 py-2 text-sm font-bold transition', '');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.lang === code ? 'true' : 'false');
+      if (state.lang === code) b.classList.add('accent-bg', 'text-white');
+      else b.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+      b.appendChild(document.createTextNode(label + ' '));
+      var n = el('span', null, digits(counts[code]));
+      n.setAttribute('data-bn-digits', String(counts[code]));
+      b.appendChild(n);
+      b.addEventListener('click', function(){
+        state.lang = (state.lang === code) ? null : code;
+        renderAll();
+      });
+      wrap.appendChild(b);
+    });
+    paintDigits();
+  }
+  function renderTabs(){
+    var wrap = byId('a-tabs');
+    if (!wrap) return;
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    if (!state.data){
+      wrap.appendChild(el('p', 'text-sm', t('লোড হচ্ছে…', 'Loading…')));
+      return;
+    }
+    function tab(id, label, count){
+      var b = el('button', 'rounded-full px-4 py-2 text-sm font-bold transition', '');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      var on = state.collection === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) b.classList.add('accent-bg', 'text-white');
+      else b.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+      b.appendChild(document.createTextNode(label + ' '));
+      var n = el('span', null, digits(count));
+      n.setAttribute('data-bn-digits', String(count));
+      b.appendChild(n);
+      b.addEventListener('click', function(){ setCollection(id); });
+      wrap.appendChild(b);
+    }
+    tab('all', t('সব', 'All'), allEntries().length);
+    state.data.collections.forEach(function(c){ tab(c.id, colTitle(c), flatten(c).length); });
+    paintDigits();
+  }
+  function renderChips(){
+    var sec = byId('a-speakers-sec');
+    if (!sec) return;
+    var wrap = byId('a-speakers');
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    if (!state.data){ sec.classList.add('hidden'); return; }
+    var counts = {};
+    scopeEntries().forEach(function(e){
+      if (!state.lang || langOk(e.item)){
+        var s = e.item.speaker;
+        if (s) counts[s] = (counts[s] || 0) + 1;
+      }
+    });
+    var list = Object.keys(counts).filter(function(s){ return counts[s] >= 2; });
+    if (state.speaker && counts[state.speaker] && list.indexOf(state.speaker) === -1){
+      list.push(state.speaker);
+    }
+    list.sort(function(a, b){ return counts[b] - counts[a] || (a < b ? -1 : 1); });
+    if (!list.length){ sec.classList.add('hidden'); return; }
+    sec.classList.remove('hidden');
+    list.forEach(function(s){
+      var b = el('button', 'rounded-full px-3.5 py-1.5 text-sm font-bold transition', '');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.speaker === s ? 'true' : 'false');
+      if (state.speaker === s) b.classList.add('accent-bg', 'text-white');
+      else b.setAttribute('style', 'background:var(--surface);border:1px solid var(--line)');
+      b.appendChild(document.createTextNode(s + ' '));
+      var n = el('span', null, digits(counts[s]));
+      n.setAttribute('data-bn-digits', String(counts[s]));
+      b.appendChild(n);
+      b.addEventListener('click', function(){
+        state.speaker = (state.speaker === s) ? null : s;
+        renderAll();
+      });
+      wrap.appendChild(b);
+    });
+    var clear = byId('a-speaker-clear');
+    if (clear){
+      clear.classList.toggle('hidden', !state.speaker);
+      clear.classList.toggle('inline-flex', !!state.speaker);
+    }
+    paintDigits();
+  }
+  function renderCards(){
+    var wrap = byId('a-cards');
+    if (!wrap) return;
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    if (!state.data){
+      wrap.appendChild(el('p', 'text-sm', t('লোড হচ্ছে…', 'Loading…')));
+      return;
+    }
+    state.data.collections.forEach(function(col){
+      var entries = flatten(col);
+      var card = el('div', 'ob-card relative p-4 sm:p-5 text-left w-full cursor-pointer');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      if (state.collection === col.id) card.setAttribute('style', 'border-color:var(--gold)');
+      var bm = el('span', 'ob-bookmark-tab');
+      bm.setAttribute('aria-hidden', 'true');
+      card.appendChild(bm);
+      var row = el('div', 'flex items-start gap-3');
+      row.appendChild(svgIcon(KIND_ICON[col.kind] || 'music', 'ob-ic ob-ic-lg accent-text', 'ob-chip-ic accent-soft-bg'));
+      var body = el('div', 'min-w-0 flex-1');
+      body.appendChild(el('h3', 'font-bold leading-snug', colTitle(col)));
+      var meta = el('p', 'text-xs mt-0.5', kindLabel(col.kind) + ' · ' + digits(entries.length) + t('টি আইটেম', ' items'));
+      meta.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(meta);
+      if (col.source){
+        var sp = el('p', 'text-xs mt-0.5', col.source);
+        sp.setAttribute('style', 'color:var(--muted)');
+        body.appendChild(sp);
+      }
+      var seen = {}, shown = 0;
+      entries.forEach(function(e){
+        if (shown >= 3) return;
+        var ti = e.item.title;
+        if (!ti || seen[ti]) return;
+        seen[ti] = 1;
+        shown++;
+        var tp = el('p', 'text-xs mt-1 truncate', ti);
+        tp.setAttribute('style', 'color:var(--muted)');
+        body.appendChild(tp);
+      });
+      row.appendChild(body);
+      card.appendChild(row);
+      function go(){
+        setCollection(col.id);
+        var l = byId('a-list');
+        if (l && l.scrollIntoView) l.scrollIntoView();
+      }
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); }
+      });
+      wrap.appendChild(card);
+    });
+  }
+  function renderStructured(wrap){
+    var cols = state.collection === 'all'
+      ? (state.data.collections || [])
+      : [collectionById(state.collection)].filter(function(c){ return !!c; });
+    cols.forEach(function(col){
+      var entries = flatten(col);
+      var tops = entries.filter(function(e){ return !e.parentEntry; });
+      var visTops = tops.filter(function(e){
+        return langOk(e.item) || hasVisibleDescendant(e.item);
+      });
+      if (!visTops.length) return;
+      if (state.collection === 'all'){
+        wrap.appendChild(el('h3', 'serif text-lg font-semibold mt-5 first:mt-0', colTitle(col)));
+      }
+      var g = groupsOf(col);
+      function addBox(list){
+        var box = el('div', 'space-y-3');
+        list.forEach(function(e){ box.appendChild(renderItemCard(e)); });
+        wrap.appendChild(box);
+      }
+      if (g){
+        g.forEach(function(gr){
+          var gTops = visTops.filter(function(e){ return e.group === gr; });
+          if (!gTops.length) return;
+          var gh = el('h4', 'text-sm font-bold mt-4 mb-2', groupTitle(gr));
+          gh.setAttribute('style', 'color:var(--muted)');
+          wrap.appendChild(gh);
+          addBox(gTops);
+        });
+        var ungrouped = visTops.filter(function(e){ return !e.group; });
+        if (ungrouped.length) addBox(ungrouped);
+      } else {
+        addBox(visTops);
+      }
+    });
+  }
+  function renderList(){
+    var wrap = byId('a-items');
+    if (!wrap) return;
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    var activeFilter = !!(state.q || state.speaker || state.lang);
+    var shown = 0;
+    if (!state.data){
+      wrap.appendChild(el('p', 'text-sm', t('লোড হচ্ছে…', 'Loading…')));
+    } else if (state.q || state.speaker){
+      /* Search / speaker filter: flat list of every matching item.
+         A child matches when it matches itself, or its series does. */
+      var matches = scopeEntries().filter(visibleEntry);
+      matches.forEach(function(e){ wrap.appendChild(renderFlatCard(e)); });
+      shown = matches.length;
+    } else {
+      renderStructured(wrap);
+      shown = activeFilter ? scopeEntries().filter(visibleEntry).length : 0;
+    }
+    var rc = byId('a-result-count');
+    if (rc) rc.textContent = activeFilter ? (digits(shown) + t('টি ফলাফল', ' results')) : '';
+    var ca = byId('a-clear-all');
+    if (ca){
+      ca.classList.toggle('hidden', !activeFilter);
+      ca.classList.toggle('inline-flex', activeFilter);
+    }
+    var nm = byId('a-nomatch');
+    if (nm) nm.classList.toggle('hidden', !(state.data && shown === 0 && activeFilter) && !(state.data && !activeFilter && wrap.childNodes.length === 0));
+    var le = byId('a-load-error');
+    if (le && state.data) le.classList.add('hidden');
+  }
+  function renderResume(){
+    var sec = byId('a-resume');
+    if (!sec) return;
+    var card = byId('a-resume-card');
+    while (card.firstChild) card.removeChild(card.firstChild);
+    var r = null;
+    try {
+      if (window.OBAudio && typeof window.OBAudio.resume === 'function'){ r = window.OBAudio.resume(); }
+    } catch (e) { r = null; }
+    if (!r || typeof r !== 'object'){ sec.classList.add('hidden'); return; }
+    var item = (r.item && typeof r.item === 'object') ? r.item : null;
+    var col = (r.collection && typeof r.collection === 'object') ? r.collection : null;
+    var found = null;
+    if (!item && r.itemId){
+      found = findItemById(String(r.itemId));
+      if (found){ item = found.item; col = col || found.collection; }
+    }
+    if (item && !col){
+      found = findItemById(String(item.id));
+      if (found) col = found.collection;
+    }
+    var title = r.title || (item && item.title) || '';
+    var speaker = r.speaker || (item && item.speaker) || null;
+    var pos = (typeof r.position === 'number') ? r.position
+      : ((typeof r.seconds === 'number') ? r.seconds
+      : ((typeof r.time === 'number') ? r.time : 0));
+    var canOpen = (window.OBAudio && typeof window.OBAudio.openItem === 'function') ||
+      (item && item.url && isHttp(item.url)) || (r.url && isHttp(r.url));
+    if (!title || !canOpen){ sec.classList.add('hidden'); return; }
+    sec.classList.remove('hidden');
+    var box = el('div', 'ob-card relative p-4 sm:p-5');
+    var bm = el('span', 'ob-bookmark-tab');
+    bm.setAttribute('aria-hidden', 'true');
+    box.appendChild(bm);
+    var row = el('div', 'flex items-start gap-3');
+    var tile;
+    if (item){ tile = coverNode(item, false); }
+    else {
+      tile = el('div', 'a-cover');
+      tile.appendChild(el('span', 'a-cover-fallback', (title.trim().charAt(0)) || '?'));
+    }
+    row.appendChild(tile);
+    var body = el('div', 'min-w-0 flex-1');
+    if (col){
+      var cp = el('p', 'text-xs font-bold', colTitle(col));
+      cp.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(cp);
+    }
+    body.appendChild(el('h3', 'font-bold mt-0.5 leading-snug', title));
+    if (speaker){
+      var sp = el('p', 'text-sm mt-0.5', speaker);
+      sp.setAttribute('style', 'color:var(--muted)');
+      body.appendChild(sp);
+    }
+    if (pos > 0){
+      var pl = el('p', 'text-xs mt-1 flex items-center gap-1');
+      pl.setAttribute('style', 'color:var(--muted)');
+      pl.appendChild(svgIcon('clock', 'ob-ic ob-ic-sm', ''));
+      pl.appendChild(document.createTextNode(t('শেষ অবস্থান: ', 'Last position: ') + fmtTime(pos)));
+      body.appendChild(pl);
+    }
+    row.appendChild(body);
+    box.appendChild(row);
+    var btnRow = el('div', 'flex flex-wrap gap-2 mt-4');
+    var btn = el('button', 'accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2', '');
+    btn.type = 'button';
+    btn.appendChild(svgIcon('play', 'ob-ic ob-ic-sm', ''));
+    btn.appendChild(document.createTextNode(t('শুনতে থাকুন', 'Continue listening')));
+    btn.addEventListener('click', function(){
+      if (item && window.OBAudio && typeof window.OBAudio.openItem === 'function'){
+        try { window.OBAudio.openItem(item, col, pos || 0); return; } catch (e) {}
+      }
+      var u = (item && item.url) || r.url;
+      if (u && isHttp(u) && typeof window.open === 'function') window.open(u, '_blank', 'noopener');
+    });
+    btnRow.appendChild(btn);
+    box.appendChild(btnRow);
+    card.appendChild(box);
+  }
+
+  function renderAll(){
+    renderCounts();
+    renderLangs();
+    renderTabs();
+    renderChips();
+    renderCards();
+    renderList();
+    if (state.data) renderResume();
+  }
+  function setCollection(id){
+    state.collection = id;
+    renderAll();
+  }
+  function clearAll(){
+    state.q = '';
+    state.speaker = null;
+    state.lang = null;
+    var si = byId('a-search');
+    if (si) si.value = '';
+    renderAll();
+  }
+
+  var searchInput = byId('a-search');
+  if (searchInput) searchInput.addEventListener('input', function(){
+    state.q = searchInput.value.trim().toLowerCase();
+    renderList();
   });
-  if (q) q.addEventListener('input', apply);
+  var clearAllBtn = byId('a-clear-all');
+  if (clearAllBtn) clearAllBtn.addEventListener('click', clearAll);
+  var clearFiltersBtn = byId('a-clear-filters');
+  if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', clearAll);
+  var speakerClearBtn = byId('a-speaker-clear');
+  if (speakerClearBtn) speakerClearBtn.addEventListener('click', function(){
+    state.speaker = null;
+    renderAll();
+  });
+  if (window.addEventListener) window.addEventListener('ob-lang', function(){
+    if (state.data) renderAll();
+  });
+
+  renderAll();
+  fetch(JSON_URL, { cache: 'no-cache' }).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(d){
+    if (!d || !Array.isArray(d.collections)) throw new Error('bad audio index');
+    state.data = d;
+    renderAll();
+  }).catch(function(){
+    /* Never a blank page or a visible JS error: the load-error box stays
+       visible and the counts line says the list could not be loaded. */
+    var le = byId('a-load-error');
+    if (le) le.classList.remove('hidden');
+    var c = byId('a-counts');
+    if (c){
+      while (c.firstChild) c.removeChild(c.firstChild);
+      c.appendChild(document.createTextNode(t('অডিও তালিকা লোড করা যায়নি।', 'The audio list could not be loaded.')));
+    }
+    var w = byId('a-items');
+    if (w){ while (w.firstChild) w.removeChild(w.firstChild); }
+  });
 })();
 </script>
+</main>
