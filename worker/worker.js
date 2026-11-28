@@ -241,14 +241,14 @@ function rankFor(points) {
 }
 
 // ---------- Telegram forward for reports (fix reports + support) ----------
-// Reports go to the "Issue/Report a Problem" topic (id 39) of the Our Family
+// Reports go to the "সমস্যার কথা জানান" (Report a Problem) topic (id 39) of the Our Family
 // Telegram group via @our_boighar_bot — the same bot/chat the new-book
 // announcements use (TELEGRAM_CHAT_ID / TELEGRAM_TOPIC_ID there).
 // Env overrides: TELEGRAM_REPORT_CHAT_ID, TELEGRAM_REPORT_TOPIC_ID.
 // The defaults are the live group/topic so reports work even before the
 // secrets are set; TELEGRAM_BOT_TOKEN is still required.
 const REPORT_CHAT_ID = '-1004423692844'; // Our Family group (@Our_Family_bd)
-const REPORT_TOPIC_ID = 39;              // "Issue/Report a Problem"
+const REPORT_TOPIC_ID = 39;              // "সমস্যার কথা জানান" (Report a Problem)
 async function forwardReportToTelegram(env, text) {
   if (!env.TELEGRAM_BOT_TOKEN) return;
   try {
