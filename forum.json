@@ -1,0 +1,38 @@
+{
+  "boards": [
+    {
+      "id": "requests",
+      "name_bn": "বইয়ের অনুরোধ",
+      "name_en": "Book requests",
+      "thread_count": 0,
+      "topic_id": 43,
+      "url": "https://t.me/Our_Family_bd/43"
+    },
+    {
+      "id": "reviews",
+      "name_bn": "বইয়ের রিভিউ",
+      "name_en": "Book reviews",
+      "thread_count": 0,
+      "topic_id": 42,
+      "url": "https://t.me/Our_Family_bd/42"
+    },
+    {
+      "id": "dive",
+      "name_bn": "বইয়ে ডুব দিন",
+      "name_en": "Dive into books",
+      "thread_count": 0,
+      "topic_id": 41,
+      "url": "https://t.me/Our_Family_bd/41"
+    },
+    {
+      "id": "reports",
+      "name_bn": "সমস্যার কথা জানান",
+      "name_en": "Report a Problem",
+      "thread_count": 0,
+      "topic_id": 39,
+      "url": "https://t.me/Our_Family_bd/39"
+    }
+  ],
+  "generated_at": "1970-01-01T00:00:00+00:00",
+  "threads": []
+}
