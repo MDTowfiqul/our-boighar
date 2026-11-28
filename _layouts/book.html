@@ -60,7 +60,10 @@ layout: default
           {% elsif page.gumroad %}
           <a href="{{ page.gumroad }}" target="_blank" rel="noopener" class="accent-bg col-span-2 flex items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-cart"/></svg> Gumroad থেকে নিন{% if page.price %} · {{ page.price }}{% endif %}</a>
           {% endif %}
-          <button id="bm-btn" class="{% unless page.file %}col-span-2 {% endunless %}ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg> <span>তাকে রাখুন</span></button>
+          <div class="relative {% unless page.file %}col-span-2 {% endunless %}">
+            <button id="bm-btn" type="button" class="w-full ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg> <span>তাকে রাখুন</span> <svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg></button>
+            <div id="bm-menu" class="hidden absolute z-20 inset-x-0 top-full mt-1 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-600 rounded-xl shadow-lg overflow-hidden"></div>
+          </div>
           <button id="share-btn" type="button" class="col-span-2 ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-upload"/></svg> <span data-bn="শেয়ার" data-en="Share">শেয়ার</span></button>
           <p id="ob-server-shelf-login" class="col-span-2 hidden text-[13px] text-neutral-500 dark:text-neutral-400 text-center"><a class="accent-text font-bold hover:underline" href="{{ '/shelf/' | relative_url }}" data-bn="সাইন ইন করুন" data-en="Sign in">সাইন ইন করুন</a> <span data-bn="— বইটি আপনার অ্যাকাউন্টের তাকে সংরক্ষণ করতে।" data-en="to save this book to your account shelves.">— বইটি আপনার অ্যাকাউন্টের তাকে সংরক্ষণ করতে।</span></p>
         </div>
@@ -149,8 +152,9 @@ layout: default
   <section class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 sm:p-6 mt-4">
     <h2 class="text-lg font-semibold mb-1 flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-message"/></svg> <span data-bn="পাঠকের মন্তব্য ও রিঅ্যাকশন" data-en="Reader Comments & Reactions">পাঠকের মন্তব্য ও রিঅ্যাকশন</span></h2>
     <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="এই বই নিয়ে আপনার মতামত জানান।" data-en="Share your thoughts on this book.">এই বই নিয়ে আপনার মতামত জানান।</p>
-    <div class="mb-4">
+    <div class="mb-4 flex flex-wrap gap-2">
       <button id="ob-like-btn" type="button" class="flex items-center gap-2 bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600 font-bold rounded-[10px] px-4 py-2.5 text-sm" aria-pressed="false"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-heart"/></svg> <span data-bn="ভালো লেগেছে" data-en="Like">ভালো লেগেছে</span> · <span id="ob-like-count">০</span></button>
+      <button id="ob-dislike-btn" type="button" class="flex items-center gap-2 bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600 font-bold rounded-[10px] px-4 py-2.5 text-sm" aria-pressed="false"><svg class="ob-ic ob-ic-sm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="12 5 10 9 13 12 10 15 12 19"/></svg> <span data-bn="ভালো লাগেনি" data-en="Didn't like">ভালো লাগেনি</span> · <span id="ob-dislike-count">০</span></button>
     </div>
     <div id="ob-comment-form" class="hidden mb-4">
       <label for="ob-comment-text" class="sr-only" data-bn="মন্তব্য লিখুন" data-en="Write a comment">মন্তব্য লিখুন</label>
@@ -224,48 +228,87 @@ layout: default
   function set(l){ try{ localStorage.setItem(KEY, JSON.stringify(l)); }catch(e){} }
   function en(){ return localStorage.getItem('ob-lang') === 'en'; }
   var btn = document.getElementById('bm-btn');
+  var menu = document.getElementById('bm-menu');
   /* serverShelfId: the account shelf (if any) that already holds this book —
      found from GET /api/shelves, whose shelves carry their books arrays. */
   var serverShelfId = null;
   var firstShelfId = null;
+  var myShelves = [];
   var meUser = null;
   function savedLocal(){ return get().indexOf(BID) >= 0; }
   function isSaved(){ return savedLocal() || !!serverShelfId; }
-  function paint(){ var on = isSaved(); btn.innerHTML = '<svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span>' + (on ? (en() ? 'On Shelf' : 'তাকে আছে') : (en() ? 'Add to Shelf' : 'তাকে রাখুন')) + '</span>'; btn.classList.toggle('ring-2', on); }
-  function shelfIdForSave(){
-    if (serverShelfId) return serverShelfId;
-    if (firstShelfId) return firstShelfId;
-    return null;
+  function paint(){ var on = isSaved(); btn.innerHTML = '<svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span>' + (on ? (en() ? 'On Shelf' : 'তাকে আছে') : (en() ? 'Add to Shelf' : 'তাকে রাখুন')) + '</span> <svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg>'; btn.classList.toggle('ring-2', on); }
+  function closeMenu(){ if (menu) menu.classList.add('hidden'); }
+  function renderMenu(){
+    if (!menu) return;
+    if (!meUser) { menu.innerHTML = ''; return; }
+    if (!myShelves.length) {
+      menu.innerHTML = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400">' + (en() ? 'No shelves yet — create one from your profile.' : 'এখনো কোনো তাক নেই — প্রোফাইল থেকে তৈরি করুন।') + '</p>';
+      return;
+    }
+    menu.innerHTML = myShelves.map(function(s){
+      var on = s.id === serverShelfId;
+      return '<button type="button" data-shelf-pick="' + s.id + '" class="w-full text-left px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-700 border-b border-neutral-100 dark:border-neutral-700 last:border-b-0 flex items-center justify-between gap-2">' +
+        '<span class="font-bold text-[15px]">' + s.name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
+        (on ? '<span class="accent-text font-bold text-sm">' + (en() ? 'Saved ✓' : 'রাখা আছে ✓') + '</span>' : '') + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-shelf-pick]'), function(el){
+      el.onclick = function(){ saveToShelf(el.getAttribute('data-shelf-pick')); };
+    });
+  }
+  function saveToShelf(sid){
+    closeMenu();
+    if (sid === serverShelfId) {
+      /* tapping the shelf that already holds the book removes it */
+      var l = get(), i = l.indexOf(BID);
+      if (i >= 0) { l.splice(i, 1); set(l); }
+      var old = serverShelfId;
+      serverShelfId = null; paint();
+      if (meUser && old) {
+        OBApi.api('/api/shelves/' + encodeURIComponent(old) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' }).catch(function(){});
+      }
+      return;
+    }
+    var prev = serverShelfId;
+    var l2 = get();
+    if (l2.indexOf(BID) < 0) { l2.push(BID); set(l2); }
+    serverShelfId = sid; paint(); renderMenu();
+    if (!meUser) return;
+    function addTo(){
+      OBApi.api('/api/shelves/' + encodeURIComponent(sid) + '/books', { method: 'POST', body: { book_id: BID } })
+        .then(function(){ serverShelfId = sid; paint(); renderMenu(); })
+        .catch(function(e){ if (e && e.status === 409) { serverShelfId = sid; paint(); renderMenu(); } /* other errors: stays local-only */ });
+    }
+    if (prev) {
+      OBApi.api('/api/shelves/' + encodeURIComponent(prev) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' })
+        .then(addTo).catch(addTo);
+    } else {
+      addTo();
+    }
   }
   btn.onclick = function(){
-    var l = get(), i = l.indexOf(BID);
-    if (i >= 0) {
-      /* removing: local + the server shelf it lives on (if signed in) */
-      l.splice(i, 1); set(l);
-      var sid = serverShelfId;
-      serverShelfId = null; paint();
-      if (meUser && sid) {
-        OBApi.api('/api/shelves/' + encodeURIComponent(sid) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' }).catch(function(){});
-      }
-    } else {
-      /* saving: local always; server too when signed in */
-      l.push(BID); set(l); paint();
-      if (meUser) {
-        var sid2 = shelfIdForSave();
-        if (sid2) {
-          OBApi.api('/api/shelves/' + encodeURIComponent(sid2) + '/books', { method: 'POST', body: { book_id: BID } })
-            .then(function(){ serverShelfId = sid2; paint(); })
-            .catch(function(e){ if (e && e.status === 409) { serverShelfId = sid2; paint(); } /* other errors: stays local-only */ });
-        }
-      }
+    if (!meUser) {
+      /* signed out: local-only toggle, as before — no menu, no shelves */
+      var l = get(), i = l.indexOf(BID);
+      if (i >= 0) { l.splice(i, 1); set(l); }
+      else { l.push(BID); set(l); }
+      paint();
+      return;
     }
+    if (!menu) return;
+    var opening = menu.classList.contains('hidden');
+    if (opening) renderMenu();
+    menu.classList.toggle('hidden', !opening);
   };
+  document.addEventListener('click', function(ev){
+    if (!menu || menu.classList.contains('hidden')) return;
+    if (btn.contains(ev.target) || menu.contains(ev.target)) return;
+    closeMenu();
+  });
   paint();
 
-  /* account shelves (Phase 4): learn whether this book is already on a
-     server shelf, so bm-btn reflects the combined state. No shelf picker
-     on this page any more (round 4): a new save goes to the shelf that
-     already holds the book, else the first shelf (the default reading shelf). */
+  /* account shelves: learn the shelves + whether this book is already on
+     one, so the dropdown lists every shelf and marks the one holding it. */
   (function(){
     var login = document.getElementById('ob-server-shelf-login');
     if (!login || !window.OBApi) return;
@@ -273,11 +316,12 @@ layout: default
       if (!u) { login.classList.remove('hidden'); return; }
       meUser = u;
       OBApi.api('/api/shelves').then(function(d){
-        (d.shelves || []).forEach(function(s){
+        myShelves = (d.shelves || []).map(function(s){ return { id: s.id, name: s.name, books: s.books || [] }; });
+        myShelves.forEach(function(s){
           if (!firstShelfId) firstShelfId = s.id;
-          (s.books || []).forEach(function(b){ if (b.book_id === BID) serverShelfId = s.id; });
+          s.books.forEach(function(b){ if (b.book_id === BID) serverShelfId = s.id; });
         });
-        paint();
+        paint(); renderMenu();
       }).catch(function(){});
     }).catch(function(){ login.classList.remove('hidden'); });
   })();
@@ -339,12 +383,15 @@ layout: default
   paintRating();
   window.addEventListener('ob-lang', function(){ paint(); paintRating(); });
 
-  /* native comments + Like (Like ONLY, no other reactions).
+  /* native comments + Like/Dislike (Like and Dislike ONLY, no other reactions).
      API contract (Worker):
-       GET  /api/books/<book-id>/comments -> {comments:[{id,user_id,name,text,created_at}], likes:{count, liked}}
+       GET  /api/books/<book-id>/comments -> {comments:[{id,user_id,name,text,created_at}], likes:{count, liked}, dislikes:{count, disliked}}
        POST /api/books/<book-id>/comments {text} (auth; 201 with the new comment)
-       POST /api/books/<book-id>/like (toggle; -> {count, liked})
+       POST /api/books/<book-id>/like (toggle; -> {count, liked, dislikes:{count, disliked}})
+       POST /api/books/<book-id>/dislike (toggle; -> {count, disliked, likes:{count, liked}})
        DELETE /api/books/<book-id>/comments/<comment-id> (owner only in the UI)
+     Like and dislike are mutually exclusive: toggling one removes the other
+     (and removing a like removes its +2 points; disliking awards no points).
      Book id = BID, the same id the shelf/save calls use. Auth reuses OBApi
      (session cookie + Bearer token) — no new login. Order: newest first.
      Posting: optimistic add, then refetch on success so the real id/date show. */
@@ -356,6 +403,8 @@ layout: default
         errEl = document.getElementById('ob-comments-error'),
         likeBtn = document.getElementById('ob-like-btn'),
         likeCount = document.getElementById('ob-like-count'),
+        dislikeBtn = document.getElementById('ob-dislike-btn'),
+        dislikeCount = document.getElementById('ob-dislike-count'),
         formEl = document.getElementById('ob-comment-form'),
         loginEl = document.getElementById('ob-comments-login'),
         textEl = document.getElementById('ob-comment-text'),
@@ -378,6 +427,14 @@ layout: default
       likeBtn.classList.toggle('ring-2', !!liked);
       likeBtn.classList.toggle('text-red-600', !!liked);
       likeBtn.classList.toggle('dark:text-red-400', !!liked);
+    }
+    function paintDislike(count, disliked){
+      if (!dislikeBtn || !dislikeCount) return;
+      dislikeCount.textContent = digits(count);
+      dislikeBtn.setAttribute('aria-pressed', disliked ? 'true' : 'false');
+      dislikeBtn.classList.toggle('ring-2', !!disliked);
+      dislikeBtn.classList.toggle('text-red-600', !!disliked);
+      dislikeBtn.classList.toggle('dark:text-red-400', !!disliked);
     }
     function showErr(msg){ errEl.textContent = msg || ''; errEl.classList.toggle('hidden', !msg); }
     function commentEl(c){
@@ -422,6 +479,8 @@ layout: default
       emptyEl.classList.toggle('hidden', comments.length > 0);
       var likes = (d && d.likes) || {};
       paintLike(likes.count || 0, !!likes.liked);
+      var dislikes = (d && d.dislikes) || {};
+      paintDislike(dislikes.count || 0, !!dislikes.disliked);
     }
     function load(){
       return OBApi.api(commentsBase).then(render).catch(function(e){ showErr(e.message); });
@@ -431,9 +490,18 @@ layout: default
       if (!me) { loginEl.classList.remove('hidden'); return; }
       likeBtn.disabled = true;
       OBApi.api('/api/books/' + encodeURIComponent(BID) + '/like', { method: 'POST' })
-        .then(function(d){ paintLike(d.count || 0, !!d.liked); })
+        .then(function(d){ paintLike(d.count || 0, !!d.liked); if (d.dislikes) paintDislike(d.dislikes.count || 0, !!d.dislikes.disliked); })
         .catch(function(e){ showErr(e.message); })
         .then(function(){ likeBtn.disabled = false; });
+    };
+
+    if (dislikeBtn) dislikeBtn.onclick = function(){
+      if (!me) { loginEl.classList.remove('hidden'); return; }
+      dislikeBtn.disabled = true;
+      OBApi.api('/api/books/' + encodeURIComponent(BID) + '/dislike', { method: 'POST' })
+        .then(function(d){ paintDislike(d.count || 0, !!d.disliked); if (d.likes) paintLike(d.likes.count || 0, !!d.likes.liked); })
+        .catch(function(e){ showErr(e.message); })
+        .then(function(){ dislikeBtn.disabled = false; });
     };
 
     postBtn.onclick = function(){

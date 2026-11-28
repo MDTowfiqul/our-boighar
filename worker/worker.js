@@ -16,7 +16,7 @@ const TIERS = [
   [1800, 'বিদ্যানুরাগী'], [2200, 'প্রজ্ঞাবান'], [2650, 'জ্ঞানভান্ডার'],
   [3150, 'আলোকিত পাঠক'], [3700, 'দীপশিখা'], [4300, 'আলোকবর্তিকা'], [5000, 'ইলমের ভান্ডার'],
 ];
-const POINTS = { started: 1, finished: 10, rated: 2, shelved: 1, streak: 2, fix: 2 };
+const POINTS = { started: 1, finished: 10, rated: 2, shelved: 1, streak: 2, fix: 5, like: 2, comment: 5 };
 const MAX_SHELVES = 10;
 const MAX_SHELF_BOOKS = 100;
 const DEFAULT_SHELVES = ['পড়ছি', 'পড়বো', 'পড়া হয়েছে'];
@@ -213,6 +213,14 @@ async function awardPoints(env, userId, reason, bookId) {
   await env.DB.prepare(
     'INSERT INTO points (user_id, reason, points, book_id, created_at) VALUES (?, ?, ?, ?, ?)'
   ).bind(userId, reason, pts, bookId || null, now()).run();
+}
+// Remove a previously awarded points row (e.g. unliking removes the +2
+// like points). Deletes at most the one row the dedup in awardPoints
+// would have created for this (user, reason, book).
+async function removePoints(env, userId, reason, bookId) {
+  await env.DB.prepare(
+    'DELETE FROM points WHERE user_id = ? AND reason = ? AND book_id = ?'
+  ).bind(userId, reason, bookId || null).run();
 }
 async function logHistory(env, userId, bookId, event, detail) {
   await env.DB.prepare(
@@ -593,6 +601,29 @@ async function handleRanking(request, env) {
   return json({ ranking });
 }
 
+// ---------- rank tiers (single source of truth for the dashboard) ----------
+// GET /api/ranks — public. Returns all 20 tiers with their point
+// thresholds, plus the signed-in user's own points/tier when signed in
+// (user: null when signed out). The dashboard renders its rank dropdown
+// from this — the tier list is NOT duplicated in the frontend.
+async function handleRanks(env, user) {
+  const tiers = TIERS.map(([min_points, name], i) => ({
+    tier: i + 1,
+    min_points,
+    name,
+    next_tier_at: i + 1 < TIERS.length ? TIERS[i + 1][0] : null,
+  }));
+  let me = null;
+  if (user) {
+    const pts = await env.DB.prepare(
+      'SELECT COALESCE(SUM(points), 0) AS total FROM points WHERE user_id = ?'
+    ).bind(user.id).first();
+    const total = pts?.total || 0;
+    me = { points: total, ...rankFor(total) };
+  }
+  return json({ tiers, user: me });
+}
+
 // ---------- public OPDS search ----------
 // GET /api/opds/search?q=<term> — Atom acquisition feed of matching books.
 // This is what Our Reader calls from its OPDS search box: the catalog feeds
@@ -716,6 +747,8 @@ async function handleSupport(request, env, user) {
 //   comments: id, book_id, user_id, name, text, created_at
 //   likes:    book_id, user_id, created_at — PRIMARY KEY (book_id, user_id)
 //             enforces one like per user per book (the UNIQUE(book_id, user_id)).
+//   dislikes: same shape as likes; like and dislike are mutually exclusive
+//             (enforced in the toggle handlers, not by the schema).
 const COMMENT_MAX_LEN = 2000;
 const COMMENTS_PER_HOUR = 10;
 const OWNER_EMAIL = 'towfiqulislam1010@gmail.com';
@@ -727,11 +760,19 @@ async function ensureCommentsLikesTables(env) {
   await env.DB.prepare(
     'CREATE TABLE IF NOT EXISTS likes (book_id TEXT NOT NULL REFERENCES books(id), user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, created_at INTEGER NOT NULL, PRIMARY KEY (book_id, user_id))'
   ).run();
+  // Dislikes: same shape as likes; one dislike per user per book.
+  // Like and dislike are mutually exclusive (enforced in the toggles).
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS dislikes (book_id TEXT NOT NULL REFERENCES books(id), user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, created_at INTEGER NOT NULL, PRIMARY KEY (book_id, user_id))'
+  ).run();
   await env.DB.prepare(
     'CREATE INDEX IF NOT EXISTS idx_comments_book ON comments(book_id, created_at DESC)'
   ).run();
   await env.DB.prepare(
     'CREATE INDEX IF NOT EXISTS idx_likes_book ON likes(book_id)'
+  ).run();
+  await env.DB.prepare(
+    'CREATE INDEX IF NOT EXISTS idx_dislikes_book ON dislikes(book_id)'
   ).run();
 }
 
@@ -751,9 +792,21 @@ async function handleGetComments(env, bookId, user) {
     ).bind(bookId, user.id).first();
     liked = !!row;
   }
+  const dislikeCountRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM dislikes WHERE book_id = ?'
+  ).bind(bookId).first();
+  // `disliked` reflects the current user; false when signed out.
+  let disliked = false;
+  if (user) {
+    const row = await env.DB.prepare(
+      'SELECT 1 AS x FROM dislikes WHERE book_id = ? AND user_id = ?'
+    ).bind(bookId, user.id).first();
+    disliked = !!row;
+  }
   return json({
     comments: rows.results || [],
     likes: { count: countRow?.n || 0, liked },
+    dislikes: { count: dislikeCountRow?.n || 0, disliked },
   });
 }
 
@@ -776,6 +829,10 @@ async function handlePostComment(request, env, user, bookId) {
   const res = await env.DB.prepare(
     'INSERT INTO comments (book_id, user_id, name, text, created_at) VALUES (?, ?, ?, ?, ?)'
   ).bind(bookId, user.id, user.name, text, t).run();
+  // +5 per comment. bookId is NOT passed, so awardPoints does not dedup
+  // per book — every comment earns its points (the 10/hour cap above is
+  // the only limit).
+  await awardPoints(env, user.id, 'comment', null);
   return json({ id: res.meta.last_row_id, user_id: user.id, name: user.name, text, created_at: t }, 201);
 }
 
@@ -788,17 +845,63 @@ async function handleToggleLike(env, user, bookId) {
   let liked;
   if (existing) {
     await env.DB.prepare('DELETE FROM likes WHERE book_id = ? AND user_id = ?').bind(bookId, user.id).run();
+    // Unliking removes the +2 like points for this book.
+    await removePoints(env, user.id, 'like', bookId);
     liked = false;
   } else {
     await env.DB.prepare(
       'INSERT INTO likes (book_id, user_id, created_at) VALUES (?, ?, ?)'
     ).bind(bookId, user.id, now()).run();
+    // Like and dislike are mutually exclusive: liking removes a dislike.
+    await env.DB.prepare('DELETE FROM dislikes WHERE book_id = ? AND user_id = ?').bind(bookId, user.id).run();
+    // +2 once per book per user (awardPoints dedups on reason+book).
+    await awardPoints(env, user.id, 'like', bookId);
     liked = true;
   }
   const countRow = await env.DB.prepare(
     'SELECT COUNT(*) AS n FROM likes WHERE book_id = ?'
   ).bind(bookId).first();
-  return json({ count: countRow?.n || 0, liked });
+  const dislikeCountRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM dislikes WHERE book_id = ?'
+  ).bind(bookId).first();
+  return json({ count: countRow?.n || 0, liked, dislikes: { count: dislikeCountRow?.n || 0, disliked: false } });
+}
+
+async function handleToggleDislike(env, user, bookId) {
+  await ensureCommentsLikesTables(env);
+  if (!(await bookExists(env, bookId))) return err('Book not found.', 404);
+  const existing = await env.DB.prepare(
+    'SELECT 1 AS x FROM dislikes WHERE book_id = ? AND user_id = ?'
+  ).bind(bookId, user.id).first();
+  let disliked;
+  if (existing) {
+    await env.DB.prepare('DELETE FROM dislikes WHERE book_id = ? AND user_id = ?').bind(bookId, user.id).run();
+    disliked = false;
+  } else {
+    await env.DB.prepare(
+      'INSERT INTO dislikes (book_id, user_id, created_at) VALUES (?, ?, ?)'
+    ).bind(bookId, user.id, now()).run();
+    // Disliking removes a like — and with it the +2 like points for
+    // this book. Disliking itself awards no points.
+    const hadLike = await env.DB.prepare(
+      'SELECT 1 AS x FROM likes WHERE book_id = ? AND user_id = ?'
+    ).bind(bookId, user.id).first();
+    if (hadLike) {
+      await env.DB.prepare('DELETE FROM likes WHERE book_id = ? AND user_id = ?').bind(bookId, user.id).run();
+      await removePoints(env, user.id, 'like', bookId);
+    }
+    disliked = true;
+  }
+  const countRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM dislikes WHERE book_id = ?'
+  ).bind(bookId).first();
+  const likeCountRow = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM likes WHERE book_id = ?'
+  ).bind(bookId).first();
+  const likeRow = await env.DB.prepare(
+    'SELECT 1 AS x FROM likes WHERE book_id = ? AND user_id = ?'
+  ).bind(bookId, user.id).first();
+  return json({ count: countRow?.n || 0, disliked, likes: { count: likeCountRow?.n || 0, liked: !!likeRow } });
 }
 
 async function handleDeleteComment(env, user, bookId, commentId) {
@@ -882,6 +985,12 @@ export default {
       // --- public ranking ---
       if (parts[0] === 'ranking' && method === 'GET') return finish(await handleRanking(request, env));
 
+      // --- public rank tiers (user tier included when signed in) ---
+      if (parts[0] === 'ranks' && method === 'GET') {
+        const ranksUser = await getSessionUser(request, env); // null when signed out
+        return finish(await handleRanks(env, ranksUser));
+      }
+
       // --- public OPDS search (no sign-in; Our Reader's search box calls this) ---
       if (parts[0] === 'opds' && parts[1] === 'search' && method === 'GET') return finish(await handleOpdsSearch(request, env));
 
@@ -901,6 +1010,7 @@ export default {
         if (parts[2] === 'comments' && parts.length === 3 && method === 'POST') return finish(await handlePostComment(request, env, user, bookId));
         if (parts[2] === 'comments' && parts.length === 4 && method === 'DELETE') return finish(await handleDeleteComment(env, user, bookId, parts[3]));
         if (parts[2] === 'like' && parts.length === 3 && method === 'POST') return finish(await handleToggleLike(env, user, bookId));
+        if (parts[2] === 'dislike' && parts.length === 3 && method === 'POST') return finish(await handleToggleDislike(env, user, bookId));
         return finish(err('Not found.', 404));
       }
       if (parts[0] === 'shelves') {

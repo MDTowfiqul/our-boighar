@@ -76,7 +76,7 @@ CREATE INDEX IF NOT EXISTS idx_history_user ON history(user_id, created_at DESC)
 CREATE TABLE IF NOT EXISTS points (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  reason TEXT NOT NULL,              -- started|finished|rated|shelved|streak|fix
+  reason TEXT NOT NULL,              -- started|finished|rated|shelved|streak|fix|like|comment
   points INTEGER NOT NULL,
   book_id TEXT REFERENCES books(id),
   created_at INTEGER NOT NULL
@@ -129,3 +129,11 @@ CREATE TABLE IF NOT EXISTS likes (
   PRIMARY KEY (book_id, user_id)
 );
 CREATE INDEX IF NOT EXISTS idx_likes_book ON likes(book_id);
+
+CREATE TABLE IF NOT EXISTS dislikes (
+  book_id TEXT REFERENCES books(id),
+  user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER,
+  PRIMARY KEY (book_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_dislikes_book ON dislikes(book_id);

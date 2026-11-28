@@ -33,9 +33,81 @@
     var fs = 100;
     try { fs = parseInt(localStorage.getItem('ob-fontscale') || '100', 10) || 100; } catch (e) {}
     document.documentElement.style.fontSize = fs + '%';
-    var fset = 'bn';
-    try { fset = localStorage.getItem('ob-fontset') || 'bn'; } catch (e) {}
-    document.documentElement.setAttribute('data-fontset', fset);
+    /* Per-language fonts (round 5): one font per language, stored as
+       ob-font-bn / ob-font-en / ob-font-ar. 'bundled' fonts are already
+       in the <link> above; 'css' is the Google Fonts family param, loaded
+       on demand — only the selected font per language is loaded at boot,
+       never the whole catalogue. 'serif' is the companion face used for
+       .serif headings in that language, so the old look (sans body +
+       serif headings) is kept. 'css: null' = a system font. */
+    window.__obFontCatalog = {
+      bn: [
+        {fam:'Hind Siliguri', css:'Hind+Siliguri:wght@400;500;600;700', bundled:true, serif:'Noto Serif Bengali'},
+        {fam:'Noto Serif Bengali', css:'Noto+Serif+Bengali:wght@500;700', bundled:true, serif:'Noto Serif Bengali'},
+        {fam:'Baloo Da 2', css:'Baloo+Da+2:wght@400;500;600;700', serif:'Baloo Da 2'},
+        {fam:'Anek Bangla', css:'Anek+Bangla:wght@400;500;600;700', serif:'Anek Bangla'},
+        {fam:'Noto Sans Bengali', css:'Noto+Sans+Bengali:wght@400;500;600;700', serif:'Noto Serif Bengali'}
+      ],
+      en: [
+        {fam:'Inter', css:'Inter:wght@400;500;600;700', serif:'Georgia'},
+        {fam:'Merriweather', css:'Merriweather:wght@400;700', serif:'Merriweather'},
+        {fam:'Lora', css:'Lora:wght@400;500;600;700', serif:'Lora'},
+        {fam:'Roboto', css:'Roboto:wght@400;500;700', serif:'Georgia'},
+        {fam:'Georgia', css:null, serif:'Georgia'}
+      ],
+      ar: [
+        {fam:'Noto Naskh Arabic', css:'Noto+Naskh+Arabic:wght@400;500;600;700', bundled:true, serif:'Amiri'},
+        {fam:'Amiri', css:'Amiri:wght@400;700', bundled:true, serif:'Amiri'},
+        {fam:'Scheherazade New', css:'Scheherazade+New:wght@400;500;600;700', serif:'Scheherazade New'},
+        {fam:'Noto Sans Arabic', css:'Noto+Sans+Arabic:wght@400;500;600;700', serif:'Amiri'}
+      ]
+    };
+    window.__obFontDefaults = {bn:'Hind Siliguri', en:'Inter', ar:'Noto Naskh Arabic'};
+    function obFontEntry(lang, fam){
+      var list = window.__obFontCatalog[lang] || [], i;
+      for (i = 0; i < list.length; i++) if (list[i].fam === fam) return list[i];
+      return null;
+    }
+    window.__obFontGet = function(lang){
+      var v = null;
+      try { v = localStorage.getItem('ob-font-' + lang); } catch (e) {}
+      if (v && obFontEntry(lang, v)) return v;
+      return window.__obFontDefaults[lang];
+    };
+    var __obFontsLoaded = {};
+    window.__obLoadFont = function(fam, lang){
+      if (!fam || __obFontsLoaded[fam]) return;
+      __obFontsLoaded[fam] = true;
+      var entry = lang ? obFontEntry(lang, fam) : null;
+      if (!entry) {
+        var langs = ['bn','en','ar'];
+        for (var k = 0; k < langs.length && !entry; k++) entry = obFontEntry(langs[k], fam);
+      }
+      if (!entry || !entry.css || entry.bundled) return;
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=' + entry.css + '&display=swap';
+      document.head.appendChild(link);
+    };
+    function obFontApply(lang){
+      var fam = window.__obFontGet(lang), entry = obFontEntry(lang, fam);
+      document.documentElement.style.setProperty('--ob-font-' + lang, "'" + fam + "'");
+      if (entry && entry.serif) document.documentElement.style.setProperty('--ob-serif-' + lang, "'" + entry.serif + "'");
+      window.__obLoadFont(fam, lang);
+      if (entry && entry.serif) window.__obLoadFont(entry.serif, lang);
+    }
+    /* Migration: an old single 'ob-fontset' choice becomes that language's
+       font — 'bn' and 'ar' keep their old faces exactly, 'en' keeps the
+       old Latin look via Inter — then the old key is removed, never
+       written again. */
+    try {
+      var oldSet = localStorage.getItem('ob-fontset');
+      if (oldSet && window.__obFontCatalog[oldSet]) {
+        if (!localStorage.getItem('ob-font-' + oldSet)) localStorage.setItem('ob-font-' + oldSet, window.__obFontDefaults[oldSet]);
+        localStorage.removeItem('ob-fontset');
+      }
+    } catch (e) {}
+    obFontApply('bn'); obFontApply('en'); obFontApply('ar');
     try { document.documentElement.lang = localStorage.getItem('ob-lang') || 'bn'; } catch (e) {}
   })();
   /* Category display names: categories are stored in English in each book's
@@ -50,14 +122,19 @@
   function __obPaintDigits(){ document.querySelectorAll('[data-bn-digits]').forEach(function(el){ el.textContent = window.__obDigits(el.getAttribute('data-bn-digits')); }); }
 </script>
 <style>
-  body{font-family:'Hind Siliguri',system-ui,sans-serif}
-  .serif{font-family:'Noto Serif Bengali',serif}
-  /* font sets (theme panel): bn = site default, en = Latin, ar = Arabic.
-     Typeface only — this does not change page direction. */
-  [data-fontset="en"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-  [data-fontset="en"] .serif{font-family:Georgia,'Times New Roman',serif}
-  [data-fontset="ar"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
-  [data-fontset="ar"] .serif{font-family:'Amiri','Noto Naskh Arabic',serif}
+  /* per-language fonts (theme panel): one font per language, stored as
+     ob-font-bn / ob-font-en / ob-font-ar and set as --ob-font-* /
+     --ob-serif-* on <html> by the head boot script before paint. The body
+     follows the page language (html[lang]); text tagged lang="en" /
+     lang="ar" always uses that language's pick. Each stack falls through
+     the other languages so mixed text still renders. Every var() carries
+     a fallback so the rule still works if the boot script never ran. */
+  body{font-family:var(--ob-font-bn,'Hind Siliguri'),var(--ob-font-en,system-ui),var(--ob-font-ar,'Noto Naskh Arabic'),system-ui,sans-serif}
+  .serif{font-family:var(--ob-serif-bn,'Noto Serif Bengali'),var(--ob-font-en,system-ui),var(--ob-font-ar,'Noto Naskh Arabic'),serif}
+  html[lang="en"] body,[lang="en"]{font-family:var(--ob-font-en,system-ui),var(--ob-font-bn,'Hind Siliguri'),var(--ob-font-ar,'Noto Naskh Arabic'),system-ui,sans-serif}
+  html[lang="en"] .serif,[lang="en"].serif,[lang="en"] .serif{font-family:var(--ob-serif-en,Georgia),var(--ob-font-bn,'Hind Siliguri'),var(--ob-font-ar,'Noto Naskh Arabic'),serif}
+  [lang="ar"]{font-family:var(--ob-font-ar,'Noto Naskh Arabic'),var(--ob-font-bn,'Hind Siliguri'),var(--ob-font-en,system-ui),serif}
+  [lang="ar"].serif,[lang="ar"] .serif{font-family:var(--ob-serif-ar,'Amiri'),var(--ob-font-bn,'Hind Siliguri'),var(--ob-font-en,system-ui),serif}
   /* ---- xKAF-inspired tokens (own version: near-black primary, gold decoration) ---- */
   :root{--pagebg:#f9fafb;--topbar:#f6f7f8;--surface:#ffffff;--ink:#16191a;--muted:#5b5e60;--line:#e8eaeb;--navbg:#fefefe;--navpill:#e3e3e3;--gold:#c98500;--gold-soft:#f5efe1}
   .dark{--pagebg:#0c1621;--topbar:#17222d;--surface:#202b37;--ink:#e8ecef;--muted:#9aa7b4;--line:#2e3d4c;--navbg:#202b37;--navpill:#343e49;--gold:#bfab80;--gold-soft:#2a2417}
@@ -292,8 +369,6 @@
     </div>
     <p class="font-semibold mt-6 mb-2.5" data-bn="সহায়তা ও নীতিমালা" data-en="Help & Policies">সহায়তা ও নীতিমালা</p>
     <div class="flex flex-wrap gap-2 text-sm font-semibold pb-2">
-      <a href="{{ '/lists/top-100/' | relative_url }}" class="drawer-link rounded-[10px] px-4 py-1.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="সেরা ১০০" data-en="Top 100">সেরা ১০০</a>
-      <a href="{{ '/browse/' | relative_url }}" class="drawer-link rounded-[10px] px-4 py-1.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="নতুন" data-en="New">নতুন</a>
       <a href="{{ '/guide/' | relative_url }}#download" class="drawer-link rounded-[10px] px-4 py-1.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="ডাউনলোড সহায়তা" data-en="Download Help">ডাউনলোড সহায়তা</a>
       <a href="{{ '/guide/' | relative_url }}" class="drawer-link rounded-[10px] px-4 py-1.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="পড়ার নির্দেশিকা" data-en="Reading Guide">পড়ার নির্দেশিকা</a>
       <a href="{{ '/about/' | relative_url }}" class="drawer-link rounded-[10px] px-4 py-1.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a>
@@ -341,10 +416,36 @@
     <button class="ob-fontbtn flex-1 border rounded-[10px] py-2 text-sm font-bold" style="border-color:var(--line)" data-fontscale="130">130%</button>
   </div>
   <p class="text-sm font-bold mt-5 mb-2" style="color:var(--muted)" data-bn="ফন্ট" data-en="Font">ফন্ট</p>
-  <div class="flex gap-2">
-    <button class="ob-fontfam-btn flex-1 border rounded-[10px] py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Hind Siliguri',system-ui,sans-serif" data-fontset="bn" data-bn="বাংলা" data-en="Bengali">বাংলা</button>
-    <button class="ob-fontfam-btn flex-1 border rounded-[10px] py-2 text-sm font-bold" style="border-color:var(--line);font-family:Georgia,serif" data-fontset="en" data-bn="English" data-en="English">English</button>
-    <button class="ob-fontfam-btn flex-1 border rounded-[10px] py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Noto Naskh Arabic',serif" data-fontset="ar" data-bn="আরবি" data-en="Arabic">আরবি</button>
+  <div class="space-y-3">
+    <div>
+      <p class="text-sm font-bold mb-1.5" data-bn="বাংলা" data-en="Bengali">বাংলা</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Hind Siliguri',system-ui,sans-serif" data-font-lang="bn" data-font-fam="Hind Siliguri">Hind Siliguri</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Noto Serif Bengali',serif" data-font-lang="bn" data-font-fam="Noto Serif Bengali">Noto Serif Bengali</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Baloo Da 2',system-ui,sans-serif" data-font-lang="bn" data-font-fam="Baloo Da 2">Baloo Da 2</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Anek Bangla',system-ui,sans-serif" data-font-lang="bn" data-font-fam="Anek Bangla">Anek Bangla</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Noto Sans Bengali',system-ui,sans-serif" data-font-lang="bn" data-font-fam="Noto Sans Bengali">Noto Sans Bengali</button>
+      </div>
+    </div>
+    <div>
+      <p class="text-sm font-bold mb-1.5">English</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Inter',system-ui,sans-serif" data-font-lang="en" data-font-fam="Inter">Inter</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Merriweather',serif" data-font-lang="en" data-font-fam="Merriweather">Merriweather</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Lora',serif" data-font-lang="en" data-font-fam="Lora">Lora</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Roboto',system-ui,sans-serif" data-font-lang="en" data-font-fam="Roboto">Roboto</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:Georgia,serif" data-font-lang="en" data-font-fam="Georgia">Georgia</button>
+      </div>
+    </div>
+    <div>
+      <p class="text-sm font-bold mb-1.5" data-bn="আরবি" data-en="Arabic">আরবি</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Noto Naskh Arabic',serif" data-font-lang="ar" data-font-fam="Noto Naskh Arabic">Noto Naskh Arabic</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Amiri',serif" data-font-lang="ar" data-font-fam="Amiri">Amiri</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Scheherazade New',serif" data-font-lang="ar" data-font-fam="Scheherazade New">Scheherazade New</button>
+        <button class="ob-fontfam-btn border rounded-[10px] px-3 py-2 text-sm font-bold" style="border-color:var(--line);font-family:'Noto Sans Arabic',system-ui,sans-serif" data-font-lang="ar" data-font-fam="Noto Sans Arabic">Noto Sans Arabic</button>
+      </div>
+    </div>
   </div>
   <p class="text-sm font-bold mt-5 mb-2" style="color:var(--muted)" data-bn="পর্দা" data-en="Screen">পর্দা</p>
   <button id="fullscreen-toggle" class="ob-fontbtn w-full border rounded-[10px] py-2.5 text-sm font-bold flex items-center justify-center gap-2" style="border-color:var(--line)" aria-pressed="false"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-maximize"/></svg><span id="fullscreen-label" data-bn="পূর্ণ পর্দা" data-en="Fullscreen">পূর্ণ পর্দা</span></button>
@@ -465,22 +566,33 @@
   });
   paintFontBtns();
 
-  /* font set (theme panel): Bengali / English / Arabic — like xKAF */
-  function paintFontSetBtns(){
-    var cur = read('ob-fontset') || 'bn';
+  /* per-language fonts (theme panel): one font per language, stored as
+     ob-font-bn / ob-font-en / ob-font-ar. A tap applies that language's
+     font at once (the head script's loader fetches it if needed) and the
+     other languages keep their own picks. */
+  function paintFontPickers(){
     Array.prototype.forEach.call(document.querySelectorAll('.ob-fontfam-btn'), function(b){
-      b.classList.toggle('on', b.getAttribute('data-fontset') === cur);
+      var lang = b.getAttribute('data-font-lang'), fam = b.getAttribute('data-font-fam');
+      b.classList.toggle('on', !!(lang && fam && window.__obFontGet && window.__obFontGet(lang) === fam));
     });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.ob-fontfam-btn'), function(b){
     b.addEventListener('click', function(){
-      var v = b.getAttribute('data-fontset') || 'bn';
-      document.documentElement.setAttribute('data-fontset', v);
-      store('ob-fontset', v);
-      paintFontSetBtns();
+      var lang = b.getAttribute('data-font-lang'), fam = b.getAttribute('data-font-fam');
+      if (!lang || !fam) return;
+      store('ob-font-' + lang, fam);
+      document.documentElement.style.setProperty('--ob-font-' + lang, "'" + fam + "'");
+      var entry = null;
+      (window.__obFontCatalog[lang] || []).forEach(function(f){ if (f.fam === fam) entry = f; });
+      if (entry && entry.serif) document.documentElement.style.setProperty('--ob-serif-' + lang, "'" + entry.serif + "'");
+      if (window.__obLoadFont) {
+        window.__obLoadFont(fam, lang);
+        if (entry && entry.serif) window.__obLoadFont(entry.serif, lang);
+      }
+      paintFontPickers();
     });
   });
-  paintFontSetBtns();
+  paintFontPickers();
 
   /* fullscreen toggle (theme panel) — on Android Chrome this hides the
      browser UI for a full-screen reading view */
@@ -578,6 +690,18 @@
   function openTheme(){
     panel.classList.remove('translate-y-[120%]');
     tscrim.classList.remove('opacity-0', 'pointer-events-none');
+    /* first open: fetch every catalogue font so each picker button can
+       show its own face — the page itself only ever loads the three
+       selected fonts at boot */
+    if (!openTheme._fontsPreloaded && window.__obLoadFont && window.__obFontCatalog) {
+      openTheme._fontsPreloaded = true;
+      ['bn','en','ar'].forEach(function(l){
+        window.__obFontCatalog[l].forEach(function(f){
+          window.__obLoadFont(f.fam, l);
+          if (f.serif) window.__obLoadFont(f.serif, l);
+        });
+      });
+    }
   }
   function closeTheme(){
     panel.classList.add('translate-y-[120%]');
