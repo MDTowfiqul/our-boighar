@@ -220,8 +220,12 @@ def build_forum(config, threads):
         key=lambda t: (-t["last_activity"], t["id"]))[:MAX_THREADS]
     # generated_at is derived from the newest activity, not wall-clock time,
     # so identical input always produces byte-identical output.
+    # No threads yet: emit null so the page shows "update time unknown"
+    # instead of the Unix epoch (1970-01-01). Null is stable across runs,
+    # so the daily sync still commits only on real change.
     newest = max((t["last_activity"] for t in ordered), default=0)
-    generated = datetime.fromtimestamp(newest, tz=timezone.utc).isoformat()
+    generated = (datetime.fromtimestamp(newest, tz=timezone.utc).isoformat()                 
+                 if ordered else None)
     boards_out = [{
         "id": b["id"], "name_bn": b["name_bn"], "name_en": b["name_en"],
         "topic_id": b["topic_id"],
