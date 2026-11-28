@@ -1,19 +1,227 @@
 ---
 layout: default
 title: "অডিও"
-description: "Our Boighar অডিও — ইসলামিক বক্তৃতা, কুরআন তিলাওয়াত আর নাশিদ। শীঘ্রই আসছে।"
+description: "Our Boighar অডিও — ইসলামিক বক্তৃতা, কুরআন তিলাওয়াত, নাশিদ আর অডিওবুক।"
 permalink: /audio/
 ---
-<div class="max-w-2xl mx-auto px-3 sm:px-4 mt-6">
-  <div class="ob-card p-6 sm:p-8 text-center">
-    <p class="ob-eyebrow" style="justify-content:center" data-bn="শুনুন" data-en="Listen">শুনুন</p>
-    <div class="text-5xl mt-3">🎧</div>
-    <h1 class="serif text-3xl font-extrabold mt-4" data-bn="ইসলামিক অডিও আসছে" data-en="Islamic audio coming soon">ইসলামিক অডিও আসছে</h1>
-    <p class="mt-3 leading-relaxed" style="color:var(--muted)" data-bn="এখানে থাকবে ইসলামিক বক্তৃতা, কুরআন তিলাওয়াত আর নাশিদ — শুধু ইসলামিক অডিও, আর কিছু নয়। লাইভ রেডিও বা নাটক এখানে আসবে না।" data-en="This will hold Islamic lectures, Qur'an recitation and nasheed — Islamic audio only, nothing else. No live radio or drama here.">এখানে থাকবে ইসলামিক বক্তৃতা, কুরআন তিলাওয়াত আর নাশিদ — শুধু ইসলামিক অডিও, আর কিছু নয়। লাইভ রেডিও বা নাটক এখানে আসবে না।</p>
-    <p class="mt-3 leading-relaxed" style="color:var(--muted)" data-bn="আপাতত বই পড়ুন — অডিও এলেই এখানে পাবেন।" data-en="For now, keep reading — the audio will appear here when it arrives.">আপাতত বই পড়ুন — অডিও এলেই এখানে পাবেন।</p>
-    <div class="flex flex-wrap justify-center gap-2 mt-6">
-      <a href="{{ '/' | relative_url }}" class="accent-bg text-white font-bold rounded-full px-5 py-2.5" data-bn="বই পড়ুন" data-en="Read books">বই পড়ুন</a>
-      <a href="{{ '/tools/' | relative_url }}" class="font-bold rounded-full px-5 py-2.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="টুলস দেখুন" data-en="See the tools">টুলস দেখুন</a>
+<main class="max-w-4xl mx-auto px-3 sm:px-4 mt-6">
+  <!-- DESIGN SAMPLE NOTICE: the audio system is not live yet. Everything
+       below is sample content showing the design — no playable tracks,
+       durations or progress exist yet. -->
+  <div class="ob-card p-4 sm:p-5 flex items-start gap-3" style="border-color:var(--gold)">
+    <svg class="ob-ic ob-ic-lg gold-text mt-0.5" aria-hidden="true"><use href="#ob-ic-info"/></svg>
+    <div>
+      <p class="font-bold text-sm sm:text-base" data-bn="এটি অডিও পাতার ডিজাইন নমুনা" data-en="This is a design sample of the audio page">এটি অডিও পাতার ডিজাইন নমুনা</p>
+      <p class="text-sm leading-relaxed mt-1" style="color:var(--muted)" data-bn="অডিও ব্যবস্থা এখনও চালু হয়নি — নিচের ট্র্যাক, সময় আর অগ্রগতি নমুনা মাত্র, আসল তথ্য নয়। এখানে শুধু ইসলামিক অডিও থাকবে — লাইভ রেডিও বা নাটক নয়।" data-en="The audio system is not live yet — the tracks, times and progress below are samples only, not real data. Only Islamic audio will live here — no live radio or drama.">অডিও ব্যবস্থা এখনও চালু হয়নি — নিচের ট্র্যাক, সময় আর অগ্রগতি নমুনা মাত্র, আসল তথ্য নয়। এখানে শুধু ইসলামিক অডিও থাকবে — লাইভ রেডিও বা নাটক নয়।</p>
     </div>
   </div>
-</div>
+
+  <!-- PAGE HEADER -->
+  <header class="mt-6">
+    <p class="ob-eyebrow" data-bn="শুনুন" data-en="Listen">শুনুন</p>
+    <h1 class="serif text-2xl sm:text-3xl font-semibold mt-1 flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-music"/></svg><span data-bn="ইসলামিক অডিও" data-en="Islamic audio">ইসলামিক অডিও</span></h1>
+    <p class="text-sm mt-1" style="color:var(--muted)" data-bn="কুরআন তিলাওয়াত, বক্তৃতা, নাশিদ আর অডিওবুক — যেখানে থেমেছিলেন, সেখান থেকেই শুনুন।" data-en="Qur'an recitation, lectures, nasheed and audiobooks — pick up right where you left off.">কুরআন তিলাওয়াত, বক্তৃতা, নাশিদ আর অডিওবুক — যেখানে থেমেছিলেন, সেখান থেকেই শুনুন।</p>
+  </header>
+
+  <!-- SEARCH (filters the sample tracks below) -->
+  <div class="mt-5 flex items-center rounded-2xl p-1.5 gap-1 max-w-2xl" style="background:var(--surface);border:1px solid var(--line)">
+    <span class="pl-2.5" style="color:var(--muted)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
+    </span>
+    <label for="a-search" class="sr-only" data-bn="অডিও খুঁজুন" data-en="Search audio">অডিও খুঁজুন</label>
+    <input id="a-search" type="search" class="flex-1 px-2 py-2.5 bg-transparent text-base min-w-0" placeholder="অডিও খুঁজুন..." data-bn-ph="অডিও খুঁজুন..." data-en-ph="Search audio...">
+  </div>
+
+  <!-- RESUME WHERE YOU LEFT OFF (sample) -->
+  <section class="mt-6" aria-labelledby="a-resume-h">
+    <h2 id="a-resume-h" class="serif text-xl font-semibold" data-bn="যেখানে থেমেছিলেন" data-en="Where you left off">যেখানে থেমেছিলেন</h2>
+    <div class="ob-card relative p-4 sm:p-5 mt-3">
+      <span class="ob-bookmark-tab" aria-hidden="true"></span>
+      <div class="flex items-start gap-3">
+        <span class="ob-chip-ic accent-soft-bg"><svg class="ob-ic ob-ic-lg accent-text" aria-hidden="true"><use href="#ob-ic-book-open"/></svg></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold" style="color:var(--muted)"><span class="px-2 py-0.5 rounded-full" style="background:var(--gold-soft);color:var(--gold)" data-bn="নমুনা" data-en="Sample">নমুনা</span> <span data-bn="অডিওবুক" data-en="Audiobook">অডিওবুক</span></p>
+          <h3 class="font-bold mt-1 leading-snug">নমুনা অডিওবুক — সীরাতে নববী, পর্ব ১</h3>
+          <p class="text-sm mt-0.5" style="color:var(--muted)" data-bn="নমুনা পাঠক · মোট ৪৫ মিনিট (নমুনা)" data-en="Sample narrator · 45 min total (sample)">নমুনা পাঠক · মোট ৪৫ মিনিট (নমুনা)</p>
+          <div class="mt-3 h-2 rounded-full overflow-hidden" style="background:var(--line)" role="img" aria-label="Sample progress: 40 percent">
+            <div class="h-full accent-bg rounded-full" style="width:40%"></div>
+          </div>
+          <p class="text-xs mt-1.5" style="color:var(--muted)" data-bn="নমুনা অগ্রগতি: ৪০% শোনা হয়েছে" data-en="Sample progress: 40% listened">নমুনা অগ্রগতি: ৪০% শোনা হয়েছে</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" disabled class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-play"/></svg><span data-bn="শুনতে থাকুন" data-en="Continue listening">শুনতে থাকুন</span></button>
+        <button type="button" disabled class="font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" style="background:var(--surface);border:1px solid var(--line)" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-download"/></svg><span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></button>
+      </div>
+      <p class="text-xs mt-3" style="color:var(--muted)" data-bn="চালু হলে এখানে আপনার শেষ শোনা অডিওটি দেখা যাবে, আর অফলাইনে শোনার জন্য ডাউনলোড করা যাবে।" data-en="Once live, your last-listened audio will appear here, with download for offline listening.">চালু হলে এখানে আপনার শেষ শোনা অডিওটি দেখা যাবে, আর অফলাইনে শোনার জন্য ডাউনলোড করা যাবে।</p>
+    </div>
+  </section>
+
+  <!-- CATEGORY TABS -->
+  <section class="mt-7" aria-labelledby="a-cats-h">
+    <h2 id="a-cats-h" class="sr-only" data-bn="অডিওর ধরন" data-en="Audio types">অডিওর ধরন</h2>
+    <div id="a-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Audio categories">
+      <button type="button" role="tab" aria-selected="true" data-a-tab="all" class="a-tab on rounded-full px-4 py-2 text-sm font-bold transition accent-bg text-white" data-bn="সব অডিও" data-en="All audio">সব অডিও</button>
+      <button type="button" role="tab" aria-selected="false" data-a-tab="tilawat" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="কুরআন তিলাওয়াত" data-en="Qur'an recitation">কুরআন তিলাওয়াত</button>
+      <button type="button" role="tab" aria-selected="false" data-a-tab="lecture" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="বক্তৃতা" data-en="Lectures">বক্তৃতা</button>
+      <button type="button" role="tab" aria-selected="false" data-a-tab="nasheed" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="নাশিদ" data-en="Nasheed">নাশিদ</button>
+      <button type="button" role="tab" aria-selected="false" data-a-tab="audiobook" class="a-tab rounded-full px-4 py-2 text-sm font-bold transition" style="background:var(--surface);border:1px solid var(--line)" data-bn="অডিওবুক" data-en="Audiobooks">অডিওবুক</button>
+    </div>
+  </section>
+
+  <!-- FEATURED AUDIO (sample) -->
+  <section class="mt-5" aria-labelledby="a-featured-h">
+    <h2 id="a-featured-h" class="serif text-xl font-semibold" data-bn="বিশেষ অডিও" data-en="Featured audio">বিশেষ অডিও</h2>
+    <article class="ob-card relative p-4 sm:p-5 mt-3">
+      <span class="ob-bookmark-tab" aria-hidden="true"></span>
+      <div class="flex items-start gap-3">
+        <span class="ob-chip-ic accent-soft-bg"><svg class="ob-ic ob-ic-lg accent-text" aria-hidden="true"><use href="#ob-ic-music"/></svg></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold" style="color:var(--muted)"><span class="px-2 py-0.5 rounded-full" style="background:var(--gold-soft);color:var(--gold)" data-bn="নমুনা" data-en="Sample">নমুনা</span> <span data-bn="কুরআন তিলাওয়াত" data-en="Qur'an recitation">কুরআন তিলাওয়াত</span></p>
+          <h3 class="font-bold mt-1 leading-snug">নমুনা তিলাওয়াত — সূরা আল-ফাতিহা</h3>
+          <p class="text-sm mt-0.5" style="color:var(--muted)" data-bn="নমুনা ক্বারী · ২ মিনিট (নমুনা) · উৎস: YouTube (পরিকল্পিত)" data-en="Sample reciter · 2 min (sample) · Source: YouTube (planned)">নমুনা ক্বারী · ২ মিনিট (নমুনা) · উৎস: YouTube (পরিকল্পিত)</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" disabled class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-play"/></svg><span data-bn="শুনুন" data-en="Listen">শুনুন</span></button>
+        <button type="button" disabled class="font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2 opacity-60" style="background:var(--surface);border:1px solid var(--line)" title="Audio is not live yet"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-download"/></svg><span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></button>
+      </div>
+    </article>
+  </section>
+
+  <!-- TRACK LISTS (sample) -->
+  <section class="mt-7" aria-labelledby="a-list-h">
+    <div class="flex items-baseline justify-between px-0.5">
+      <h2 id="a-list-h" class="serif text-xl font-semibold" data-bn="অডিও তালিকা" data-en="Audio list">অডিও তালিকা</h2>
+      <span class="text-sm font-bold" style="color:var(--muted)" data-bn="নমুনা তালিকা" data-en="Sample list">নমুনা তালিকা</span>
+    </div>
+    <div id="a-tracks" class="mt-3 space-y-3">
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="tilawat" data-hay="নমুনা তিলাওয়াত সূরা আল-ফাতিহা কুরআন">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা তিলাওয়াত — সূরা আল-ফাতিহা</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">কুরআন তিলাওয়াত · নমুনা ক্বারী · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">২:০০</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="tilawat" data-hay="নমুনা তিলাওয়াত সূরা আল-ইখলাস কুরআন">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা তিলাওয়াত — সূরা আল-ইখলাস</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">কুরআন তিলাওয়াত · নমুনা ক্বারী · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">১:১৫</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="lecture" data-hay="নমুনা বক্তৃতা আকীদা সহজ পরিচয়">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা বক্তৃতা — আকীদার সহজ পরিচয়</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">বক্তৃতা · নমুনা বক্তা · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৩৮:২০</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="lecture" data-hay="নমুনা বক্তৃতা নামাজের গুরুত্ব">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা বক্তৃতা — নামাজের গুরুত্ব</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">বক্তৃতা · নমুনা বক্তা · <span data-bn="উৎস: Google Drive (পরিকল্পিত)" data-en="Source: Google Drive (planned)">উৎস: Google Drive (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৫২:১০</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="nasheed" data-hay="নমুনা নাশিদ হামদ">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা নাশিদ — হামদ</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">নাশিদ · নমুনা শিল্পী · <span data-bn="উৎস: Telegram (পরিকল্পিত)" data-en="Source: Telegram (planned)">উৎস: Telegram (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৪:৩০</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+      <article class="ob-card p-4 sm:p-5 a-track" data-a-cat="audiobook" data-hay="নমুনা অডিওবুক সীরাতে নববী পর্ব ১">
+        <div class="flex items-center gap-3">
+          <button type="button" disabled class="w-11 h-11 rounded-full accent-bg text-white flex items-center justify-center shrink-0 opacity-60" title="Audio is not live yet" aria-label="Play sample (disabled)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-play"/></svg></button>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-bold leading-snug">নমুনা অডিওবুক — সীরাতে নববী, পর্ব ১</h3>
+            <p class="text-xs mt-0.5" style="color:var(--muted)">অডিওবুক · নমুনা পাঠক · <span data-bn="উৎস: YouTube (পরিকল্পিত)" data-en="Source: YouTube (planned)">উৎস: YouTube (পরিকল্পিত)</span></p>
+          </div>
+          <span class="text-xs font-bold shrink-0" style="color:var(--muted)">৪৫:০০</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:inline" style="background:var(--gold-soft);color:var(--gold)">নমুনা</span>
+        </div>
+      </article>
+    </div>
+    <div id="a-nomatch" class="hidden ob-card text-center py-10 px-4 mt-3">
+      <p class="font-bold" data-bn="এই খোঁজে কোনো নমুনা অডিও মেলেনি।" data-en="No sample audio matches this search.">এই খোঁজে কোনো নমুনা অডিও মেলেনি।</p>
+    </div>
+  </section>
+
+  <!-- HOW AUDIO WILL WORK -->
+  <section class="mt-8" aria-labelledby="a-how-h">
+    <h2 id="a-how-h" class="serif text-xl font-semibold" data-bn="অডিও কীভাবে আসবে" data-en="How audio will work">অডিও কীভাবে আসবে</h2>
+    <div class="ob-card p-4 sm:p-5 mt-3">
+      <ul class="space-y-2.5 text-sm leading-relaxed">
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="অডিও YouTube, Google Drive আর Telegram থেকে আসবে — কোনো বাড়তি খরচ ছাড়াই।" data-en="Audio will come from YouTube, Google Drive and Telegram — at no extra cost.">অডিও YouTube, Google Drive আর Telegram থেকে আসবে — কোনো বাড়তি খরচ ছাড়াই।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শোনার অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত হবে — যেখানে থেমেছিলেন, সেখান থেকেই শুনতে পারবেন।" data-en="Listening progress will be saved on your device — pick up right where you left off.">শোনার অগ্রগতি আপনার ডিভাইসেই সংরক্ষিত হবে — যেখানে থেমেছিলেন, সেখান থেকেই শুনতে পারবেন।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="অফলাইনে শোনার জন্য ডাউনলোডের ব্যবস্থা থাকবে।" data-en="Downloads will be available for offline listening.">অফলাইনে শোনার জন্য ডাউনলোডের ব্যবস্থা থাকবে।</span></li>
+        <li class="flex gap-2"><svg class="ob-ic ob-ic-sm accent-text mt-0.5 shrink-0" aria-hidden="true"><use href="#ob-ic-check"/></svg><span data-bn="শুধু ইসলামিক অডিও — কোনো গান, নাটক বা লাইভ রেডিও নয়।" data-en="Islamic audio only — no music, drama or live radio.">শুধু ইসলামিক অডিও — কোনো গান, নাটক বা লাইভ রেডিও নয়।</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BACK TO BOOKS -->
+  <section class="ob-card p-5 sm:p-6 mt-8 text-center">
+    <h2 class="serif text-xl font-semibold" data-bn="অডিও আসার আগ পর্যন্ত" data-en="Until the audio arrives">অডিও আসার আগ পর্যন্ত</h2>
+    <p class="text-sm mt-2 leading-relaxed" style="color:var(--muted)" data-bn="অডিও চালু না হওয়া পর্যন্ত বই পড়ুন — অডিও এলেই এখানে পাবেন।" data-en="Until the audio is live, keep reading — the audio will appear here when it arrives.">অডিও চালু না হওয়া পর্যন্ত বই পড়ুন — অডিও এলেই এখানে পাবেন।</p>
+    <div class="flex flex-wrap justify-center gap-2 mt-5">
+      <a href="{{ '/browse/' | relative_url }}" class="accent-bg text-white font-bold rounded-full px-5 py-2.5 inline-flex items-center gap-2"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-book-open"/></svg><span data-bn="বই পড়ুন" data-en="Read books">বই পড়ুন</span></a>
+      <a href="{{ '/forum/' | relative_url }}" class="font-bold rounded-full px-5 py-2.5" style="background:var(--surface);border:1px solid var(--line)" data-bn="ফোরাম দেখুন" data-en="See the forum">ফোরাম দেখুন</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var currentTab = 'all';
+  var q = document.getElementById('a-search');
+  function apply(){
+    var needle = q ? q.value.trim().toLowerCase() : '';
+    var shown = 0;
+    document.querySelectorAll('.a-track').forEach(function(row){
+      var catOk = currentTab === 'all' || row.getAttribute('data-a-cat') === currentTab;
+      var hay = (row.getAttribute('data-hay') || '') + ' ' + row.textContent;
+      var qOk = !needle || hay.toLowerCase().indexOf(needle) !== -1;
+      var hit = catOk && qOk;
+      row.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.getElementById('a-nomatch').classList.toggle('hidden', shown > 0);
+  }
+  document.querySelectorAll('.a-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTab = btn.getAttribute('data-a-tab');
+      document.querySelectorAll('.a-tab').forEach(function(b){
+        var on = b === btn;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.classList.toggle('on', on);
+        b.classList.toggle('accent-bg', on);
+        b.classList.toggle('text-white', on);
+      });
+      apply();
+    });
+  });
+  if (q) q.addEventListener('input', apply);
+})();
+</script>

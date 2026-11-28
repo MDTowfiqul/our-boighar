@@ -83,16 +83,18 @@ var OB_BOOKS = [{% for b in site.books %}{
           <h1 class="serif text-2xl sm:text-3xl font-semibold" data-bn="আমার প্রোফাইল" data-en="My Profile">আমার প্রোফাইল</h1>
           <span id="user-rank-badge" class="acct-only accent-soft-bg accent-text text-sm font-bold rounded-[8px] px-3 py-1 inline-flex items-center gap-1.5"></span>
         </div>
-        <p class="acct-only text-neutral-500 dark:text-neutral-400 truncate"><span id="user-name" class="font-bold" style="color:var(--ink)"></span> <span id="user-handle"></span></p>
+        <p class="acct-only text-neutral-500 dark:text-neutral-400 truncate"><span id="user-name" class="font-bold" style="color:var(--ink)"></span></p>
+        <p class="acct-only text-sm text-neutral-500 dark:text-neutral-400 truncate"><span id="user-handle"></span></p>
         <p class="acct-only text-sm text-neutral-500 dark:text-neutral-400 truncate"><span id="user-email"></span> · <span id="user-points"></span></p>
         <p class="signed-out-only text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="অ্যাকাউন্ট খুললে আপনার তাক, পড়ার ইতিহাস, পয়েন্ট ও র‍্যাংক সব ডিভাইসে সিঙ্ক হবে। পড়া ও ডাউনলোড অ্যাকাউন্ট ছাড়াই ফ্রি থাকবে।" data-en="With an account, your shelves, reading history, points and rank sync across devices. Reading and downloads stay free without an account.">অ্যাকাউন্ট খুললে আপনার তাক, পড়ার ইতিহাস, পয়েন্ট ও র‍্যাংক সব ডিভাইসে সিঙ্ক হবে। পড়া ও ডাউনলোড অ্যাকাউন্ট ছাড়াই ফ্রি থাকবে।</p>
       </div>
     </div>
 
     <!-- Tile grid: every section visible at once, no horizontal slide -->
-    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 mb-5" id="dash-tabs">
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3 mb-5" id="dash-tabs">
       <button data-tab="overview" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold accent-soft-bg accent-text"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg><span class="text-sm leading-tight text-center" data-bn="ইতিহাস" data-en="History">ইতিহাস</span></button>
-      <button data-tab="shelves" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span class="text-sm leading-tight text-center" data-bn="তাক ও নোট" data-en="Shelf & Notes">তাক ও নোট</span></button>
+      <button data-tab="shelves" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span class="text-sm leading-tight text-center" data-bn="তাক" data-en="Shelf">তাক</span></button>
+      <button data-tab="notes" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-file-text"/></svg><span class="text-sm leading-tight text-center" data-bn="নোট" data-en="Notes">নোট</span></button>
       <button data-tab="ranking" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-award"/></svg><span class="text-sm leading-tight text-center" data-bn="র‍্যাংকিং" data-en="Ranking">র‍্যাংকিং</span></button>
       <button data-tab="report" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-alert"/></svg><span class="text-sm leading-tight text-center" data-bn="রিপোর্ট" data-en="Report">রিপোর্ট</span></button>
       <button data-tab="settings" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-settings"/></svg><span class="text-sm leading-tight text-center" data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button>
@@ -117,7 +119,7 @@ var OB_BOOKS = [{% for b in site.books %}{
       </div>
     </section>
 
-    <!-- Shelves & Notes -->
+    <!-- Shelves -->
     <section id="panel-shelves" class="dash-panel hidden">
       <div class="acct-only">
         <form id="form-shelf" class="flex gap-2 mb-5">
@@ -129,20 +131,13 @@ var OB_BOOKS = [{% for b in site.books %}{
         <div id="shelf-list" class="grid sm:grid-cols-2 gap-3"></div>
       </div>
       <p class="signed-out-only text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="অ্যাকাউন্টের তাক সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।" data-en="Account shelves sync across devices — sign in above.">অ্যাকাউন্টের তাক সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।</p>
-      <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm mt-5">
-        <h2 class="font-semibold mb-1" data-bn="এই ডিভাইসে" data-en="On this device">এই ডিভাইসে</h2>
-        <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4"><span id="device-shelf-count" data-bn-digits="0">0</span> <span data-bn="টি বই এই ব্রাউজারে তাকে রাখা আছে" data-en="books saved on your shelf in this browser">টি বই এই ব্রাউজারে তাকে রাখা আছে</span></p>
-        <div id="device-shelf-list" class="flex flex-col gap-3"></div>
-        <div id="device-shelf-empty" class="hidden text-center py-10">
-          <svg class="ob-ic block mx-auto mb-3" style="width:48px;height:48px;color:var(--muted)" aria-hidden="true"><use href="#ob-ic-book"/></svg>
-          <p class="text-lg font-bold" data-bn="আপনার তাক এখনো খালি" data-en="Your shelf is empty">আপনার তাক এখনো খালি</p>
-          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="যেকোনো বইয়ের পেজে গিয়ে “তাকে রাখুন” চাপলেই বইটি এখানে দেখা যাবে।" data-en="Open any book and tap “Add to Shelf” — it will appear here.">যেকোনো বইয়ের পেজে গিয়ে “তাকে রাখুন” চাপলেই বইটি এখানে দেখা যাবে।</p>
-          <a href="{{ '/browse/' | relative_url }}" class="accent-bg inline-block mt-5 text-white font-bold text-sm px-6 py-2.5 rounded-lg" data-bn="বই ব্রাউজ করুন" data-en="Browse Books">বই ব্রাউজ করুন</a>
-        </div>
-      </div>
-      <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm mt-5">
+    </section>
+
+    <!-- Notes -->
+    <section id="panel-notes" class="dash-panel hidden">
+      <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
         <h2 class="serif text-xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-file-text"/></svg> <span data-bn="আমার নোট ও হাইলাইট" data-en="My Notes & Highlights">আমার নোট ও হাইলাইট</span></h2>
-        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে।" data-en="Notes and highlights written in the online reader — “Open at this spot” opens the book right there.">অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে।</p>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে। বইয়ের নামে চাপ দিলে তার নোটগুলো খুলবে।" data-en="Notes and highlights written in the online reader — “Open at this spot” opens the book right there. Tap a book to expand its notes.">অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে। বইয়ের নামে চাপ দিলে তার নোটগুলো খুলবে।</p>
         <div class="relative mt-4">
           <input id="notes-search" type="search" autocomplete="off" placeholder="নোট বা বই খুঁজুন…" data-bn-ph="নোট বা বই খুঁজুন…" data-en-ph="Search notes or books…" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-2.5">
         </div>
@@ -162,8 +157,10 @@ var OB_BOOKS = [{% for b in site.books %}{
         <div class="h-3 bg-neutral-100 dark:bg-neutral-700 rounded-full overflow-hidden">
           <div id="rank-bar" class="h-full accent-bg rounded-full" style="width:0%"></div>
         </div>
-        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-2" data-bn="পয়েন্ট পাবেন: বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, তথ্য ঠিক করলে +২।" data-en="Points: +1 for starting a book, +10 for finishing, +2 for a rating, +1 for shelving, +2 per reading day, +2 for a fix report.">পয়েন্ট পাবেন: বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, তথ্য ঠিক করলে +২।</p>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-2" data-bn="পয়েন্ট পাবেন: বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, লাইক দিলে +২, মন্তব্য করলে +৫, তথ্য ঠিক করলে +৫।" data-en="Points: +1 for starting a book, +10 for finishing, +2 for a rating, +1 for shelving, +2 per reading day, +2 for liking a book, +5 for commenting, +5 for a fix report.">পয়েন্ট পাবেন: বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, লাইক দিলে +২, মন্তব্য করলে +৫, তথ্য ঠিক করলে +৫।</p>
         <p id="my-rank-line" class="text-sm font-bold mt-2"></p>
+        <button id="ranks-toggle" type="button" class="mt-3 border border-neutral-300 dark:border-neutral-600 font-bold rounded-xl px-4 py-2 text-sm" data-bn="সব র‍্যাংক দেখুন" data-en="See all ranks">সব র‍্যাংক দেখুন</button>
+        <div id="ranks-dropdown" class="hidden mt-3 border border-neutral-200 dark:border-neutral-700 rounded-xl overflow-hidden"></div>
       </div>
       <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
         <h2 class="font-semibold mb-1" data-bn="সেরা পাঠক" data-en="Top readers">সেরা পাঠক</h2>
@@ -259,7 +256,7 @@ var OB_BOOKS = [{% for b in site.books %}{
         </div>
         <div>
           <h3 class="font-semibold" data-bn="পয়েন্ট ও র‍্যাংক কীভাবে কাজ করে?" data-en="How do points and ranks work?">পয়েন্ট ও র‍্যাংক কীভাবে কাজ করে?</h3>
-          <p class="text-neutral-600 dark:text-neutral-300" data-bn="বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, ভুল তথ্য জানালে +২। মোট ২০টি ধাপ আছে — সন্ধানী থেকে ইলমের ভান্ডার পর্যন্ত। উঁচু ধাপ শুধু বাড়তি সম্মান দেয়, নিচু ধাপের কোনো সুবিধা কেড়ে নেয় না।" data-en="Starting a book gives +1, finishing +10, rating +2, shelving +1, reading on a day +2, reporting wrong info +2. There are 20 tiers, from সন্ধানী to ইলমের ভান্ডার. Higher tiers only add recognition — they never take anything away from new readers.">বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, ভুল তথ্য জানালে +২। মোট ২০টি ধাপ আছে — সন্ধানী থেকে ইলমের ভান্ডার পর্যন্ত। উঁচু ধাপ শুধু বাড়তি সম্মান দেয়, নিচু ধাপের কোনো সুবিধা কেড়ে নেয় না।</p>
+          <p class="text-neutral-600 dark:text-neutral-300" data-bn="বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, লাইক দিলে +২, মন্তব্য করলে +৫, ভুল তথ্য জানালে +৫। মোট ২০টি ধাপ আছে — সন্ধানী থেকে ইলমের ভান্ডার পর্যন্ত। উঁচু ধাপ শুধু বাড়তি সম্মান দেয়, নিচু ধাপের কোনো সুবিধা কেড়ে নেয় না।" data-en="Starting a book gives +1, finishing +10, rating +2, shelving +1, reading on a day +2, liking +2, commenting +5, reporting wrong info +5. There are 20 tiers, from সন্ধানী to ইলমের ভান্ডার. Higher tiers only add recognition — they never take anything away from new readers.">বই শুরু করলে +১, শেষ করলে +১০, রেটিং দিলে +২, তাকে রাখলে +১, প্রতিদিন পড়লে +২, লাইক দিলে +২, মন্তব্য করলে +৫, ভুল তথ্য জানালে +৫। মোট ২০টি ধাপ আছে — সন্ধানী থেকে ইলমের ভান্ডার পর্যন্ত। উঁচু ধাপ শুধু বাড়তি সম্মান দেয়, নিচু ধাপের কোনো সুবিধা কেড়ে নেয় না।</p>
         </div>
         <div>
           <h3 class="font-semibold" data-bn="আমার তথ্য কি নিরাপদ?" data-en="Is my data safe?">আমার তথ্য কি নিরাপদ?</h3>
@@ -324,6 +321,10 @@ var OB_BOOKS = [{% for b in site.books %}{
     var params = new URLSearchParams(location.search);
     var loginState = params.get('login');
     _deepLinkHistory = params.get('tab') === 'history';
+    // Deep links: ?tab=shelves | ?tab=notes | ?tab=ranking | ?tab=report |
+    // ?tab=settings open that tab; ?tab=history opens ইতিহাস and scrolls
+    // to পড়ার ইতিহাস. Anything else falls back to ইতিহাস.
+    _initialTab = params.get('tab') || 'overview';
     if (loginState === 'error') {
       show($('dash-loading'), false);
       show($('dash-signed-out'), true);
@@ -514,13 +515,17 @@ var OB_BOOKS = [{% for b in site.books %}{
   }
   var currentTab = 'overview';
   var _deepLinkHistory = false;
+  var _initialTab = 'overview';
   function scrollToHistoryHeading() {
     var h = $('history-heading');
     if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // Page-load tab: /shelf/?tab=history opens ইতিহাস and scrolls to পড়ার ইতিহাস.
   function showInitialTab() {
-    showTab('overview');
+    var known = ['overview', 'shelves', 'notes', 'ranking', 'report', 'settings'];
+    var tab = _deepLinkHistory ? 'overview' : (_initialTab || 'overview');
+    if (known.indexOf(tab) < 0) tab = 'overview';
+    showTab(tab);
     if (_deepLinkHistory) {
       setTimeout(scrollToHistoryHeading, 400);
       setTimeout(function () { _deepLinkHistory = false; }, 5000);
@@ -538,8 +543,9 @@ var OB_BOOKS = [{% for b in site.books %}{
     var panel = $('panel-' + name);
     if (panel) panel.classList.remove('hidden');
     if (name === 'overview') { loadOverview(); if (user) loadHistory(); }
-    if (name === 'shelves') { if (user) loadShelves(); renderDeviceShelf(); renderNotesSection(); }
-    if (name === 'ranking') { loadRanking(); if (user) loadStats(); }
+    if (name === 'shelves') { if (user) loadShelves(); }
+    if (name === 'notes') { renderNotesSection(); }
+    if (name === 'ranking') { loadRanking(); if (user) loadStats(); bindRanksToggle(); }
     if (name === 'report' && user && !loaded.report) { loadMyFix(); loaded.report = true; }
   }
   /* ---------- history pagination: 5 at a time, "see more" per section ---------- */
@@ -779,6 +785,39 @@ var OB_BOOKS = [{% for b in site.books %}{
       }
     }).catch(function () {});
   }
+  /* ---------- all ranks dropdown (list comes from GET /api/ranks) ---------- */
+  var _ranksLoaded = false, _ranksBound = false;
+  function bindRanksToggle() {
+    if (_ranksBound) return;
+    var btn = $('ranks-toggle');
+    if (!btn) return;
+    _ranksBound = true;
+    btn.onclick = function () {
+      var box = $('ranks-dropdown');
+      if (!box) return;
+      var opening = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !opening);
+      if (opening && !_ranksLoaded) loadRanks();
+    };
+  }
+  function loadRanks() {
+    var box = $('ranks-dropdown');
+    if (!box) return;
+    API.api('/api/ranks').then(function (d) {
+      _ranksLoaded = true;
+      var tiers = d.tiers || [];
+      var myTier = (d.user && d.user.tier) || 0;
+      if (!tiers.length) { box.innerHTML = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400">' + T('র‍্যাংকের তালিকা পাওয়া যায়নি।', 'Could not load the rank list.') + '</p>'; return; }
+      box.innerHTML = tiers.map(function (t) {
+        var isMe = t.tier === myTier;
+        return '<div class="flex justify-between items-center gap-2 px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-700 last:border-b-0' + (isMe ? ' accent-soft-bg accent-text font-bold' : '') + '">' +
+          '<span><b>#' + window.__obDigits(t.tier) + '</b> · ' + esc(t.name) + (isMe ? ' <span class="text-xs font-bold">· ' + T('আপনি', 'You') + '</span>' : '') + '</span>' +
+          '<span class="text-sm whitespace-nowrap">' + window.__obDigits(t.min_points) + '+ ' + T('পয়েন্ট', 'points') + '</span></div>';
+      }).join('');
+    }).catch(function () {
+      box.innerHTML = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400">' + T('র‍্যাংকের তালিকা পাওয়া যায়নি।', 'Could not load the rank list.') + '</p>';
+    });
+  }
   function loadMyFix() {
     API.api('/api/fix/mine').then(function (d) {
       var rows = d.reports || [];
@@ -807,44 +846,13 @@ var OB_BOOKS = [{% for b in site.books %}{
     _contKind = 'local'; _contShown = HIST_PAGE;
     renderContinue();
   }
-  var BM = 'ourboighar-bookmarks';
-  function getBm() { try { return JSON.parse(localStorage.getItem(BM) || '[]'); } catch (e) { return []; } }
-  function setBm(l) { try { localStorage.setItem(BM, JSON.stringify(l)); } catch (e) {} }
-  function renderDeviceShelf() {
-    var listEl = $('device-shelf-list'), emptyEl = $('device-shelf-empty'), countEl = $('device-shelf-count');
-    if (!listEl) return;
-    var mine = getBm().map(function (id) { return byId[id]; }).filter(Boolean);
-    if (countEl) countEl.textContent = window.__obDigits(mine.length);
-    if (emptyEl) emptyEl.classList.toggle('hidden', mine.length > 0);
-    listEl.innerHTML = mine.map(function (b) {
-      var action = '';
-      if (b.file) action = '<a href="' + READER + '?file=' + encodeURIComponent(b.file) + '&title=' + encodeURIComponent(b.title) + '" class="border border-neutral-300 dark:border-neutral-600 font-bold rounded-[10px] px-4 py-2 text-sm">' + '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-book-open"/></svg>' + ' ' + T('পড়ুন', 'Read') + '</a>';
-      else if (b.gumroad) action = '<a href="' + b.gumroad + '" target="_blank" rel="noopener" class="border border-neutral-300 dark:border-neutral-600 font-bold rounded-[10px] px-4 py-2 text-sm">' + '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-cart"/></svg>' + ' ' + T('Gumroad', 'Gumroad') + '</a>';
-      return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-4 items-center shadow-sm">' +
-        '<a href="' + b.url + '" class="shrink-0"><img src="' + b.cover + '" alt="" class="w-14 h-[84px] object-cover rounded-md shadow"></a>' +
-        '<div class="flex-1 min-w-0">' +
-          '<a href="' + b.url + '" class="font-semibold leading-snug line-clamp-2 hover:text-emerald-700 dark:hover:text-emerald-400">' + esc(bookTitle(b)) + '</a>' +
-          '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">' + esc(b.author) + '</p>' +
-          '<p class="text-xs font-bold text-neutral-400 mt-1">' + esc(window.__obCatName ? window.__obCatName(b.category) : b.category) + ' · ' + esc(b.langlabel) + '</p>' +
-          '<div class="flex flex-wrap gap-2 mt-2.5">' +
-            '<a href="' + b.url + '" class="accent-bg text-white font-bold rounded-lg px-4 py-2 text-sm">' + T('খুলুন', 'Open') + '</a>' +
-            action +
-            '<button data-remove="' + b.id + '" class="font-bold rounded-lg px-4 py-2 text-sm text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">' + T('সরান', 'Remove') + '</button>' +
-          '</div>' +
-        '</div></div>';
-    }).join('');
-    listEl.querySelectorAll('[data-remove]').forEach(function (btn) {
-      btn.onclick = function () {
-        var id = btn.getAttribute('data-remove');
-        setBm(getBm().filter(function (x) { return x !== id; }));
-        renderDeviceShelf();
-      };
-    });
-  }
   var NOTEKEY = 'ob-reader-notes', HLKEY = 'ob-reader-highlights';
   function getNotes() { try { return JSON.parse(localStorage.getItem(NOTEKEY) || '{}'); } catch (e) { return {}; } }
   function getHl() { try { return JSON.parse(localStorage.getItem(HLKEY) || '{}'); } catch (e) { return {}; } }
   var _notesQuery = '';
+  // Collapsed by default; one entry per book id. While a search query is
+  // active, matching books auto-expand so the match is visible.
+  var _notesExpanded = {};
   function renderNotesSection() {
     var list = $('notes-list'), emptyEl = $('notes-empty'), noResEl = $('notes-noresult');
     if (!list) return;
@@ -874,10 +882,12 @@ var OB_BOOKS = [{% for b in site.books %}{
       byBook[id].items.push(it);
     });
     list.innerHTML = groups.map(function (g) {
-      var head = '<div class="flex items-center gap-3">' +
-        '<a href="' + g.b.url + '" class="shrink-0"><img src="' + esc(g.b.cover) + '" alt="" class="w-10 h-[60px] object-cover rounded-md shadow"></a>' +
-        '<div class="min-w-0 flex-1"><a href="' + g.b.url + '" class="font-semibold leading-snug line-clamp-2 hover:underline">' + esc(bookTitle(g.b)) + '</a>' +
-        '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">' + window.__obDigits(g.items.length) + ' ' + T('টি নোট / হাইলাইট', 'notes / highlights') + '</p></div></div>';
+      var open = !!q || !!_notesExpanded[g.b.id];
+      var head = '<button type="button" class="w-full text-left flex items-center gap-3" data-notes-toggle="' + esc(g.b.id) + '">' +
+        '<img src="' + esc(g.b.cover) + '" alt="" class="w-10 h-[60px] object-cover rounded-md shadow shrink-0">' +
+        '<span class="min-w-0 flex-1"><span class="block font-semibold leading-snug line-clamp-2">' + esc(bookTitle(g.b)) + '</span>' +
+        '<span class="block text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">' + window.__obDigits(g.items.length) + ' ' + T('টি নোট / হাইলাইট', 'notes / highlights') + '</span></span>' +
+        '<svg class="ob-ic ob-ic-sm shrink-0" style="' + (open ? 'transform:rotate(180deg)' : '') + '" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg></button>';
       var rows = g.items.map(function (it) {
         var badge = it.kind === 'note' ? '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-file-text"/></svg>' + ' ' + T('নোট', 'Note') : '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-edit"/></svg>' + ' ' + T('হাইলাইট', 'Highlight');
         var link = READER + '?file=' + encodeURIComponent(it.f) + '&title=' + encodeURIComponent(it.b.title) + (it.cfi ? '&cfi=' + encodeURIComponent(it.cfi) : '');
@@ -890,8 +900,18 @@ var OB_BOOKS = [{% for b in site.books %}{
             '<button data-dropnote="' + it._i + '" class="font-bold rounded-lg px-4 py-2 text-sm text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60">' + T('সরান', 'Remove') + '</button>' +
           '</div></div>';
       }).join('');
-      return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 shadow-sm">' + head + rows + '</div>';
+      return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 shadow-sm">' + head + '<div data-notes-body="' + esc(g.b.id) + '" class="' + (open ? '' : 'hidden') + '">' + rows + '<div class="border-t border-neutral-100 dark:border-neutral-700 pt-3 mt-3"><a href="' + g.b.url + '" class="accent-text text-sm font-bold hover:underline">' + T('বইটি খুলুন →', 'Open the book →') + '</a></div></div></div>';
     }).join('');
+    list.querySelectorAll('[data-notes-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-notes-toggle');
+        _notesExpanded[id] = !_notesExpanded[id];
+        var body = list.querySelector('[data-notes-body="' + id + '"]');
+        if (body) body.classList.toggle('hidden', !_notesExpanded[id]);
+        var chev = btn.querySelector('.ob-ic');
+        if (chev) chev.style.transform = _notesExpanded[id] ? 'rotate(180deg)' : '';
+      });
+    });
     list.querySelectorAll('[data-dropnote]').forEach(function (btn) {
       btn.onclick = function () {
         var it = items[+btn.getAttribute('data-dropnote')];
@@ -905,7 +925,6 @@ var OB_BOOKS = [{% for b in site.books %}{
   }
   function renderLocal() {
     renderLocalContinue();
-    renderDeviceShelf();
     renderNotesSection();
   }
   /* ---------- homepage setup: which sections show, in what order ---------- */
