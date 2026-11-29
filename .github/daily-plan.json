@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "plan": [
+    {
+      "slot": "fajr",
+      "prayer": "Fajr",
+      "time": "2026-11-29T05:30:00+06:00",
+      "kind": "single",
+      "book_id": "the-muslim-home-40-recommendations",
+      "caption": "The Muslim Home: 40 Recommendations\n\nইংরেজিতে লেখা এই বইটি পরিবার বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Salih Al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-muslim-home-40-recommendations/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-muslim-home-40-recommendations.jpg"
+    },
+    {
+      "slot": "dhuhr",
+      "prayer": "Dhuhr",
+      "time": "2026-11-29T12:11:00+06:00",
+      "kind": "single",
+      "book_id": "dont-be-sad",
+      "caption": "Don't Be Sad\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Dr. Aaidh ibn Abdullah al-Qarni\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/dont-be-sad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-dont-be-sad.jpg"
+    },
+    {
+      "slot": "asr",
+      "prayer": "Asr",
+      "time": "2026-11-29T16:02:00+06:00",
+      "kind": "category",
+      "category": "History",
+      "book_ids": [
+        "al-bidayah-wan-nihayah-vol-1",
+        "bharat-ovhijan-3",
+        "ibne-botutar-safarnama"
+      ],
+      "caption": "ইতিহাস — বইয়ের সংগ্রহ\n\nইতিহাস জানলে বোঝা যায় মুসলিম উম্মাহ কীভাবে এগিয়েছে, আর কোথায় ভুল হয়েছে। এই বিভাগের বইগুলো ইসলামের ইতিহাস, সভ্যতা ও গুরুত্বপূর্ণ ঘটনা নিয়ে লেখা।\n\nআজকের তিনটি বই:\n\n১। আল বিদায়া ওয়ান নিহায়া ১ম খন্ড — ইবনে কাসীর আদ-দামেশকী (র)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-1/\n২। ভারত অভিযান (৩য় খণ্ড) — এনায়েতুল্লাহ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bharat-ovhijan-3/\n৩। ইবনে বতুতার সফরনামা — ইবন বতুতা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/ibne-botutar-safarnama/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-bidayah-wan-nihayah-vol-1.jpg"
+    },
+    {
+      "slot": "maghrib",
+      "prayer": "Maghrib",
+      "time": "2026-11-29T17:38:00+06:00",
+      "kind": "single",
+      "book_id": "kara-jannati-kumarider-bhalobashe",
+      "caption": "কারা জান্নাতী কুমারীদের ভালোবাসে\n\nকারা জান্নাতী কুমারীদের ভালোবাসে — ড. আব্দুল্লাহ আযযামের রচনা; শহীদদের মর্যাদা ও জান্নাতের হূরদের প্রতি আকাঙ্ক্ষা জাগানো আলোচনা।\n\nলেখক: ড. আব্দুল্লাহ আযযাম রহ.\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/kara-jannati-kumarider-bhalobashe/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-kara-jannati-kumarider-bhalobashe.jpg"
+    },
+    {
+      "slot": "isha",
+      "prayer": "Isha",
+      "time": "2026-11-29T18:57:00+06:00",
+      "kind": "tip",
+      "tip": "ইপাব বই কীভাবে পড়বেন",
+      "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": null
+    }
+  ]
+}
