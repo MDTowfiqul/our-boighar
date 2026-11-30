@@ -1,54 +1,54 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-11-29T05:30:00+06:00",
+      "time": "2026-11-30T05:26:00+06:00",
       "kind": "single",
-      "book_id": "the-muslim-home-40-recommendations",
-      "caption": "The Muslim Home: 40 Recommendations\n\nইংরেজিতে লেখা এই বইটি পরিবার বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Salih Al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-muslim-home-40-recommendations/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-muslim-home-40-recommendations.jpg"
+      "book_id": "upodesh",
+      "caption": "উপদেশ\n\nউপদেশ — আব্দুর রাযযাক বিন ইউসুফের হৃদয়স্পর্শী নসীহত; ঈমান, আমল ও চরিত্র সংশোধনের জন্য সংক্ষিপ্ত ও কার্যকর উপদেশ সংকলন।\n\nলেখক: আব্দুর রাযযাক বিন ইউসুফ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/upodesh/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-upodesh.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-11-29T12:11:00+06:00",
+      "time": "2026-11-30T12:11:00+06:00",
       "kind": "single",
-      "book_id": "dont-be-sad",
-      "caption": "Don't Be Sad\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Dr. Aaidh ibn Abdullah al-Qarni\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/dont-be-sad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-dont-be-sad.jpg"
+      "book_id": "bavichar-somokamitar-voyaboho-poritoti",
+      "caption": "ব্যভিচার ও সমকামিতার ভয়াবহ পরিণতি\n\nব্যভিচার ও সমকামিতার ভয়াবহ পরিণতি এবং তার প্রতিকার — কুরআন-হাদীসের আলোকে এই সামাজিক ব্যাধির ক্ষতি ও বাঁচার উপায় নিয়ে সতর্কতামূলক আলোচনা।\n\nলেখক: মুস্তাফিজুর রহমান ইবনে আব্দুল আজিজ আল-মাদানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/bavichar-somokamitar-voyaboho-poritoti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bavichar-somokamitar-voyaboho-poritoti.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-11-29T16:02:00+06:00",
+      "time": "2026-11-30T16:02:00+06:00",
       "kind": "category",
-      "category": "History",
+      "category": "Spirituality",
       "book_ids": [
-        "al-bidayah-wan-nihayah-vol-1",
-        "bharat-ovhijan-3",
-        "ibne-botutar-safarnama"
+        "stories-of-repentance",
+        "morals-behaviours-al-akhlaq-wa-al-siyar",
+        "jhogra-bibad-korben-na"
       ],
-      "caption": "ইতিহাস — বইয়ের সংগ্রহ\n\nইতিহাস জানলে বোঝা যায় মুসলিম উম্মাহ কীভাবে এগিয়েছে, আর কোথায় ভুল হয়েছে। এই বিভাগের বইগুলো ইসলামের ইতিহাস, সভ্যতা ও গুরুত্বপূর্ণ ঘটনা নিয়ে লেখা।\n\nআজকের তিনটি বই:\n\n১। আল বিদায়া ওয়ান নিহায়া ১ম খন্ড — ইবনে কাসীর আদ-দামেশকী (র)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-1/\n২। ভারত অভিযান (৩য় খণ্ড) — এনায়েতুল্লাহ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bharat-ovhijan-3/\n৩। ইবনে বতুতার সফরনামা — ইবন বতুতা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/ibne-botutar-safarnama/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-bidayah-wan-nihayah-vol-1.jpg"
+      "caption": "আধ্যাত্মিকতা — বইয়ের সংগ্রহ\n\nমনকে পরিশুদ্ধ করাই তাযকিয়া। এই বিভাগের বইগুলো অন্তরের রোগ, আল্লাহর সঙ্গে সম্পর্ক আর আত্মশুদ্ধির পথ নিয়ে লেখা। যারা ভেতর থেকে বদলাতে চান, তাঁদের জন্য।\n\nআজকের তিনটি বই:\n\n১। Stories of Repentance — Salih Al-Munajjid\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/stories-of-repentance/\n২। Morals & Behaviours - Al Akhlaq Wa Al-Siyar — Ibn Hazm Al Andaloosee\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/morals-behaviours-al-akhlaq-wa-al-siyar/\n৩। ঝগড়া বিবাদ করবেন না — মুহাম্মাদ সালেহ আল-মুনাজ্জিদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jhogra-bibad-korben-na/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-stories-of-repentance.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-11-29T17:38:00+06:00",
+      "time": "2026-11-30T17:38:00+06:00",
       "kind": "single",
-      "book_id": "kara-jannati-kumarider-bhalobashe",
-      "caption": "কারা জান্নাতী কুমারীদের ভালোবাসে\n\nকারা জান্নাতী কুমারীদের ভালোবাসে — ড. আব্দুল্লাহ আযযামের রচনা; শহীদদের মর্যাদা ও জান্নাতের হূরদের প্রতি আকাঙ্ক্ষা জাগানো আলোচনা।\n\nলেখক: ড. আব্দুল্লাহ আযযাম রহ.\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/kara-jannati-kumarider-bhalobashe/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-kara-jannati-kumarider-bhalobashe.jpg"
+      "book_id": "kitabut-tawhid-bengali",
+      "caption": "কিতাবুত তাওহীদ\n\nকিতাবুত তাওহীদ — শাইখ মুহাম্মদ ইবনে আব্দুল ওয়াহহাবের অমর রচনার বাংলা অনুবাদ; তাওহীদের অধ্যায়ভিত্তিক দলিল ও ব্যাখ্যা।\n\nলেখক: শাইখ মুহাম্মদ ইবনে আব্দুল ওয়াহহাব (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/kitabut-tawhid-bengali/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-kitabut-tawhid-bengali.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-11-29T18:57:00+06:00",
+      "time": "2026-11-30T18:57:00+06:00",
       "kind": "tip",
-      "tip": "ইপাব বই কীভাবে পড়বেন",
-      "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "Our Reader-এ বই যোগ করা",
+      "caption": "ইবুক পড়ার টিপস: Our Reader-এ বই যোগ করা\n\nবইঘরের বইয়ের পাতায় গিয়ে “Open in Our Reader” চাপুন। Our Reader-এ বইঘরের ক্যাটালগ খুলবে — বইটি খুঁজে Download চাপলেই তা আপনার লাইব্রেরিতে যোগ হবে। এরপর অফলাইনেও বইটি পড়া যাবে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
