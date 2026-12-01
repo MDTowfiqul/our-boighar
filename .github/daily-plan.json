@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-01T05:27:00+06:00",
+      "time": "2026-12-02T05:27:00+06:00",
       "kind": "single",
-      "book_id": "moru-saharay",
-      "caption": "মরু সাহারায়\n\nমরু সাহারায় — ড্যানিশ অভিযাত্রী ন্যূড হলম্বোর ‘Desert Encounter’-এর বাংলা অনুবাদ (অনুবাদ: খালেকদাদ চৌধুরী); সাহারা পাড়ি ও আরব জীবন দেখে ইসলামের প্রতি আকৃষ্ট হওয়ার বিখ্যাত ভ্রমণকাহিনী।\n\nলেখক: ন্যূড হলম্বো · অনুবাদ: খালেকদাদ চৌধুরী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/moru-saharay/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-moru-saharay.jpg"
+      "book_id": "shottokothon-collection-1",
+      "caption": "সত্যকথন (সংকলন ১)\n\nসত্যকথন সংকলন ১ — নাস্তিক ও সংশয়বাদীদের প্রশ্নের দলিলভিত্তিক জবাবের জনপ্রিয় সিরিজের ১–৫৭ নম্বর প্রশ্নোত্তর একত্রে।\n\nলেখক: সত্যকথন টিম\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/shottokothon-collection-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-shottokothon-collection-1.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-01T12:12:00+06:00",
+      "time": "2026-12-02T12:12:00+06:00",
       "kind": "single",
-      "book_id": "isa-masih-islamer-ek-nabi",
-      "caption": "ঈসা মসীহ: ইসলামের এক নবী\n\nঈসা মসীহ: ইসলামের এক নবী — মুহাম্মাদ আতাউর রহীমের বিখ্যাত রচনা (‘Jesus: A Prophet of Islam’); ইসলামের দৃষ্টিতে যীশু খ্রিস্টের প্রকৃত পরিচয়।\n\nলেখক: মুহাম্মাদ আতাউর- রহীম\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/isa-masih-islamer-ek-nabi/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-isa-masih-islamer-ek-nabi.jpg"
+      "book_id": "aqeedatut-tawheed",
+      "caption": "আক্বীদাতুত তাওহীদ\n\nআক্বীদাতুত তাওহীদ — শাইখ আব্দুর রহমান নাসির আস-সা’দীর রচনা; তাওহীদের আকীদা ও তার পরিপন্থী বিষয়সমূহের সংক্ষিপ্ত ও প্রামাণ্য বিবরণ।\n\nলেখক: আব্দুর রহমান নাসির আস-সাদী (রাহিমাহুল্লাহ)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/aqeedatut-tawheed/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-aqeedatut-tawheed.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-01T16:02:00+06:00",
+      "time": "2026-12-02T16:02:00+06:00",
       "kind": "category",
-      "category": "Biography",
+      "category": "Aqeedah",
       "book_ids": [
-        "khadija-ra-somporke-150-shikkhaniyo-ghotona",
-        "sahabider-alokito-jibon-vol-1",
-        "akabirder-jihadi-jibon"
+        "raful-malam",
+        "kobor-ziyarat-o-koborbashir-kache-shahajyer-abedon",
+        "se-det-i-ebediyye-endless-bliss-fourth-fascicle"
       ],
-      "caption": "জীবনী — বইয়ের সংগ্রহ\n\nভালো মানুষের জীবন পড়লে নিজের জীবনেও পথের দিশা মেলে। এই বিভাগে নবী-রাসূল, সাহাবী ও মনীষীদের জীবনীর বই আছে, যা পড়লে তাঁদের ত্যাগ, চরিত্র ও নেতৃত্ব থেকে অনেক কিছু শেখা যায়।\n\nআজকের তিনটি বই:\n\n১। খাদিজা (রা.) সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা — মুস্তফা মুহাম্মদ আবুল মা'আতী · অনুবাদ: শাইখ আবদুর রহমান বিন মোবারক আলী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/khadija-ra-somporke-150-shikkhaniyo-ghotona/\n২। সাহাবীদের আলোকিত জীবন (১ম খণ্ড) — ড. আবদুর রহমান রাফাত পাশা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sahabider-alokito-jibon-vol-1/\n৩। আকাবিরদের জিহাদী জীবন — মাওলানা শহীদ জিয়াউর রহমান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/akabirder-jihadi-jibon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-khadija-ra-somporke-150-shikkhaniyo-ghotona.jpg"
+      "caption": "আকীদা — বইয়ের সংগ্রহ\n\nআকীদা হলো ঈমানের ভিত্তি। আল্লাহ, ফেরেশতা, কিতাব, নবী-রাসূল, পরকাল — এই বিষয়গুলো ঠিকভাবে জানা থাকলে ঈমান মজবুত হয়। এই বিভাগের বইগুলো আকীদার বিষয়গুলো সহজ ভাষায় বুঝিয়ে দেয়।\n\nআজকের তিনটি বই:\n\n১। রাফউল মালাম — ইবন তাইমিয়া\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/raful-malam/\n২। কবর যিয়ারত ও কবরবাসীর কাছে সাহায্যের আবেদন — শাইখুল ইসলাম ইবনে তাইমিয়া (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/kobor-ziyarat-o-koborbashir-kache-shahajyer-abedon/\n৩। Seâdet-i Ebediyye Endless Bliss Fourth Fascicle — Hüseyn Hilmi Işık\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/se-det-i-ebediyye-endless-bliss-fourth-fascicle/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-raful-malam.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-01T17:38:00+06:00",
+      "time": "2026-12-02T17:38:00+06:00",
       "kind": "single",
-      "book_id": "haji-shariatullah",
-      "caption": "হাজী শরীয়তুল্লাহ\n\nহাজী শরীয়তুল্লাহ — মোশাররফ হোসেন খানের জীবনীগ্রন্থ; ফরায়েজী আন্দোলনের প্রতিষ্ঠাতা ও বাংলার মুসলিম জাগরণের অগ্রদূত হাজী শরীয়তুল্লাহর সংগ্রামী জীবন।\n\nলেখক: মোশাররফ হোসেন খান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/haji-shariatullah/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-haji-shariatullah.jpg"
+      "book_id": "beheshter-sushongbad-pelen-jara",
+      "caption": "বেহেশতের সুসংবাদ পেলেন যারা\n\nবেহেশতের সুসংবাদ পেলেন যারা — নাসির হেলালের রচনা; দুনিয়াতেই জান্নাতের সুসংবাদপ্রাপ্ত আশারায়ে মুবাশশারাসহ বিশিষ্ট সাহাবীগণের জীবন ও ফযীলত।\n\nলেখক: নাসির হেলাল\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/beheshter-sushongbad-pelen-jara/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-beheshter-sushongbad-pelen-jara.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-01T18:57:00+06:00",
+      "time": "2026-12-02T18:57:00+06:00",
       "kind": "tip",
-      "tip": "প্রতিদিন একটু করে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: প্রতিদিন একটু করে পড়ুন\n\nবড় বই দেখে ভয় পাবেন না। প্রতিদিন মাত্র দশ মিনিট পড়লেও মাস শেষে একটি বই শেষ হয়ে যায়। নামাজের পর বা ঘুমের আগে একটু সময় বের করে নিলেই অভ্যাসটা গড়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বুকমার্ক করে রাখুন",
+      "caption": "ইবুক পড়ার টিপস: বুকমার্ক করে রাখুন\n\nবই পড়তে পড়তে যেখানে থামবেন, সেখানে বুকমার্ক দিয়ে রাখুন। বইঘরের পাঠকে বুকমার্ক সেভ থাকে, আর Our Reader-এও আপনার পড়ার জায়গা মনে থাকে। ফলে পরে ঠিক সেখান থেকেই পড়া শুরু করা যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
