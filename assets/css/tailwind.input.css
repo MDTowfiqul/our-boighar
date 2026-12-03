@@ -1,0 +1,5 @@
+/* Our Boighar — Tailwind v3 input. Built output is assets/css/tailwind.css
+   (committed). Rebuild with the command in tailwind.config.js. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

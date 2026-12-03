@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
 <script>
-  /* Guarded: if the Tailwind CDN ever fails, the theme/language/digit
-     code below must still run — never let one CDN hiccup kill the page. */
-  if (window.tailwind) window.tailwind.config = { darkMode: 'class' };
+  /* Tailwind is prebuilt (assets/css/tailwind.css, linked just after the
+     <style> block below) — no CDN script, no runtime compiling. The link
+     sits after this <style> block on purpose: the old CDN injected its
+     styles last, so utilities keep winning over the custom rules here.
+     If you add a NEW Tailwind class anywhere, rebuild the CSS first
+     (command in tailwind.config.js) — the committed file is what ships. */
   /* OB_DEFAULT_DARK — the first-visit default. true = dark first (Midnight
      look, like the xKAF screenshots), false = light first (xKAF's real
      default). A visitor's own saved choice always wins over this. */
@@ -217,6 +219,7 @@
   .ob-rate-star.on{color:var(--accent)}
   .ob-rate-star.on svg path{fill:var(--accent)}
 </style>
+<link rel="stylesheet" href="{{ '/assets/css/tailwind.css' | relative_url }}">
 </head>
 <body class="min-h-screen pb-28">
 <!-- ob-icons: one line-icon set — static SVG states of useanimations.com icons (MIT, https://useanimations.com). The same icons animate via their Lottie .json files; here they are used as a quiet 18px / 2-stroke set. -->

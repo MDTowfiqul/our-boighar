@@ -8,7 +8,7 @@ layout: null
    Rules: same-origin GET only; navigations are network-first (new books
    never go stale); EPUBs and images are cache-first; everything else is
    network-first with a cache fallback. Nothing is uploaded anywhere. */
-var OB_CACHE = 'our-boighar-v1';
+var OB_CACHE = 'our-boighar-v2';
 var SHELL = [
   '{{ '/' | relative_url }}',
   '{{ '/browse/' | relative_url }}',
@@ -16,7 +16,8 @@ var SHELL = [
   '{{ '/tools/' | relative_url }}',
   '{{ '/reader.html' | relative_url }}',
   '{{ '/opds/' | relative_url }}',
-  '{{ '/offline.html' | relative_url }}'
+  '{{ '/offline.html' | relative_url }}',
+  '{{ '/assets/css/tailwind.css' | relative_url }}'
 ];
 var MAX_EPUBS = 5;
 
