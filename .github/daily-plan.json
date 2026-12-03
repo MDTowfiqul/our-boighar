@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-03T05:28:00+06:00",
+      "time": "2026-12-04T05:28:00+06:00",
       "kind": "single",
-      "book_id": "ashabe-rasuler-jibonkotha-vol-5",
-      "caption": "আসহাবে রাসূলের জীবনকথা–৫ম খণ্ড\n\nআসহাবে রাসূলের জীবনকথা (৫ম খণ্ড) — সাহাবায়ে কেরামের জীবনী সিরিজের পঞ্চম খণ্ড।\n\nলেখক: ড. মুহাম্মদ আবদুল মাবুদ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ashabe-rasuler-jibonkotha-vol-5/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ashabe-rasuler-jibonkotha-vol-5.jpg"
+      "book_id": "golden-stories-of-sayyida-khadijah-r-a",
+      "caption": "Golden Stories of Sayyida Khadijah (R.A)\n\nইংরেজিতে লেখা এই বইটি জীবনী বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Abdul Malik Mujahid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/golden-stories-of-sayyida-khadijah-r-a/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-golden-stories-of-sayyida-khadijah-r-a.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-03T12:13:00+06:00",
+      "time": "2026-12-04T12:13:00+06:00",
       "kind": "single",
-      "book_id": "darul-ifta-q-a-2015",
-      "caption": "দারুল ইফতা প্রশ্নোত্তর ২০১৫\n\nদারুল ইফতা প্রশ্নোত্তর ২০১৫ — হাদীছ ফাউন্ডেশন বাংলাদেশের দারুল ইফতা বিভাগের পুরো ২০১৫ সালের মাসিক প্রশ্নোত্তরের সংকলন; দৈনন্দিন মাসআলা-মাসায়েলের নির্ভরযোগ্য সংগ্রহ।\n\nলেখক: হাদীছ ফাউন্ডেশন বাংলাদেশ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/darul-ifta-q-a-2015/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-darul-ifta-q-a-2015.jpg"
+      "book_id": "ar-raheequl-makhtum-bengali",
+      "caption": "আর-রাহীকুল মাখতূম\n\nআর-রাহীকুল মাখতূম — সফিউর রহমান মুবারকপুরীর বিশ্ববিখ্যাত সীরাতগ্রন্থের বাংলা অনুবাদ; রাসূলুল্লাহ ﷺ-এর পূর্ণাঙ্গ জীবনী, যা মুসলিম ওয়ার্ল্ড লীগের প্রতিযোগিতায় প্রথম পুরস্কার পেয়েছিল।\n\nলেখক: শাইখুল হাদীস আল্লামা সফিউর রহমান মুবারকপুরী (রহঃ)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ar-raheequl-makhtum-bengali/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ar-raheequl-makhtum-bengali.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-03T16:03:00+06:00",
+      "time": "2026-12-04T16:03:00+06:00",
       "kind": "category",
-      "category": "Dawah",
+      "category": "Manners & Character",
       "book_ids": [
-        "quran-o-adhunik-biggan-zakir-naik",
-        "islame-asar-golpo",
-        "jamayat-o-oikkyo"
+        "bela-furabar-age-siraji",
+        "hadiser-kissa",
+        "unnoto-jibon"
       ],
-      "caption": "দাওয়াহ — বইয়ের সংগ্রহ\n\nইসলামের সুন্দর কথা মানুষের কাছে পৌঁছে দেওয়াই দাওয়াহ। এই বিভাগের বইগুলো দাওয়াহ কীভাবে দিতে হয়, কী বলতে হয়, আর অমুসলিমদের প্রশ্নের উত্তর কীভাবে দিতে হয় — তা শেখায়।\n\nআজকের তিনটি বই:\n\n১। কুরআন ও আধুনিক বিজ্ঞান — ডা. জাকির নায়েক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-o-adhunik-biggan-zakir-naik/\n২। ইসলামে আসার গল্প — সংকলিত (ইসলামে আসার গল্প পেজ)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islame-asar-golpo/\n৩। জামায়াত ও ঐক্য — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jamayat-o-oikkyo/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quran-o-adhunik-biggan-zakir-naik.jpg"
+      "caption": "আখলাক ও চরিত্র — বইয়ের সংগ্রহ\n\nভালো আখলাক ঈমানের অর্ধেক। এই বিভাগের বইগুলো চরিত্র, আচার-ব্যবহার ও মানুষের সঙ্গে ভালো ব্যবহার নিয়ে লেখা। পড়লে নিজের ভেতরটা বদলাতে সাহায্য করবে।\n\nআজকের তিনটি বই:\n\n১। বেলা ফুরাবার আগে — আবু বকর সিরাজী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bela-furabar-age-siraji/\n২। হাদীসের কিসসা — আকরাম ফারুক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/hadiser-kissa/\n৩। উন্নত জীবন — ডা. লুৎফর রহমান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/unnoto-jibon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bela-furabar-age-siraji.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-03T17:38:00+06:00",
+      "time": "2026-12-04T17:38:00+06:00",
       "kind": "single",
-      "book_id": "talbisul-iblis",
-      "caption": "তালবীসুল ইবলীস\n\nতালবীসুল ইবলীস (শয়তানের ধোঁকা) — ইবনুল জাওযী (র)-এর বিশ্ববিখ্যাত গ্রন্থের বাংলা অনুবাদ (অনুবাদ: আবদুল জলীল): শয়তান কীভাবে আলেম, আবেদ, শাসকসহ সব শ্রেণির মানুষকে ধোঁকা দেয় — তার চমকপ্রদ বিশ্লেষণ। হক লাইব্রেরী প্রকাশিত; প্রথম প্রকাশ: পৌষ ১৩৮০।\n\nলেখক: ইবনুল জাওযী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/talbisul-iblis/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-talbisul-iblis.jpg"
+      "book_id": "the-short-story-of-al-husain-bin-ali-may-allah-be",
+      "caption": "The Short Story of Al-Husain bin ‘Ali, (May Allah be Pleased with him)\n\nইংরেজিতে লেখা এই বইটি ইতিহাস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn Katheer\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-short-story-of-al-husain-bin-ali-may-allah-be/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-short-story-of-al-husain-bin-ali-may-allah-be.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-03T18:57:00+06:00",
+      "time": "2026-12-04T18:57:00+06:00",
       "kind": "tip",
-      "tip": "রাতে পড়ার সময় চোখের যত্ন",
-      "caption": "ইবুক পড়ার টিপস: রাতে পড়ার সময় চোখের যত্ন\n\nরাতে ফোনে পড়লে স্ক্রিনের আলো চোখে লাগে। ডার্ক মোড চালু করে নিন আর অক্ষর একটু বড় করে নিন। এতে চোখ কম ক্লান্ত হয় আর ঘুমেরও সমস্যা হয় না।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "পড়ার সময় নোট নিন",
+      "caption": "ইবুক পড়ার টিপস: পড়ার সময় নোট নিন\n\nযে লাইনটি ভালো লাগল, সেটি হাইলাইট করুন বা ছোট করে লিখে রাখুন। নিজের ভাষায় এক লাইন লিখে রাখলে বইয়ের কথা অনেক দিন মনে থাকে। Our Reader-এ নোট ও হাইলাইটের সুবিধা আছে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
