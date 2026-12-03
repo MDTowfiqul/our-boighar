@@ -209,7 +209,25 @@ layout: null
   var toastT = null;
   function toast(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
 
+  /* PDF progress: same store as EPUB progress ('ob-reader-progress', same
+     entry shape, same 30-book cap as saveProgress in bootEpub). The
+     embedded viewer — the browser's native PDF viewer, or the Drive
+     preview — exposes no scroll/page position to this page (cross-origin
+     for Drive; the native viewer's document is not script-readable even
+     same-origin), so only "opened" is recorded: pct 0, no CFI. That is an
+     honest value, not a measured position. No server sync: OBApi
+     syncProgress is EPUB-only (its bookIdFromFile strips .epub only). */
+  function recordPdfOpened(storeKey){
+    var progress = lsGet('ob-reader-progress', {});
+    progress[storeKey] = { t:title, f:storeKey, cfi:null, chapter:'', pct:0, ts:Date.now() };
+    var keys = Object.keys(progress).sort(function(a,b){ return (progress[b].ts||0) - (progress[a].ts||0); });
+    keys.slice(30).forEach(function(k){ delete progress[k]; });
+    lsSet('ob-reader-progress', progress);
+  }
+
   if(drive){
+    /* Drive preview: no progress recorded — a Drive id maps to no catalog
+       file, so no Continue Reading list could ever match it. */
     document.getElementById('botbar').style.display = 'none';
     viewer.style.bottom = '0';
     viewer.innerHTML = '<iframe id="pdf-frame" src="https://drive.google.com/file/d/' + encodeURIComponent(drive) + '/preview" allow="autoplay"></iframe>';
@@ -228,6 +246,7 @@ layout: null
     return;
   }
   if(/\.pdf(\?|$)/i.test(file)){
+    recordPdfOpened(file);
     document.getElementById('botbar').style.display = 'none';
     viewer.style.bottom = '0';
     viewer.innerHTML = '<iframe id="pdf-frame" src="' + encodeURI(file) + '"></iframe>';
@@ -456,7 +475,7 @@ layout: null
 
   function renderNotes(){
     var el = document.getElementById('notes-list');
-    var html = '<div class="nform"><textarea id="note-text" placeholder="এই বই নিয়ে আপনার নোট লিখুন…"></textarea><button id="note-save">' + '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-save"/></svg>' + ' নোট সংরক্ষণ করুন</button></div>';
+    var html = '<div class="nform"><textarea id="note-text" aria-label="এই বই নিয়ে আপনার নোট লিখুন…" placeholder="এই বই নিয়ে আপনার নোট লিখুন…"></textarea><button id="note-save">' + '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-save"/></svg>' + ' নোট সংরক্ষণ করুন</button></div>';
     html += '<div class="nsec">' + '<svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-memo"/></svg>' + ' আমার নোট (' + bn(myNotes.length) + ')</div>';
     if(!myNotes.length) html += '<div class="empty">এখনো কোনো নোট নেই।</div>';
     myNotes.forEach(function(n, i){

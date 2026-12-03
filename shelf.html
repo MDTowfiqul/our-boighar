@@ -52,17 +52,17 @@ var OB_BOOKS = [{% for b in site.books %}{
       </div>
 
       <form id="form-login" class="space-y-3">
-        <input id="login-email" type="email" required placeholder="Email" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="email">
-        <input id="login-password" type="password" required placeholder="Password" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="current-password">
+        <input id="login-email" type="email" required aria-label="Email" placeholder="Email" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="email">
+        <input id="login-password" type="password" required aria-label="Password" placeholder="Password" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="current-password">
         <div id="turnstile-box"></div>
         <p id="login-err" class="hidden text-red-600 dark:text-red-400 text-sm"></p>
         <button class="accent-bg w-full text-white font-bold rounded-xl py-3" data-bn="সাইন ইন" data-en="Sign in">সাইন ইন</button>
       </form>
 
       <form id="form-register" class="space-y-3 hidden">
-        <input id="reg-name" type="text" required maxlength="60" placeholder="Your name / আপনার নাম" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="name">
-        <input id="reg-email" type="email" required placeholder="Email" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="email">
-        <input id="reg-password" type="password" required minlength="8" placeholder="Password (at least 8 characters)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="new-password">
+        <input id="reg-name" type="text" required maxlength="60" aria-label="Your name / আপনার নাম" placeholder="Your name / আপনার নাম" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="name">
+        <input id="reg-email" type="email" required aria-label="Email" placeholder="Email" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="email">
+        <input id="reg-password" type="password" required minlength="8" aria-label="Password (at least 8 characters)" placeholder="Password (at least 8 characters)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="new-password">
         <div id="turnstile-box-reg"></div>
         <p id="reg-err" class="hidden text-red-600 dark:text-red-400 text-sm"></p>
         <button class="accent-bg w-full text-white font-bold rounded-xl py-3" data-bn="অ্যাকাউন্ট খুলুন" data-en="Create account">অ্যাকাউন্ট খুলুন</button>
@@ -123,7 +123,7 @@ var OB_BOOKS = [{% for b in site.books %}{
     <section id="panel-shelves" class="dash-panel hidden">
       <div class="acct-only">
         <form id="form-shelf" class="flex gap-2 mb-5">
-          <input id="shelf-name" type="text" required maxlength="40" placeholder="New shelf name / নতুন তাকের নাম" class="flex-1 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
+          <input id="shelf-name" type="text" required maxlength="40" aria-label="New shelf name / নতুন তাকের নাম" placeholder="New shelf name / নতুন তাকের নাম" class="flex-1 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
           <button class="accent-bg text-white font-bold rounded-xl px-5" data-bn="তৈরি করুন" data-en="Create">তৈরি করুন</button>
         </form>
         <p id="shelf-err" class="hidden text-red-600 dark:text-red-400 text-sm mb-4"></p>
@@ -139,7 +139,7 @@ var OB_BOOKS = [{% for b in site.books %}{
         <h2 class="serif text-xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-file-text"/></svg> <span data-bn="আমার নোট ও হাইলাইট" data-en="My Notes & Highlights">আমার নোট ও হাইলাইট</span></h2>
         <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে। বইয়ের নামে চাপ দিলে তার নোটগুলো খুলবে।" data-en="Notes and highlights written in the online reader — “Open at this spot” opens the book right there. Tap a book to expand its notes.">অনলাইন রিডারে লেখা নোট ও হাইলাইট — “এই জায়গায় খুলুন” চাপলে বইটি সেই জায়গাতেই খুলবে। বইয়ের নামে চাপ দিলে তার নোটগুলো খুলবে।</p>
         <div class="relative mt-4">
-          <input id="notes-search" type="search" autocomplete="off" placeholder="নোট বা বই খুঁজুন…" data-bn-ph="নোট বা বই খুঁজুন…" data-en-ph="Search notes or books…" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-2.5">
+          <input id="notes-search" type="search" autocomplete="off" aria-label="নোট বা বই খুঁজুন…" placeholder="নোট বা বই খুঁজুন…" data-bn-ph="নোট বা বই খুঁজুন…" data-en-ph="Search notes or books…" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-2.5">
         </div>
         <div id="notes-list" class="flex flex-col gap-3 mt-4"></div>
         <p id="notes-noresult" class="hidden text-sm text-neutral-500 dark:text-neutral-400 mt-4" data-bn="খুঁজে কিছু মেলেনি।" data-en="Nothing matched your search.">খুঁজে কিছু মেলেনি।</p>
@@ -177,12 +177,12 @@ var OB_BOOKS = [{% for b in site.books %}{
         <h2 class="font-semibold mb-3" data-bn="বইয়ের তথ্যে ভুল জানান" data-en="Report wrong book info">বইয়ের তথ্যে ভুল জানান</h2>
         <form id="form-fix" class="space-y-3">
           <div class="relative">
-            <input id="report-book" type="text" autocomplete="off" required placeholder="বইয়ের নাম লিখুন…" data-bn-ph="বইয়ের নাম লিখুন…" data-en-ph="Type the book name…" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
+            <input id="report-book" aria-label="বইয়ের নাম লিখুন…" type="text" autocomplete="off" required placeholder="বইয়ের নাম লিখুন…" data-bn-ph="বইয়ের নাম লিখুন…" data-en-ph="Type the book name…" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
             <div id="report-book-results" class="hidden absolute z-10 inset-x-0 top-full mt-1 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-600 rounded-xl shadow-lg overflow-hidden"></div>
           </div>
           <input type="hidden" id="report-book-id">
           <p id="report-book-link" class="hidden text-sm text-neutral-500 dark:text-neutral-400"><span data-bn="বইয়ের লিংক:" data-en="Book link:">বইয়ের লিংক:</span> <a id="report-book-link-a" href="#" target="_blank" rel="noopener" class="accent-text font-semibold hover:underline break-all"></a></p>
-          <textarea id="fix-message" required rows="3" placeholder="What is wrong? / কী ভুল আছে?" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3"></textarea>
+          <textarea id="fix-message" aria-label="What is wrong? / কী ভুল আছে?" required rows="3" placeholder="What is wrong? / কী ভুল আছে?" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3"></textarea>
           <p id="fix-err" class="hidden text-red-600 dark:text-red-400 text-sm"></p>
           <p id="fix-tg-note" class="hidden text-emerald-700 dark:text-emerald-400 text-sm"></p>
           <textarea id="fix-tg-text" readonly rows="5" class="hidden w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3 text-sm"></textarea>
@@ -196,8 +196,8 @@ var OB_BOOKS = [{% for b in site.books %}{
       <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm mb-5">
         <h2 class="font-semibold mb-3" data-bn="সহায়তা চান" data-en="Ask for support">সহায়তা চান</h2>
         <form id="form-support" class="space-y-3">
-          <input id="support-subject" type="text" maxlength="120" placeholder="Subject (optional) / বিষয় (ঐচ্ছিক)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
-          <textarea id="support-message" required rows="4" placeholder="Write your message / আপনার বার্তা লিখুন" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3"></textarea>
+          <input id="support-subject" aria-label="Subject (optional) / বিষয় (ঐচ্ছিক)" type="text" maxlength="120" placeholder="Subject (optional) / বিষয় (ঐচ্ছিক)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
+          <textarea id="support-message" aria-label="Write your message / আপনার বার্তা লিখুন" required rows="4" placeholder="Write your message / আপনার বার্তা লিখুন" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3"></textarea>
           <p id="support-err" class="hidden text-red-600 dark:text-red-400 text-sm"></p>
           <p id="support-tg-note" class="hidden text-emerald-700 dark:text-emerald-400 text-sm"></p>
           <textarea id="support-tg-text" readonly rows="5" class="hidden w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3 text-sm"></textarea>
@@ -230,8 +230,8 @@ var OB_BOOKS = [{% for b in site.books %}{
         <div id="change-pw-box">
           <h2 class="font-semibold mb-2" data-bn="পাসওয়ার্ড পরিবর্তন" data-en="Change password">পাসওয়ার্ড পরিবর্তন</h2>
           <form id="form-password" class="space-y-3 max-w-sm">
-            <input id="pw-current" type="password" placeholder="Current password" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="current-password">
-            <input id="pw-next" type="password" required minlength="8" placeholder="New password (at least 8 characters)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="new-password">
+            <input id="pw-current" aria-label="Current password" type="password" placeholder="Current password" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="current-password">
+            <input id="pw-next" aria-label="New password (at least 8 characters)" type="password" required minlength="8" placeholder="New password (at least 8 characters)" class="w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3" autocomplete="new-password">
             <p id="pw-err" class="hidden text-red-600 dark:text-red-400 text-sm"></p>
             <p id="pw-ok" class="hidden text-emerald-700 dark:text-emerald-400 text-sm" data-bn="পাসওয়ার্ড পরিবর্তন হয়েছে।" data-en="Password changed.">পাসওয়ার্ড পরিবর্তন হয়েছে।</p>
             <button class="accent-bg text-white font-bold rounded-xl px-5 py-3" data-bn="পরিবর্তন করুন" data-en="Change">পরিবর্তন করুন</button>

@@ -8,6 +8,10 @@ layout: default
   /* One shared size for the four hero buttons (Download, Read, Save, Share):
      same height + padding; colour/border classes on each button stay separate. */
   .ob-hero-btn{display:flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;border-radius:10px;padding:.75rem 1rem;}
+  /* Rating stars are real <button>s — strip the button chrome so they
+     render exactly like the old spans (shared .ob-rate-star rules live
+     in the default layout). */
+  .ob-rate-star{background:none;border:0;padding:0}
 </style>
 {% assign bookfile = page.file %}{% if bookfile %}{% unless bookfile contains '://' %}{% assign bookfile = bookfile | relative_url %}{% endunless %}{% endif %}
 {% assign _opdsfeed = '/opds/book-' | append: page.book_id | append: '.xml' | absolute_url %}
@@ -45,15 +49,14 @@ layout: default
 
         <!-- personal 1-10 rating -->
         <div class="flex items-center gap-2 mt-4 flex-wrap">
-          <span class="text-sm font-bold" data-bn="আপনার রেটিং:" data-en="Your rating:">আপনার রেটিং:</span>
-          <span id="rate-stars" class="flex gap-1 leading-none cursor-pointer select-none"></span>
-          <span id="rate-label" class="text-sm font-bold text-neutral-500 dark:text-neutral-400"></span>
+          <span id="rate-title" class="text-sm font-bold" data-bn="আপনার রেটিং:" data-en="Your rating:">আপনার রেটিং:</span>
+          <span id="rate-stars" role="group" aria-labelledby="rate-title" class="flex gap-1 leading-none cursor-pointer select-none"></span>
+          <span id="rate-label" aria-live="polite" class="text-sm font-bold text-neutral-500 dark:text-neutral-400"></span>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 mt-5">
           {% if page.file %}
-          <a id="continue-btn" href="{{ '/reader.html' | relative_url }}?file={{ bookfile | url_encode }}&title={{ page.title | url_encode }}" class="accent-bg col-span-2 hidden items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><span data-bn="পড়া চালিয়ে যান" data-en="Continue Reading">পড়া চালিয়ে যান</span> · <span id="continue-pct"></span></a>
-          <a href="{{ '/reader.html' | relative_url }}?file={{ bookfile | url_encode }}&title={{ page.title | url_encode }}" class="accent-bg col-span-2 ob-hero-btn text-white"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span data-bn="অনলাইনে পড়ুন" data-en="Read Online">অনলাইনে পড়ুন</span></a>
+          <a id="continue-btn" href="{{ '/reader.html' | relative_url }}?file={{ bookfile | url_encode }}&title={{ page.title | url_encode }}" class="accent-bg col-span-2 flex items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span id="read-btn-label" data-bn="অনলাইনে পড়ুন" data-en="Read Online">অনলাইনে পড়ুন</span><span id="continue-pct" class="hidden"></span></a>
           <a href="https://our-reader.vercel.app/opds?url={{ _opdsfeed | url_encode }}" target="_blank" rel="noopener" class="col-span-2 flex items-center justify-center gap-2 bg-white dark:bg-neutral-700 border-2 border-emerald-600 dark:border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg> <span data-bn="Our Reader-এ খুলুন" data-en="Open in Our Reader">Our Reader-এ খুলুন</span></a>
           <p class="col-span-2 text-[13px] text-neutral-500 dark:text-neutral-400 -mt-1" data-bn="Our Reader-এ এই বইটিই খুলবে — Download চাপলেই আপনার Our Reader লাইব্রেরিতে যোগ হবে।" data-en="Opens this book in Our Reader — tap Download to add it to your Our Reader library.">Our Reader-এ এই বইটিই খুলবে — Download চাপলেই আপনার Our Reader লাইব্রেরিতে যোগ হবে।</p>
           <a href="{{ bookfile }}" download class="ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-download"/></svg> <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></a>
@@ -305,6 +308,14 @@ layout: default
     if (btn.contains(ev.target) || menu.contains(ev.target)) return;
     closeMenu();
   });
+  /* Escape closes the shelf dropdown too (like the reader's panels),
+     and returns focus to the shelf button. */
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
+      closeMenu();
+      btn.focus();
+    }
+  });
   paint();
 
   /* account shelves: learn the shelves + whether this book is already on
@@ -333,7 +344,8 @@ layout: default
     localStorage.setItem('ourboighar-seen', JSON.stringify(seen));
   }catch(e){}
 
-  /* continue reading: show only when reader progress exists for this book */
+  /* continue reading: one button whose label changes with progress —
+     "পড়া চালিয়ে যান · N%" when reader progress exists, else "অনলাইনে পড়ুন" */
   (function(){
     var btn = document.getElementById('continue-btn');
     if (!btn) return;
@@ -342,9 +354,17 @@ layout: default
     var file = {{ bookfile | jsonify }};
     var p = file && prog[file];
     if (p && typeof p.pct === 'number' && p.pct > 0){
-      document.getElementById('continue-pct').textContent = window.__obDigits(p.pct) + '%';
-      btn.classList.remove('hidden');
-      btn.classList.add('flex');
+      var label = document.getElementById('read-btn-label');
+      if (label) {
+        /* swap the data-bn/data-en pair too, so a later language toggle
+           keeps the Continue label instead of restoring "Read Online" */
+        label.setAttribute('data-bn', 'পড়া চালিয়ে যান');
+        label.setAttribute('data-en', 'Continue Reading');
+        label.textContent = en() ? 'Continue Reading' : 'পড়া চালিয়ে যান';
+      }
+      var pct = document.getElementById('continue-pct');
+      pct.textContent = ' · ' + window.__obDigits(p.pct) + '%';
+      pct.classList.remove('hidden');
     }
   })();
 
@@ -368,7 +388,7 @@ layout: default
   var starsEl = document.getElementById('rate-stars'), labelEl = document.getElementById('rate-label');
   function paintRating(){
     var r = getRatings()[BID] || 0, html = '';
-    for (var i = 1; i <= 10; i++) html += '<span data-v="' + i + '" class="ob-rate-star' + (i <= r ? ' on' : '') + '"><svg class="ob-ic" style="width:22px;height:22px" aria-hidden="true"><use href="#ob-ic-star"/></svg></span>';
+    for (var i = 1; i <= 10; i++) html += '<button type="button" data-v="' + i + '" class="ob-rate-star' + (i <= r ? ' on' : '') + '" aria-label="' + (en() ? 'Rate ' + i + ' out of 10' : 'রেটিং ' + window.__obDigits(i) + ' / ১০') + '" aria-pressed="' + (i <= r ? 'true' : 'false') + '"><svg class="ob-ic" style="width:22px;height:22px" aria-hidden="true"><use href="#ob-ic-star"/></svg></button>';
     starsEl.innerHTML = html;
     labelEl.textContent = r ? window.__obDigits(r + '/10') : (en() ? 'Tap to rate' : 'রেটিং দিতে চাপুন');
     Array.prototype.forEach.call(starsEl.children, function(st){

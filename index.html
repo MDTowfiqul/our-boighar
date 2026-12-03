@@ -10,7 +10,6 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
 <div class="max-w-6xl mx-auto px-3 sm:px-4">
   <section class="hero-bg text-white rounded-[20px] mt-3 sm:mt-4 px-4 py-5 sm:px-8 sm:py-7 relative ring-1 ring-white/10">
     <span class="inline-flex items-center gap-2 bg-white/12 border border-white/20 text-amber-200 text-xs sm:text-sm font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-[10px]" style="background:rgba(255,255,255,.12)">
-      <span class="w-2 h-2 rounded-full hero-accent" style="background:var(--accent-bright)"></span>
       <span data-bn-digits="{{ site.books.size }}">{{ site.books.size }}</span> <span data-bn="টি বই, সব বিনামূল্যে" data-en="books, all free">টি বই, সব বিনামূল্যে</span>
     </span>
     <h1 class="serif text-[26px] sm:text-4xl font-semibold leading-tight mt-2 sm:mt-3">
@@ -24,7 +23,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       <span class="pl-2.5 text-neutral-400">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg>
       </span>
-      <input id="f-search" type="search" class="flex-1 px-2 py-2 sm:py-2.5 text-neutral-800 outline-none text-base min-w-0"
+      <input id="f-search" type="search" aria-label="Search books, authors…" class="flex-1 px-2 py-2 sm:py-2.5 text-neutral-800 outline-none text-base min-w-0"
         placeholder="বইয়ের নাম, লেখক বা ধরন" data-bn-ph="বইয়ের নাম, লেখক বা ধরন" data-en-ph="Book name, author or category">
       <button id="go-search" class="accent-bg text-white px-4 sm:px-6 py-2 sm:py-2.5 rounded-[10px] font-bold transition-colors" data-bn="খুঁজুন" data-en="Search">খুঁজুন</button>
     </div>
@@ -71,7 +70,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       <h2 class="serif text-xl sm:text-2xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-award"/></svg> <span data-bn="সেরা ১০০ — শোকেস" data-en="Top 100 — Showcase">সেরা ১০০ — শোকেস</span></h2>
       <a href="{{ '/' | relative_url }}" class="accent-bg text-white text-sm font-bold rounded-[10px] px-4 py-2 inline-flex items-center gap-1.5"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-x"/></svg> <span data-bn="বন্ধ করুন" data-en="Close">বন্ধ করুন</span></a>
     </div>
-    <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="পাঠকদের সবচেয়ে বেশি পড়া ১০টি বই" data-en="The 10 most-read books by our readers">পাঠকদের সবচেয়ে বেশি পড়া ১০টি বই</p>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="সেরা ১০টি বই" data-en="The top 10 books">সেরা ১০টি বই</p>
     <div id="showcase-grid" class="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-3 px-3 scroll-pl-3 sm:mx-0 sm:px-0 sm:scroll-pl-0"></div>
   </section>
 
@@ -89,7 +88,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       <div class="book-card snap-start shrink-0 w-[25vw] sm:w-[176px]" data-id="{{ b.book_id }}" data-alpha="{{ b.alphabet }}" data-cats="{{ b.categories | join: '|' }}" data-hay="{{ b.title }} {{ b.title_en }} {{ b.author }} {{ b.creator }} {{ b.category }}">
         <a href="{{ b.url | relative_url }}" class="block group">
           <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-            <img src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
+            <img loading="lazy" src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
             {% if b.price %}<span class="absolute top-2 left-2 bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</span>{% endif %}
             <span class="absolute top-2 right-2 bg-black/55 text-white text-xs font-bold px-2 py-0.5 rounded">{{ b.language_label }}</span>
           </div>
@@ -129,7 +128,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       {% if b %}
       <a href="{{ b.url | relative_url }}" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
         <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-          <img src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
+          <img loading="lazy" src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
           <span class="absolute top-2 left-2 bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="নতুন" data-en="New">নতুন</span>
         </div>
         <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-2 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ b.title }}" data-en="{{ b.title_en | default: b.title }}">{{ b.title }}</h3>
@@ -164,9 +163,9 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       {% assign sen = "" %}{% for sb in sbooks %}{% if sb.series_en %}{% assign sen = sb.series_en %}{% break %}{% endif %}{% endfor %}
       <a href="{{ '/series/' | relative_url }}{{ sen | slugify }}/" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
         <div class="relative aspect-[2/3] mx-2">
-          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img src="{{ third.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
-          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img src="{{ second.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
-          <img src="{{ first.cover | relative_url }}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
+          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img loading="lazy" src="{{ third.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
+          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img loading="lazy" src="{{ second.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
+          <img loading="lazy" src="{{ first.cover | relative_url }}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
           <span class="absolute -bottom-2 right-0 accent-bg text-white text-xs font-bold rounded-md px-2 py-0.5 shadow"><span data-bn-digits="{{ g.size }}">{{ g.size }}</span> <span data-bn="টি বই" data-en="books">টি বই</span></span>
         </div>
         <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-3.5 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ g.name }}" data-en="{{ first.series_en | default: g.name }}">{{ g.name }}</h3>
@@ -340,11 +339,12 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
 
   /* ---------- xKAF Phase 1: shared catalogue (search.json + popular.json) ---------- */
   var CATALOG = null;
+  var CATALOG_FAILED = false;
   function loadCatalog(){
     if (CATALOG) return CATALOG;
     CATALOG = Promise.all([
-      fetch('{{ "/search.json" | relative_url }}').then(function(r){ return r.ok ? r.json() : []; }),
-      fetch('{{ "/popular.json" | relative_url }}', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : {}; })
+      fetch('{{ "/search.json" | relative_url }}').then(function(r){ if (!r.ok) throw new Error('search.json'); return r.json(); }),
+      fetch('{{ "/popular.json" | relative_url }}', { cache:'no-cache' }).then(function(r){ if (!r.ok) throw new Error('popular.json'); return r.json(); })
     ]).then(function(parts){
       var books = parts[0] || [], ranks = parts[1] || {};
       var byId = {}, byFile = {};
@@ -354,7 +354,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
         if (b.file) byFile[b.file] = b;
       });
       return { books: books, ranks: ranks, byId: byId, byFile: byFile };
-    }).catch(function(){ return { books: [], ranks: {}, byId: {}, byFile: {} }; });
+    }).catch(function(){ CATALOG_FAILED = true; return { books: [], ranks: {}, byId: {}, byFile: {} }; });
     return CATALOG;
   }
   function cardHTML(b, rank){
@@ -385,7 +385,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
     var items = Object.keys(prog).map(function(k){ return prog[k]; })
       .filter(function(p){ return p && p.f && cat.byFile[p.f]; })
       .sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); })
-      .slice(0, 1);
+      .slice(0, 3);
     if (!items.length){
       document.getElementById('continue-list').innerHTML = '';
       document.getElementById('continue-sec').classList.add('hidden');
@@ -481,11 +481,28 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
     window.scrollTo(0, 0);
   }
 
-  loadCatalog().then(function(cat){
-    renderTop100(cat);
-    renderContinue(cat);
-    renderForYou(cat);
-  });
+  /* ---------- catalog failure: one line in place + retry ---------- */
+  function showCatalogError(){
+    var sec = document.getElementById('top100-sec');
+    var row = document.getElementById('row-top100');
+    row.innerHTML = '<p class="text-sm text-neutral-500 dark:text-neutral-400 py-4">তালিকা লোড হয়নি — <button type="button" id="catalog-retry" class="accent-text font-bold hover:underline">আবার চেষ্টা করুন</button></p>';
+    sec.classList.remove('hidden');
+    document.getElementById('catalog-retry').onclick = function(){
+      CATALOG = null; CATALOG_FAILED = false;
+      row.innerHTML = '';
+      sec.classList.add('hidden');
+      loadAndRender();
+    };
+  }
+  function loadAndRender(){
+    loadCatalog().then(function(cat){
+      if (CATALOG_FAILED || !cat.books.length){ showCatalogError(); return; }
+      renderTop100(cat);
+      renderContinue(cat);
+      renderForYou(cat);
+    });
+  }
+  loadAndRender();
 
   /* ---------- homepage setup (My Profile → হোমপেজ সাজান) ---------- */
   var HOME_SECS = ['continue', 'top100', 'popular', 'new', 'foryou', 'cats'];
