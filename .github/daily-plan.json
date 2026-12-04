@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-04T05:28:00+06:00",
+      "time": "2026-12-05T05:29:00+06:00",
       "kind": "single",
-      "book_id": "golden-stories-of-sayyida-khadijah-r-a",
-      "caption": "Golden Stories of Sayyida Khadijah (R.A)\n\nইংরেজিতে লেখা এই বইটি জীবনী বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Abdul Malik Mujahid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/golden-stories-of-sayyida-khadijah-r-a/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-golden-stories-of-sayyida-khadijah-r-a.jpg"
+      "book_id": "hejazer-tufan-vol-2",
+      "caption": "হেজাযের তুফান (২য় খণ্ড)\n\nহেজাযের তুফান (২য় খণ্ড) — আলতামাশের ঐতিহাসিক উপন্যাসের দ্বিতীয় খণ্ড; কাহিনীর ধারাবাহিক পরিণতির দিকে অগ্রযাত্রা।\n\nলেখক: এনায়েতুল্লাহ আলতামাশ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/hejazer-tufan-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hejazer-tufan-vol-2.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-04T12:13:00+06:00",
+      "time": "2026-12-05T12:13:00+06:00",
       "kind": "single",
-      "book_id": "ar-raheequl-makhtum-bengali",
-      "caption": "আর-রাহীকুল মাখতূম\n\nআর-রাহীকুল মাখতূম — সফিউর রহমান মুবারকপুরীর বিশ্ববিখ্যাত সীরাতগ্রন্থের বাংলা অনুবাদ; রাসূলুল্লাহ ﷺ-এর পূর্ণাঙ্গ জীবনী, যা মুসলিম ওয়ার্ল্ড লীগের প্রতিযোগিতায় প্রথম পুরস্কার পেয়েছিল।\n\nলেখক: শাইখুল হাদীস আল্লামা সফিউর রহমান মুবারকপুরী (রহঃ)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ar-raheequl-makhtum-bengali/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ar-raheequl-makhtum-bengali.jpg"
+      "book_id": "quran-o-hadiser-aloke-sohoj-aqeeda",
+      "caption": "কুরআন ও হাদীসের আলোকে সহজ আকীদা\n\nকুরআন ও হাদীসের আলোকে সহজ আকীদা — ড. আহমাদ ইবন আব্দুর রহমান আল-কাযীর রচনা; সবার জন্য সহজ ভাষায় ঈমান ও আকীদার মৌলিক শিক্ষা।\n\nলেখক: ড. আহমাদ ইবন আব্দুর রহমান আল-কাযী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/quran-o-hadiser-aloke-sohoj-aqeeda/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quran-o-hadiser-aloke-sohoj-aqeeda.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-04T16:03:00+06:00",
+      "time": "2026-12-05T16:03:00+06:00",
       "kind": "category",
-      "category": "Manners & Character",
+      "category": "Seerah",
       "book_ids": [
-        "bela-furabar-age-siraji",
-        "hadiser-kissa",
-        "unnoto-jibon"
+        "allahor-rasul-saw-kivabe-namaz-porten",
+        "alor-kafela-vol-1",
+        "rasulullah-er-grihe-ekdin"
       ],
-      "caption": "আখলাক ও চরিত্র — বইয়ের সংগ্রহ\n\nভালো আখলাক ঈমানের অর্ধেক। এই বিভাগের বইগুলো চরিত্র, আচার-ব্যবহার ও মানুষের সঙ্গে ভালো ব্যবহার নিয়ে লেখা। পড়লে নিজের ভেতরটা বদলাতে সাহায্য করবে।\n\nআজকের তিনটি বই:\n\n১। বেলা ফুরাবার আগে — আবু বকর সিরাজী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bela-furabar-age-siraji/\n২। হাদীসের কিসসা — আকরাম ফারুক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/hadiser-kissa/\n৩। উন্নত জীবন — ডা. লুৎফর রহমান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/unnoto-jibon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bela-furabar-age-siraji.jpg"
+      "caption": "সীরাহ — বইয়ের সংগ্রহ\n\nরাসূল ﷺ-এর জীবনীই হলো সীরাহ। তাঁর জীবন পড়লে জানা যায় তিনি কীভাবে চলতেন, কীভাবে মানুষকে ভালোবাসতেন, আর কঠিন সময়ে কীভাবে ধৈর্য ধরতেন। এই বিভাগের বইগুলো সীরাহ নিয়ে।\n\nআজকের তিনটি বই:\n\n১। আল্লাহর রাসুল (ﷺ) কিভাবে নামাজ পড়তেন — আল্লামা হাফিয ইবনুল কায়্যিম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allahor-rasul-saw-kivabe-namaz-porten/\n২। আলোর কাফেলা-১ — ডঃ আব্দুর রহমান রাফাত পাশা (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/alor-kafela-vol-1/\n৩। রাসূলুল্লাহ (সা.)-এর গৃহে একদিন — আব্দুল মালিক আল-কাসেম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/rasulullah-er-grihe-ekdin/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-allahor-rasul-saw-kivabe-namaz-porten.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-04T17:38:00+06:00",
+      "time": "2026-12-05T17:38:00+06:00",
       "kind": "single",
-      "book_id": "the-short-story-of-al-husain-bin-ali-may-allah-be",
-      "caption": "The Short Story of Al-Husain bin ‘Ali, (May Allah be Pleased with him)\n\nইংরেজিতে লেখা এই বইটি ইতিহাস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn Katheer\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-short-story-of-al-husain-bin-ali-may-allah-be/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-short-story-of-al-husain-bin-ali-may-allah-be.jpg"
+      "book_id": "adhorsh-muslim-poribar",
+      "caption": "আদর্শ মুসলিম পরিবার\n\nআদর্শ মুসলিম পরিবার গঠনের পথনির্দেশ — স্বামী-স্ত্রীর অধিকার, সন্তান প্রতিপালন ও পারিবারিক শান্তির ইসলামিক নীতিমালা।\n\nলেখক: জাকেরুল্লাহ আবুল খায়ের\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/adhorsh-muslim-poribar/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-adhorsh-muslim-poribar.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-04T18:57:00+06:00",
+      "time": "2026-12-05T18:58:00+06:00",
       "kind": "tip",
-      "tip": "পড়ার সময় নোট নিন",
-      "caption": "ইবুক পড়ার টিপস: পড়ার সময় নোট নিন\n\nযে লাইনটি ভালো লাগল, সেটি হাইলাইট করুন বা ছোট করে লিখে রাখুন। নিজের ভাষায় এক লাইন লিখে রাখলে বইয়ের কথা অনেক দিন মনে থাকে। Our Reader-এ নোট ও হাইলাইটের সুবিধা আছে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "কঠিন বই ধীরে পড়ুন",
+      "caption": "ইবুক পড়ার টিপস: কঠিন বই ধীরে পড়ুন\n\nসব বই এক গতিতে পড়া যায় না। কঠিন বিষয়ের বই ধীরে পড়ুন, এক অনুচ্ছেদ পড়ে একটু ভাবুন। না বুঝলে আবার পড়ুন। ধীরে পড়লেও বুঝে পড়াই আসল — পাতা গোনা নয়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
