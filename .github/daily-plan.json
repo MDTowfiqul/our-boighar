@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-07T05:30:00+06:00",
+      "time": "2026-12-08T05:31:00+06:00",
       "kind": "single",
-      "book_id": "bible-quran-o-biggyan-osman-gani",
-      "caption": "বাইবেল কোরআন ও বিজ্ঞান\n\nবাইবেল, কোরআন ও বিজ্ঞান — ড. মরিস বুকাইলির বিশ্ববিখ্যাত গবেষণাগ্রন্থের বাংলা অনুবাদ (অনুবাদ: ওসমান গনি, আল কোরআন একাডেমী, প্রথম প্রকাশ ১৯৯৪); ধর্মগ্রন্থ বনাম আধুনিক বিজ্ঞানের তুলনামূলক পর্যালোচনা।\n\nলেখক: ড. মরিস বুকাইলি · অনুবাদ: ওসমান গনি\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/bible-quran-o-biggyan-osman-gani/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bible-quran-o-biggyan-osman-gani.jpg"
+      "book_id": "se-amar-season-2",
+      "caption": "সে আমারঃ সিজন-২\n\nসে আমারঃ সিজন-২ — মোর্শেদা হাবিবের উপন্যাস ‘সে আমার’-এর দ্বিতীয় সিজন; পৌষী ও রাজের কাহিনীর ধারাবাহিক পরিণতি।\n\nলেখক: মোর্শেদা হাবিব\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/se-amar-season-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-se-amar-season-2.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-07T12:14:00+06:00",
+      "time": "2026-12-08T12:15:00+06:00",
       "kind": "single",
-      "book_id": "the-ideal-muslimah",
-      "caption": "The IDEAL MUSLIMAH\n\nইংরেজিতে লেখা এই বইটি নারী বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Dr. Muhammad Ali al-Hashimi\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-ideal-muslimah/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-ideal-muslimah.jpg"
+      "book_id": "char-imamer-aqeedah",
+      "caption": "চার ইমামের আকীদাহ\n\nচার ইমামের আকীদাহ — ইমাম আবু হানীফা, মালেক, শাফেয়ী ও আহমাদ (রহ.)-এর আকীদা একত্রে; প্রমাণ করে চার ইমামই ছিলেন আহলুস সুন্নাহর আকীদার অনুসারী। IslamHouse সূত্রে সংকলিত।\n\nলেখক: একদল অভিজ্ঞ আলেম (সংকলন)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/char-imamer-aqeedah/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-char-imamer-aqeedah.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-07T16:03:00+06:00",
+      "time": "2026-12-08T16:03:00+06:00",
       "kind": "category",
-      "category": "Family",
+      "category": "Hadith",
       "book_ids": [
-        "sukhi-o-sundor-poribar-gothon",
-        "narider-je-bisoygulo-na-janlei-noy",
-        "sahabider-golpo-shono"
+        "hadiser-name-jaliyati",
+        "translation-of-sahih-bukhari",
+        "rasulullah-ja-diyesen-ta-grohon-koro"
       ],
-      "caption": "পরিবার — বইয়ের সংগ্রহ\n\nপরিবার শান্তির জায়গা। স্বামী-স্ত্রী, বাবা-মা ও সন্তানদের পারস্পরিক হক ও দায়িত্ব নিয়ে এই বিভাগের বইগুলো লেখা। পরিবারে শান্তি আনতে এগুলো কাজে আসবে।\n\nআজকের তিনটি বই:\n\n১। সুখী ও সুন্দর পরিবার গঠন — আমির জামান · নাজমা জামান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sukhi-o-sundor-poribar-gothon/\n২। নারীদের যে বিষয়গুলো না জানলেই নয় — আমির জামান · নাজমা জামান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/narider-je-bisoygulo-na-janlei-noy/\n৩। সাহাবীদের গল্প শোন — ইকবাল কবীর মোহন\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sahabider-golpo-shono/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sukhi-o-sundor-poribar-gothon.jpg"
+      "caption": "হাদীস — বইয়ের সংগ্রহ\n\nহাদীস হলো রাসূল ﷺ-এর কথা, কাজ ও অনুমোদনের সংকলন। এই বিভাগের বইগুলো হাদীসের বই ও তার ব্যাখ্যা নিয়ে, যা সুন্নাহকে জানতে ও মানতে সাহায্য করে।\n\nআজকের তিনটি বই:\n\n১। হাদিসের নামে জালিয়াতি: প্রচলিত মিথ্যা হাদীস ও ভিত্তিহীন কাহিনী — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/hadiser-name-jaliyati/\n২। Translation of Sahih Bukhari — M. Muhsin Khan\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/translation-of-sahih-bukhari/\n৩। রাসূলুল্লাহ সা. তোমাদেরকে যা দিয়েছেন তা গ্রহণ কর — আদেল আশ-শিদ্দী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/rasulullah-ja-diyesen-ta-grohon-koro/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hadiser-name-jaliyati.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-07T17:39:00+06:00",
+      "time": "2026-12-08T17:39:00+06:00",
       "kind": "single",
-      "book_id": "usul-at-tafsir-quran-bojhar-mulniti",
-      "caption": "উসূল আত-তাফসীর (কুরআন বোঝার মূলনীতি)\n\nউসূল আত-তাফসীর — ড. আবু আমিনাহ বিলাল ফিলিপসের বিখ্যাত গ্রন্থ; কুরআন বোঝা ও তাফসীরের মূলনীতি, ওহীর ইতিহাস ও তাফসীরের ধারার পরিচিতি।\n\nলেখক: ড. আবু আমিনাহ বিলাল ফিলিপস\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/usul-at-tafsir-quran-bojhar-mulniti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-usul-at-tafsir-quran-bojhar-mulniti.jpg"
+      "book_id": "la-tahzan-dont-be-sad",
+      "caption": "লা তাহযান\n\nলা তাহযান — ‘দুঃখ করো না’: ড. আয়েয আল-কারনীর বিশ্ববিখ্যাত বইয়ের বাংলা অনুবাদ; হতাশা, দুশ্চিন্তা ও বিষণ্নতা থেকে মুক্তির কুরআন-সুন্নাহভিত্তিক অনুপ্রেরণা।\n\nলেখক: ড. আয়েয আল-কারনী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/la-tahzan-dont-be-sad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-la-tahzan-dont-be-sad.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-07T18:58:00+06:00",
+      "time": "2026-12-08T18:59:00+06:00",
       "kind": "tip",
-      "tip": "বই ডাউনলোড করে অফলাইনে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: বই ডাউনলোড করে অফলাইনে পড়ুন\n\nইন্টারনেট না থাকলেও পড়া থামবে না — বইটি একবার ডাউনলোড করে রাখলেই হলো। যাতায়াতের সময় বা নেট না থাকলে ডাউনলোড করা বইগুলো Our Reader-এ অফলাইনে পড়া যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বাচ্চাদের জন্য বই বাছুন",
+      "caption": "ইবুক পড়ার টিপস: বাচ্চাদের জন্য বই বাছুন\n\nবাচ্চাদের ছোট ছোট গল্প আর জীবনীর বই দিয়ে শুরু করান। প্রতিদিন ঘুমের আগে একটু পড়ে শোনালে বইয়ের প্রতি ভালোবাসা গড়ে ওঠে। বইঘরে বাচ্চাদের উপযোগী বইও পাবেন।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
