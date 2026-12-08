@@ -482,3 +482,7 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arober-gotro-o-byaktitto', 'আরবের গোত্র ও ব্যক্তিত্ব', 'আব্দুল্লাহ ইয়াছিন শরীফী', 'Seerah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nobojatoker-1000-nam', 'নবজাতকের ১০০০ নাম', 'আব্দুল্লাহ ইয়াছিন শরীফী', 'Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imandipta-dastan-samagra', 'ঈমানদীপ্ত দাস্তান (সমগ্র)', 'এনায়েতুল্লাহ আলতামাশ', 'History', 'bn');
+INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedah-at-tawhid-100-proshnottor', 'আক্বীদা আত তাওহীদ বিষয়ে ১০০ প্রশ্নোত্তর', 'শাইখ আবদুল আযীয ইবনে মুহাম্মাদ আশ্-শা''লান', 'Aqeedah, Islamic Q&A', 'bn');
+INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amader-dawat-amader-aqeedah-o-fitnah-hote-muktir-upay', 'আমাদের দাওয়াত, আমাদের আক্বীদা ও ফিতনাহ হতে মুক্তির উপায়', 'শাইখ মুক্ববিল ইবনে হাদী আল ওয়াদি''য়ী', 'Dawah, Aqeedah', 'bn');
+INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mujtahid-noy-emon-muslim-somporkito-usuli-o-fiqhi-nitimala', 'মুজতাহিদ নন এমন মুসলিম সম্পর্কিত উসূলি ও ফিকহি নীতিমালা', 'ডক্টর সাদ ইবনে নাসির ইবনে আব্দুল আযিয আশ-শাসরী', 'Fiqh', 'bn');
+INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dawater-boishishtoshomuho', 'দাওয়াতের বৈশিষ্ট্যসমূহ', 'ইমাম, মুহাদ্দিস মুকবিল বিন হাদী আল-ওয়াদেয়ী', 'Dawah', 'bn');
