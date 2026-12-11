@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-11T05:32:00+06:00",
+      "time": "2026-12-12T05:33:00+06:00",
       "kind": "single",
-      "book_id": "imaner-swaccho-dharona",
-      "caption": "ঈমানের স্বচ্ছ ধারণা\n\nঈমানের স্বচ্ছ ধারণা — আমির জামান ও নাজমা জামানের রচনা; ঈমান, ইসলাম ও ইহসানের স্পষ্ট ও সহজ ব্যাখ্যা নতুন পাঠকের জন্য।\n\nলেখক: আমির জামান নাজমা জামান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/imaner-swaccho-dharona/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-imaner-swaccho-dharona.jpg"
+      "book_id": "the-prophets-methods-for-correcting-peoples",
+      "caption": "The Prophet’s Methods for Correcting People’s Mistakes\n\nইংরেজিতে লেখা এই বইটি আখলাক ও চরিত্র বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Salih Al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-prophets-methods-for-correcting-peoples/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-prophets-methods-for-correcting-peoples.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-11T12:16:00+06:00",
+      "time": "2026-12-12T12:16:00+06:00",
       "kind": "single",
-      "book_id": "tasfir-ibn-kathir",
-      "caption": "Tasfir Ibn Kathir\n\nইংরেজিতে লেখা এই বইটি তাফসীর বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hafiz Ibn Kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/tasfir-ibn-kathir/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-tasfir-ibn-kathir.jpg"
+      "book_id": "muharram-and-aashooraa",
+      "caption": "Muharram and ‘Aashooraa ́\n\nইংরেজিতে লেখা এই বইটি ফিকহ বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Muhammad Salih al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/muharram-and-aashooraa/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-muharram-and-aashooraa.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-11T16:04:00+06:00",
+      "time": "2026-12-12T16:04:00+06:00",
       "kind": "category",
-      "category": "Islamic Q&A",
+      "category": "Economics & Politics",
       "book_ids": [
-        "aqeedah-at-tawhid-100-proshnottor",
-        "shottokothon-collection-3",
-        "jiggasha-o-jobab-vol-1"
+        "islam-o-orthonoitik-challenge",
+        "bajeyapto-itihas",
+        "shariyoti-rastrobebostha"
       ],
-      "caption": "ইসলামি প্রশ্নোত্তর — বইয়ের সংগ্রহ\n\nমনে অনেক প্রশ্ন জাগে — ঈমান, ইবাদত আর দৈনন্দিন জীবন নিয়ে। এই বিভাগের বইগুলো সেই প্রশ্নগুলোর সংক্ষিপ্ত ও পরিষ্কার উত্তর দেয়।\n\nআজকের তিনটি বই:\n\n১। আক্বীদা আত তাওহীদ বিষয়ে ১০০ প্রশ্নোত্তর — শাইখ আবদুল আযীয ইবনে মুহাম্মাদ আশ্-শা'লান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/aqeedah-at-tawhid-100-proshnottor/\n২। সত্যকথন (সংকলন ৩) — সত্যকথন টিম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shottokothon-collection-3/\n৩। জিজ্ঞাসা ও জবাব (১ম খণ্ড) — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jiggasha-o-jobab-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-aqeedah-at-tawhid-100-proshnottor.jpg"
+      "caption": "অর্থনীতি ও রাজনীতি — বইয়ের সংগ্রহ\n\nইসলামে অর্থনীতি ও রাজনীতির নিজস্ব নীতিমালা আছে। এই বিভাগের বইগুলো ইসলামি দৃষ্টিকোণ থেকে অর্থনীতি, সমাজ ও রাষ্ট্র নিয়ে আলোচনা করে।\n\nআজকের তিনটি বই:\n\n১। ইসলাম ও অর্থনৈতিক চ্যালেঞ্জ — ড. এম উমর চাপরা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islam-o-orthonoitik-challenge/\n২। বাজেয়াপ্ত ইতিহাস — গোলাম আহমাদ মোর্তজা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bajeyapto-itihas/\n৩। শরীয়তী রাষ্ট্রব্যবস্থা — ইমাম ইবনে তাইমিয়্যাহ (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shariyoti-rastrobebostha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islam-o-orthonoitik-challenge.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-11T17:40:00+06:00",
+      "time": "2026-12-12T17:40:00+06:00",
       "kind": "single",
-      "book_id": "golper-maddhome-gyan",
-      "caption": "গল্পের মাধ্যমে জ্ঞান\n\nগল্পের মাধ্যমে জ্ঞান — হাদীছ ফাউন্ডেশন বাংলাদেশের সংকলন; ছোট ছোট শিক্ষণীয় গল্পের মধ্য দিয়ে ঈমান, আখলাক ও জীবনঘনিষ্ঠ ইসলামী জ্ঞান।\n\nলেখক: হাদীছ ফাউন্ডেশন বাংলাদেশ (সংকলন)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/golper-maddhome-gyan/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-golper-maddhome-gyan.jpg"
+      "book_id": "the-rising-and-the-hereafter",
+      "caption": "the Rising and the Hereafter\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hüseyn Hilmi Işık\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-rising-and-the-hereafter/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-rising-and-the-hereafter.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-11T19:00:00+06:00",
+      "time": "2026-12-12T19:00:00+06:00",
       "kind": "tip",
-      "tip": "পড়া নিয়ে পরিবারের সঙ্গে কথা বলুন",
-      "caption": "ইবুক পড়ার টিপস: পড়া নিয়ে পরিবারের সঙ্গে কথা বলুন\n\nবই পড়ে যা শিখলেন, তা পরিবারের সঙ্গে গল্পের মতো করে বলুন। এতে নিজেরও মনে থাকে, আর পরিবারের সবাইও উপকৃত হয়। পড়া তখন শুধু নিজের কাজ থাকে না, সবার কাজ হয়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "নিয়মিত পড়ার সময় ঠিক করুন",
+      "caption": "ইবুক পড়ার টিপস: নিয়মিত পড়ার সময় ঠিক করুন\n\nপ্রতিদিন একই সময়ে পড়তে বসলে অভ্যাসটা টিকে থাকে। যেমন ফজরের পর বা এশার পর দশ-পনেরো মিনিট। সময়টা ছোট হোক, কিন্তু নিয়মিত হোক — তাতেই ফল মেলে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
