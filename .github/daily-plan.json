@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-12T05:33:00+06:00",
+      "time": "2026-12-13T05:34:00+06:00",
       "kind": "single",
-      "book_id": "the-prophets-methods-for-correcting-peoples",
-      "caption": "The Prophet’s Methods for Correcting People’s Mistakes\n\nইংরেজিতে লেখা এই বইটি আখলাক ও চরিত্র বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Salih Al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-prophets-methods-for-correcting-peoples/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-prophets-methods-for-correcting-peoples.jpg"
+      "book_id": "tasfir-ibn-kathir-english-only-edition",
+      "caption": "Tasfir Ibn Kathir - English Only Edition\n\nইংরেজিতে লেখা এই বইটি তাফসীর বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hafiz Ibn Kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/tasfir-ibn-kathir-english-only-edition/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-tasfir-ibn-kathir-english-only-edition.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-12T12:16:00+06:00",
+      "time": "2026-12-13T12:17:00+06:00",
       "kind": "single",
-      "book_id": "muharram-and-aashooraa",
-      "caption": "Muharram and ‘Aashooraa ́\n\nইংরেজিতে লেখা এই বইটি ফিকহ বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Muhammad Salih al-Munajjid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/muharram-and-aashooraa/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-muharram-and-aashooraa.jpg"
+      "book_id": "the-signs-before-the-day-of-judgement",
+      "caption": "The Signs Before the Day of Judgement\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-signs-before-the-day-of-judgement/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-signs-before-the-day-of-judgement.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-12T16:04:00+06:00",
+      "time": "2026-12-13T16:05:00+06:00",
       "kind": "category",
-      "category": "Economics & Politics",
+      "category": "Tafsir",
       "book_ids": [
-        "islam-o-orthonoitik-challenge",
-        "bajeyapto-itihas",
-        "shariyoti-rastrobebostha"
+        "allama-sayeedi-rochonaboli-vol-1",
+        "quran-bekkhar-mulniti",
+        "explanation-of-surah-an-nasr"
       ],
-      "caption": "অর্থনীতি ও রাজনীতি — বইয়ের সংগ্রহ\n\nইসলামে অর্থনীতি ও রাজনীতির নিজস্ব নীতিমালা আছে। এই বিভাগের বইগুলো ইসলামি দৃষ্টিকোণ থেকে অর্থনীতি, সমাজ ও রাষ্ট্র নিয়ে আলোচনা করে।\n\nআজকের তিনটি বই:\n\n১। ইসলাম ও অর্থনৈতিক চ্যালেঞ্জ — ড. এম উমর চাপরা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islam-o-orthonoitik-challenge/\n২। বাজেয়াপ্ত ইতিহাস — গোলাম আহমাদ মোর্তজা\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bajeyapto-itihas/\n৩। শরীয়তী রাষ্ট্রব্যবস্থা — ইমাম ইবনে তাইমিয়্যাহ (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shariyoti-rastrobebostha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islam-o-orthonoitik-challenge.jpg"
+      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। আল্লামা সাঈদী রচনাবলী ১ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allama-sayeedi-rochonaboli-vol-1/\n২। কুরআন ব্যাখ্যার মূলনীতি — শাহ ওয়ালিউল্লাহ মুহাদ্দিসে দেহলভী (রঃ)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-bekkhar-mulniti/\n৩। Explanation of Surah An Nasr — Ibn Rajab Al-Hanbali\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/explanation-of-surah-an-nasr/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-allama-sayeedi-rochonaboli-vol-1.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-12T17:40:00+06:00",
+      "time": "2026-12-13T17:40:00+06:00",
       "kind": "single",
-      "book_id": "the-rising-and-the-hereafter",
-      "caption": "the Rising and the Hereafter\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hüseyn Hilmi Işık\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-rising-and-the-hereafter/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-rising-and-the-hereafter.jpg"
+      "book_id": "allahor-dike-rasulullah-saw-er-dawat",
+      "caption": "আল্লাহর দিকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের দা‘ওয়াতের বাস্তব কিছু নমুনা\n\nআল্লাহর দিকে রাসূলুল্লাহ ﷺ-এর দাওয়াত — সাঈদ ইবন আলী আল-কাহতানীর রচনা; নবী ﷺ-এর দাওয়াতি জীবন, পদ্ধতি ও পর্যায়সমূহের বিশ্লেষণ।\n\nলেখক: সাঈদ ইবন আলী ইবন ওহাফ আল-কাহতানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/allahor-dike-rasulullah-saw-er-dawat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-allahor-dike-rasulullah-saw-er-dawat.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-12T19:00:00+06:00",
+      "time": "2026-12-13T19:00:00+06:00",
       "kind": "tip",
-      "tip": "নিয়মিত পড়ার সময় ঠিক করুন",
-      "caption": "ইবুক পড়ার টিপস: নিয়মিত পড়ার সময় ঠিক করুন\n\nপ্রতিদিন একই সময়ে পড়তে বসলে অভ্যাসটা টিকে থাকে। যেমন ফজরের পর বা এশার পর দশ-পনেরো মিনিট। সময়টা ছোট হোক, কিন্তু নিয়মিত হোক — তাতেই ফল মেলে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "ইপাব বই কীভাবে পড়বেন",
+      "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
