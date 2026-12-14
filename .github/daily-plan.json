@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-14T05:34:00+06:00",
+      "time": "2026-12-15T05:35:00+06:00",
       "kind": "single",
       "book_id": "tasfir-ibn-kathir-english-only-edition",
       "caption": "Tasfir Ibn Kathir - English Only Edition\n\nইংরেজিতে লেখা এই বইটি তাফসীর বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hafiz Ibn Kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/tasfir-ibn-kathir-english-only-edition/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
@@ -13,7 +13,7 @@
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-14T12:17:00+06:00",
+      "time": "2026-12-15T12:18:00+06:00",
       "kind": "single",
       "book_id": "the-signs-before-the-day-of-judgement",
       "caption": "The Signs Before the Day of Judgement\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-signs-before-the-day-of-judgement/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
@@ -22,21 +22,21 @@
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-14T16:05:00+06:00",
+      "time": "2026-12-15T16:05:00+06:00",
       "kind": "category",
       "category": "Tafsir",
       "book_ids": [
-        "al-quran-bangla-onubad-muhiuddin-khan",
-        "quran-bekkhar-mulniti",
-        "explanation-of-surah-an-nasr"
+        "allama-sayeedi-rochonaboli-vol-1",
+        "tasfir-ibn-kathir-english-only-edition",
+        "al-quraner-ovidhan"
       ],
-      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। আল-কুরআন: বাংলা অনুবাদ — মুহিউদ্দীন খান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-quran-bangla-onubad-muhiuddin-khan/\n২। কুরআন ব্যাখ্যার মূলনীতি — শাহ ওয়ালিউল্লাহ মুহাদ্দিসে দেহলভী (রঃ)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-bekkhar-mulniti/\n৩। Explanation of Surah An Nasr — Ibn Rajab Al-Hanbali\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/explanation-of-surah-an-nasr/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-quran-bangla-onubad-muhiuddin-khan.jpg"
+      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। আল্লামা সাঈদী রচনাবলী ১ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allama-sayeedi-rochonaboli-vol-1/\n২। Tasfir Ibn Kathir - English Only Edition — Hafiz Ibn Kathir\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/tasfir-ibn-kathir-english-only-edition/\n৩। আল-কুরআনের অভিধান — শাইখ আবদুল কারীম পারেখ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-quraner-ovidhan/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-allama-sayeedi-rochonaboli-vol-1.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-14T17:41:00+06:00",
+      "time": "2026-12-15T17:41:00+06:00",
       "kind": "single",
       "book_id": "allahor-dike-rasulullah-saw-er-dawat",
       "caption": "আল্লাহর দিকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের দা‘ওয়াতের বাস্তব কিছু নমুনা\n\nআল্লাহর দিকে রাসূলুল্লাহ ﷺ-এর দাওয়াত — সাঈদ ইবন আলী আল-কাহতানীর রচনা; নবী ﷺ-এর দাওয়াতি জীবন, পদ্ধতি ও পর্যায়সমূহের বিশ্লেষণ।\n\nলেখক: সাঈদ ইবন আলী ইবন ওহাফ আল-কাহতানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/allahor-dike-rasulullah-saw-er-dawat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
@@ -45,7 +45,7 @@
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-14T19:01:00+06:00",
+      "time": "2026-12-15T19:01:00+06:00",
       "kind": "tip",
       "tip": "ইপাব বই কীভাবে পড়বেন",
       "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
