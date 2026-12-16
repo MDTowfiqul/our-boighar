@@ -6,49 +6,49 @@
       "prayer": "Fajr",
       "time": "2026-12-16T05:35:00+06:00",
       "kind": "single",
-      "book_id": "tasfir-ibn-kathir-english-only-edition",
-      "caption": "Tasfir Ibn Kathir - English Only Edition\n\nইংরেজিতে লেখা এই বইটি তাফসীর বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Hafiz Ibn Kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/tasfir-ibn-kathir-english-only-edition/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-tasfir-ibn-kathir-english-only-edition.jpg"
+      "book_id": "dawate-deen-o-tar-kormopontha",
+      "caption": "দাওয়াতে দীন ও তার কর্মপন্থা\n\nদাওয়াতে দীন ও তার কর্মপন্থা — মাওলানা আমীন আহসান ইসলাহীর (রহ.) প্রসিদ্ধ গ্রন্থ; দাওয়াতের মৌলিক নীতি, দাঈর গুণাবলী ও কর্মপদ্ধতি নিয়ে গভীর বিশ্লেষণ।\n\nলেখক: মাওলানা আমীন আহসান ইসলাহী (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/dawate-deen-o-tar-kormopontha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-dawate-deen-o-tar-kormopontha.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
       "time": "2026-12-16T12:18:00+06:00",
       "kind": "single",
-      "book_id": "the-signs-before-the-day-of-judgement",
-      "caption": "The Signs Before the Day of Judgement\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn kathir\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-signs-before-the-day-of-judgement/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-signs-before-the-day-of-judgement.jpg"
+      "book_id": "fatawa-arkanul-islam",
+      "caption": "ফাতাওয়া আরকানুল ইসলাম\n\nফাতাওয়া আরকানুল ইসলাম — শাইখ ইবনে উসাইমীনের (রহ.) ফতোয়া সংকলন; ঈমান, সালাত, যাকাত, সাওম ও হজ্জ বিষয়ে শত শত প্রশ্নের প্রামাণ্য উত্তর।\n\nলেখক: শাইখ মুহাম্মাদ ইবনে সালেহ আল-উসাইমীন (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/fatawa-arkanul-islam/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-fatawa-arkanul-islam.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
       "time": "2026-12-16T16:06:00+06:00",
       "kind": "category",
-      "category": "Tafsir",
+      "category": "History",
       "book_ids": [
-        "al-quraner-ovidhan",
-        "al-quran-bangla-onubad-muhiuddin-khan",
-        "tafsir-as-sadi-juz30-bn"
+        "futlo-golap-iran-deshe",
+        "ambassador",
+        "tabieeder-jibonkotha-vol-3"
       ],
-      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। আল-কুরআনের অভিধান — শাইখ আবদুল কারীম পারেখ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-quraner-ovidhan/\n২। আল-কুরআন: বাংলা অনুবাদ — মুহিউদ্দীন খান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-quran-bangla-onubad-muhiuddin-khan/\n৩। তাফসীর আস-সা‘দী (৩০তম পাড়া) — শাইখ আব্দুর রহমান নাসির আস-সা'দী · বাংলা অনুবাদ: মোঃ তরিকুল ইসলাম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/tafsir-as-sadi-juz30-bn/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-quraner-ovidhan.jpg"
+      "caption": "ইতিহাস — বইয়ের সংগ্রহ\n\nইতিহাস জানলে বোঝা যায় মুসলিম উম্মাহ কীভাবে এগিয়েছে, আর কোথায় ভুল হয়েছে। এই বিভাগের বইগুলো ইসলামের ইতিহাস, সভ্যতা ও গুরুত্বপূর্ণ ঘটনা নিয়ে লেখা।\n\nআজকের তিনটি বই:\n\n১। ফুটলো গোলাপ ইরান দেশে — নূর মোহাম্মদ মল্লিক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/futlo-golap-iran-deshe/\n২। এম্বাসাডর — আবদুস সালাম জাইফ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/ambassador/\n৩। তাবি'ঈদের জীবনকথা (৩য় খণ্ড) — ড. মুহাম্মদ আবদুল মাবুদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/tabieeder-jibonkotha-vol-3/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-futlo-golap-iran-deshe.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
       "time": "2026-12-16T17:42:00+06:00",
       "kind": "single",
-      "book_id": "allahor-dike-rasulullah-saw-er-dawat",
-      "caption": "আল্লাহর দিকে রাসূলুল্লাহ সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের দা‘ওয়াতের বাস্তব কিছু নমুনা\n\nআল্লাহর দিকে রাসূলুল্লাহ ﷺ-এর দাওয়াত — সাঈদ ইবন আলী আল-কাহতানীর রচনা; নবী ﷺ-এর দাওয়াতি জীবন, পদ্ধতি ও পর্যায়সমূহের বিশ্লেষণ।\n\nলেখক: সাঈদ ইবন আলী ইবন ওহাফ আল-কাহতানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/allahor-dike-rasulullah-saw-er-dawat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-allahor-dike-rasulullah-saw-er-dawat.jpg"
+      "book_id": "hariye-jaoa-hyderabad",
+      "caption": "হারিয়ে যাওয়া হায়দারবাদ\n\nহারিয়ে যাওয়া হায়দারবাদ — আব্দুল হাই শিকদারের ইতিহাসগ্রন্থ; ১৯৪৮ সালে স্বাধীন হায়দারবাদ রাজ্যের পতন, গণহত্যা ও চেপে রাখা সত্যের অনুসন্ধানী বিবরণ।\n\nলেখক: আব্দুল হাই শিকদার\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/hariye-jaoa-hyderabad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hariye-jaoa-hyderabad.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
       "time": "2026-12-16T19:01:00+06:00",
       "kind": "tip",
-      "tip": "ইপাব বই কীভাবে পড়বেন",
-      "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "Our Reader-এ বই যোগ করা",
+      "caption": "ইবুক পড়ার টিপস: Our Reader-এ বই যোগ করা\n\nবইঘরের বইয়ের পাতায় গিয়ে “Open in Our Reader” চাপুন। Our Reader-এ বইঘরের ক্যাটালগ খুলবে — বইটি খুঁজে Download চাপলেই তা আপনার লাইব্রেরিতে যোগ হবে। এরপর অফলাইনেও বইটি পড়া যাবে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
