@@ -154,6 +154,206 @@
     return chain.then(function () { return { synced: done, total: entries.length }; });
   }
 
+  // ---------- loans (borrow + due dates) ----------
+  // Signed-in loans live on the server. Signed-out loans live in
+  // localStorage on this device and sync up after sign-in. Borrowing
+  // never locks reading or downloads.
+  var LOAN_KEY = 'ob-loans-v1';
+  var LOAN_DAYS = [7, 14, 21];
+  var MAX_ACTIVE_LOANS = 10;
+  var MAX_LOAN_RENEWALS = 3;
+  var DAY_MS = 86400000;
+  var localLoansSynced = false;
+
+  function loanDaysOk(days, fallback) {
+    var d = parseInt(days, 10);
+    return LOAN_DAYS.indexOf(d) >= 0 ? d : (fallback || 14);
+  }
+  function readLocalLoans() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LOAN_KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) { return []; }
+  }
+  function writeLocalLoans(list) {
+    try { localStorage.setItem(LOAN_KEY, JSON.stringify(list.slice(0, 100))); } catch (e) {}
+  }
+  function publicLocalLoan(row) {
+    if (!row) return null;
+    var t = Date.now();
+    var returned = !!row.returned_at;
+    var daysLeft = Math.ceil((row.due_at - t) / DAY_MS);
+    return {
+      id: row.id,
+      book_id: row.book_id,
+      title: row.title || null,
+      borrowed_at: row.borrowed_at,
+      due_at: row.due_at,
+      returned_at: row.returned_at || null,
+      renewals: row.renewals || 0,
+      renewals_left: Math.max(0, MAX_LOAN_RENEWALS - (row.renewals || 0)),
+      loan_days: row.loan_days || 14,
+      auto_returned: !!row.auto_returned,
+      status: returned ? 'returned' : (daysLeft <= 3 ? 'due_soon' : 'active'),
+      days_left: returned ? null : daysLeft,
+      local: true,
+    };
+  }
+  function normalizeLocalLoans() {
+    var t = Date.now();
+    var changed = false;
+    var list = readLocalLoans().map(function (row) {
+      if (row && !row.returned_at && row.due_at <= t) {
+        changed = true;
+        return Object.assign({}, row, { returned_at: row.due_at, auto_returned: 1, updated_at: t });
+      }
+      return row;
+    }).filter(function (row) { return row && row.book_id && row.due_at; });
+    if (changed) writeLocalLoans(list);
+    return list;
+  }
+  function localLoanCounts(list) {
+    var t = Date.now();
+    var active = list.filter(function (r) { return !r.returned_at; });
+    return {
+      active: active.length,
+      due_soon: active.filter(function (r) { return r.due_at <= t + 3 * DAY_MS; }).length,
+      returned: list.filter(function (r) { return !!r.returned_at; }).length,
+      next_due_at: active.length ? Math.min.apply(null, active.map(function (r) { return r.due_at; })) : null,
+    };
+  }
+  function localLoansPayload() {
+    var list = normalizeLocalLoans();
+    var active = list.filter(function (r) { return !r.returned_at; }).sort(function (a, b) { return a.due_at - b.due_at; });
+    var returned = list.filter(function (r) { return !!r.returned_at; }).sort(function (a, b) { return b.returned_at - a.returned_at; }).slice(0, 20);
+    return {
+      loans: { active: active.map(publicLocalLoan), returned: returned.map(publicLocalLoan) },
+      counts: localLoanCounts(list),
+      loan_days: LOAN_DAYS,
+      max_active: MAX_ACTIVE_LOANS,
+      max_renewals: MAX_LOAN_RENEWALS,
+      local: true,
+    };
+  }
+  function localLoanStatus(bookId) {
+    var list = normalizeLocalLoans();
+    var active = list.filter(function (r) { return r.book_id === bookId && !r.returned_at; })[0] || null;
+    var last = active ? null : list.filter(function (r) { return r.book_id === bookId && r.returned_at; }).sort(function (a, b) { return b.returned_at - a.returned_at; })[0] || null;
+    return {
+      loan: publicLocalLoan(active),
+      last_returned: publicLocalLoan(last),
+      counts: localLoanCounts(list),
+      loan_days: LOAN_DAYS,
+      max_active: MAX_ACTIVE_LOANS,
+      max_renewals: MAX_LOAN_RENEWALS,
+      local: true,
+    };
+  }
+  function localBorrow(bookId, days, title) {
+    var list = normalizeLocalLoans();
+    var existing = list.filter(function (r) { return r.book_id === bookId && !r.returned_at; })[0];
+    if (existing) {
+      var e = new Error('You already borrowed this book.');
+      e.status = 409; e.data = { loan: publicLocalLoan(existing) };
+      throw e;
+    }
+    if (localLoanCounts(list).active >= MAX_ACTIVE_LOANS) throw new Error('You can borrow at most ' + MAX_ACTIVE_LOANS + ' books at a time. Return one first.');
+    var d = loanDaysOk(days, 14);
+    var t = Date.now();
+    var row = {
+      id: 'local-' + t + '-' + Math.random().toString(36).slice(2, 8),
+      book_id: bookId,
+      title: title || null,
+      borrowed_at: t,
+      due_at: t + d * DAY_MS,
+      returned_at: null,
+      renewals: 0,
+      loan_days: d,
+      auto_returned: 0,
+      created_at: t,
+      updated_at: t,
+    };
+    list.unshift(row);
+    writeLocalLoans(list);
+    return { loan: publicLocalLoan(row), counts: localLoanCounts(list), local: true };
+  }
+  function localReturn(bookId) {
+    var list = normalizeLocalLoans();
+    var row = list.filter(function (r) { return r.book_id === bookId && !r.returned_at; })[0];
+    if (!row) throw new Error('No active loan for this book.');
+    row.returned_at = Date.now();
+    row.auto_returned = 0;
+    row.updated_at = row.returned_at;
+    writeLocalLoans(list);
+    return { loan: publicLocalLoan(row), counts: localLoanCounts(list), local: true };
+  }
+  function localRenew(bookId, days) {
+    var list = normalizeLocalLoans();
+    var row = list.filter(function (r) { return r.book_id === bookId && !r.returned_at; })[0];
+    if (!row) throw new Error('No active loan for this book.');
+    if ((row.renewals || 0) >= MAX_LOAN_RENEWALS) throw new Error('This loan has already been renewed ' + MAX_LOAN_RENEWALS + ' times. Return it and borrow again if you still need it.');
+    var d = loanDaysOk(days, row.loan_days || 14);
+    row.due_at = Math.max(row.due_at, Date.now()) + d * DAY_MS;
+    row.renewals = (row.renewals || 0) + 1;
+    row.loan_days = d;
+    row.updated_at = Date.now();
+    writeLocalLoans(list);
+    return { loan: publicLocalLoan(row), counts: localLoanCounts(list), local: true };
+  }
+  function syncLocalLoans() {
+    if (localLoansSynced) return Promise.resolve({ synced: 0, total: 0 });
+    return getMe().then(function (user) {
+      if (!user) return { synced: 0, total: 0 };
+      var list = normalizeLocalLoans();
+      var active = list.filter(function (r) { return !r.returned_at; });
+      if (!active.length) { localLoansSynced = true; return { synced: 0, total: 0 }; }
+      var done = 0;
+      var chain = Promise.resolve();
+      active.forEach(function (row) {
+        chain = chain.then(function () {
+          return api('/api/loans/borrow', { method: 'POST', body: { book_id: row.book_id, days: row.loan_days || 14 } })
+            .then(function () { done++; })
+            .catch(function (e) { if (e && e.status === 409) done++; });
+        });
+      });
+      return chain.then(function () {
+        if (done === active.length) writeLocalLoans([]);
+        localLoansSynced = true;
+        return { synced: done, total: active.length };
+      });
+    }).catch(function () { return { synced: 0, total: 0 }; });
+  }
+  function getLoans() {
+    return getMe().then(function (user) {
+      if (!user) return localLoansPayload();
+      return syncLocalLoans().then(function () { return api('/api/loans'); });
+    });
+  }
+  function getLoanStatus(bookId) {
+    return getMe().then(function (user) {
+      if (!user) return localLoanStatus(bookId);
+      return syncLocalLoans().then(function () { return api('/api/loans/status?book_id=' + encodeURIComponent(bookId)); });
+    });
+  }
+  function borrowBook(bookId, days, title) {
+    return getMe().then(function (user) {
+      if (!user) return localBorrow(bookId, days, title);
+      return api('/api/loans/borrow', { method: 'POST', body: { book_id: bookId, days: loanDaysOk(days, 14) } });
+    });
+  }
+  function returnBook(bookId) {
+    return getMe().then(function (user) {
+      if (!user) return localReturn(bookId);
+      return api('/api/loans/return', { method: 'POST', body: { book_id: bookId } });
+    });
+  }
+  function renewBook(bookId, days) {
+    return getMe().then(function (user) {
+      if (!user) return localRenew(bookId, days);
+      return api('/api/loans/renew', { method: 'POST', body: { book_id: bookId, days: loanDaysOk(days, 14) } });
+    });
+  }
+
   window.OBApi = {
     base: BASE,
     api: api,
@@ -165,5 +365,12 @@
     bookIdFromFile: bookIdFromFile,
     syncProgress: syncProgress,
     syncAllLocalProgress: syncAllLocalProgress,
+    loanDays: LOAN_DAYS,
+    getLoans: getLoans,
+    getLoanStatus: getLoanStatus,
+    borrowBook: borrowBook,
+    returnBook: returnBook,
+    renewBook: renewBook,
+    syncLocalLoans: syncLocalLoans,
   };
 })();

@@ -20,6 +20,11 @@ const POINTS = { started: 1, finished: 10, rated: 2, shelved: 1, streak: 2, fix:
 const MAX_SHELVES = 10;
 const MAX_SHELF_BOOKS = 100;
 const DEFAULT_SHELVES = ['পড়ছি', 'পড়বো', 'পড়া হয়েছে'];
+const LOAN_DAYS = [7, 14, 21];
+const DEFAULT_LOAN_DAYS = 14;
+const MAX_ACTIVE_LOANS = 10;
+const MAX_LOAN_RENEWALS = 3;
+const DAY_MS = 86400000;
 
 // ---------- small helpers ----------
 const enc = new TextEncoder();
@@ -549,6 +554,190 @@ async function handleGetProgress(request, env, user) {
   return json({ progress: rows.results || [] });
 }
 
+// ---------- loans (Libby-style borrow + due dates) ----------
+// Borrowing is a reading commitment only: it never locks reading or
+// downloads. Books are unlimited, so there are no holds/waitlists. A loan
+// auto-returns on its due date (lazily, when loans are next read).
+let loansTableReady = false;
+async function ensureLoansTable(env) {
+  if (loansTableReady) return;
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS loans (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), borrowed_at INTEGER NOT NULL, due_at INTEGER NOT NULL, returned_at INTEGER, renewals INTEGER NOT NULL DEFAULT 0, loan_days INTEGER NOT NULL DEFAULT 14, auto_returned INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+  ).run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_loans_user_due ON loans(user_id, returned_at, due_at)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_loans_book ON loans(book_id)').run();
+  await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_loans_one_active ON loans(user_id, book_id) WHERE returned_at IS NULL').run();
+  loansTableReady = true;
+}
+function loanDaysFrom(body, fallback) {
+  if (!body || body.days === undefined || body.days === null || body.days === '') return fallback || DEFAULT_LOAN_DAYS;
+  const d = parseInt(body.days, 10);
+  return LOAN_DAYS.includes(d) ? d : null;
+}
+function publicLoan(row) {
+  if (!row) return null;
+  const t = now();
+  const returned = !!row.returned_at;
+  const daysLeft = Math.ceil((row.due_at - t) / DAY_MS);
+  return {
+    id: row.id,
+    book_id: row.book_id,
+    title: row.title || null,
+    borrowed_at: row.borrowed_at,
+    due_at: row.due_at,
+    returned_at: row.returned_at || null,
+    renewals: row.renewals || 0,
+    renewals_left: Math.max(0, MAX_LOAN_RENEWALS - (row.renewals || 0)),
+    loan_days: row.loan_days || DEFAULT_LOAN_DAYS,
+    auto_returned: !!row.auto_returned,
+    status: returned ? 'returned' : (daysLeft <= 3 ? 'due_soon' : 'active'),
+    days_left: returned ? null : daysLeft,
+  };
+}
+async function autoReturnDueLoans(env, userId) {
+  await ensureLoansTable(env);
+  const t = now();
+  const due = await env.DB.prepare(
+    'SELECT id, book_id, due_at, loan_days FROM loans WHERE user_id = ? AND returned_at IS NULL AND due_at <= ? ORDER BY due_at ASC'
+  ).bind(userId, t).all();
+  for (const loan of due.results || []) {
+    await env.DB.prepare(
+      'UPDATE loans SET returned_at = ?, auto_returned = 1, updated_at = ? WHERE id = ? AND returned_at IS NULL'
+    ).bind(loan.due_at, t, loan.id).run();
+    await logHistory(env, userId, loan.book_id, 'returned_auto', (loan.loan_days || DEFAULT_LOAN_DAYS) + ' days');
+  }
+  return (due.results || []).length;
+}
+async function getActiveLoan(env, userId, bookId) {
+  return env.DB.prepare(
+    'SELECT l.*, b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.user_id = ? AND l.book_id = ? AND l.returned_at IS NULL'
+  ).bind(userId, bookId).first();
+}
+async function loanCounts(env, userId) {
+  const t = now();
+  const active = await env.DB.prepare(
+    'SELECT COUNT(*) AS n, MIN(due_at) AS next_due_at FROM loans WHERE user_id = ? AND returned_at IS NULL'
+  ).bind(userId).first();
+  const dueSoon = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM loans WHERE user_id = ? AND returned_at IS NULL AND due_at <= ?'
+  ).bind(userId, t + 3 * DAY_MS).first();
+  const returned = await env.DB.prepare(
+    'SELECT COUNT(*) AS n FROM loans WHERE user_id = ? AND returned_at IS NOT NULL'
+  ).bind(userId).first();
+  return {
+    active: active?.n || 0,
+    due_soon: dueSoon?.n || 0,
+    returned: returned?.n || 0,
+    next_due_at: active?.next_due_at || null,
+  };
+}
+async function handleListLoans(env, user) {
+  await autoReturnDueLoans(env, user.id);
+  const active = await env.DB.prepare(
+    'SELECT l.*, b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.user_id = ? AND l.returned_at IS NULL ORDER BY l.due_at ASC'
+  ).bind(user.id).all();
+  const returned = await env.DB.prepare(
+    'SELECT l.*, b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.user_id = ? AND l.returned_at IS NOT NULL ORDER BY l.returned_at DESC LIMIT 20'
+  ).bind(user.id).all();
+  return json({
+    loans: {
+      active: (active.results || []).map(publicLoan),
+      returned: (returned.results || []).map(publicLoan),
+    },
+    counts: await loanCounts(env, user.id),
+    loan_days: LOAN_DAYS,
+    max_active: MAX_ACTIVE_LOANS,
+    max_renewals: MAX_LOAN_RENEWALS,
+  });
+}
+async function handleLoanStatus(request, env, user) {
+  const url = new URL(request.url);
+  const bookId = cleanStr(url.searchParams.get('book_id') || '', 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  await autoReturnDueLoans(env, user.id);
+  const active = await getActiveLoan(env, user.id, bookId);
+  const lastReturned = active ? null : await env.DB.prepare(
+    'SELECT l.*, b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.user_id = ? AND l.book_id = ? AND l.returned_at IS NOT NULL ORDER BY l.returned_at DESC LIMIT 1'
+  ).bind(user.id, bookId).first();
+  return json({
+    loan: publicLoan(active),
+    last_returned: publicLoan(lastReturned),
+    counts: await loanCounts(env, user.id),
+    loan_days: LOAN_DAYS,
+    max_active: MAX_ACTIVE_LOANS,
+    max_renewals: MAX_LOAN_RENEWALS,
+  });
+}
+async function handleBorrow(request, env, user) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const bookId = cleanStr(body.book_id, 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  const days = loanDaysFrom(body);
+  if (!days) return err('Choose a loan period of 7, 14 or 21 days.', 400);
+  await autoReturnDueLoans(env, user.id);
+  const existing = await getActiveLoan(env, user.id, bookId);
+  if (existing) return json({ error: 'You already borrowed this book.', loan: publicLoan(existing) }, 409);
+  const counts = await loanCounts(env, user.id);
+  if (counts.active >= MAX_ACTIVE_LOANS) return err(`You can borrow at most ${MAX_ACTIVE_LOANS} books at a time. Return one first.`, 400);
+  const t = now();
+  const id = crypto.randomUUID();
+  await env.DB.prepare(
+    'INSERT INTO loans (id, user_id, book_id, borrowed_at, due_at, returned_at, renewals, loan_days, auto_returned, created_at, updated_at) VALUES (?, ?, ?, ?, ?, NULL, 0, ?, 0, ?, ?)'
+  ).bind(id, user.id, bookId, t, t + days * DAY_MS, days, t, t).run();
+  const prev = await env.DB.prepare('SELECT status FROM book_status WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
+  if (!prev) {
+    await env.DB.prepare(
+      'INSERT INTO book_status (user_id, book_id, status, percent, cfi, updated_at) VALUES (?, ?, ?, 0, NULL, ?)'
+    ).bind(user.id, bookId, 'reading', t).run();
+  } else if (prev.status === 'want' || prev.status === 'finished') {
+    await env.DB.prepare(
+      'UPDATE book_status SET status = ?, updated_at = ? WHERE user_id = ? AND book_id = ?'
+    ).bind('reading', t, user.id, bookId).run();
+  }
+  await logHistory(env, user.id, bookId, 'borrowed', days + ' days');
+  const loan = await getActiveLoan(env, user.id, bookId);
+  return json({ loan: publicLoan(loan), counts: await loanCounts(env, user.id) }, 201);
+}
+async function handleReturnLoan(request, env, user) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const bookId = cleanStr(body.book_id, 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  await autoReturnDueLoans(env, user.id);
+  const loan = await getActiveLoan(env, user.id, bookId);
+  if (!loan) return err('No active loan for this book.', 404);
+  const t = now();
+  await env.DB.prepare(
+    'UPDATE loans SET returned_at = ?, auto_returned = 0, updated_at = ? WHERE id = ? AND returned_at IS NULL'
+  ).bind(t, t, loan.id).run();
+  await logHistory(env, user.id, bookId, 'returned', (loan.loan_days || DEFAULT_LOAN_DAYS) + ' days');
+  const done = await env.DB.prepare(
+    'SELECT l.*, b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.id = ?'
+  ).bind(loan.id).first();
+  return json({ loan: publicLoan(done), counts: await loanCounts(env, user.id) });
+}
+async function handleRenewLoan(request, env, user) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const bookId = cleanStr(body.book_id, 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  await autoReturnDueLoans(env, user.id);
+  const loan = await getActiveLoan(env, user.id, bookId);
+  if (!loan) return err('No active loan for this book.', 404);
+  const days = loanDaysFrom(body, loan.loan_days || DEFAULT_LOAN_DAYS);
+  if (!days) return err('Choose a renewal period of 7, 14 or 21 days.', 400);
+  if ((loan.renewals || 0) >= MAX_LOAN_RENEWALS) return err(`This loan has already been renewed ${MAX_LOAN_RENEWALS} times. Return it and borrow again if you still need it.`, 400);
+  const t = now();
+  const newDue = Math.max(loan.due_at, t) + days * DAY_MS;
+  await env.DB.prepare(
+    'UPDATE loans SET due_at = ?, renewals = renewals + 1, loan_days = ?, updated_at = ? WHERE id = ? AND returned_at IS NULL'
+  ).bind(newDue, days, t, loan.id).run();
+  await logHistory(env, user.id, bookId, 'renewed', days + ' days');
+  const updated = await getActiveLoan(env, user.id, bookId);
+  return json({ loan: publicLoan(updated), counts: await loanCounts(env, user.id) });
+}
+
 async function handleHistory(request, env, user) {
   const url = new URL(request.url);
   const limit = Math.max(1, Math.min(100, parseInt(url.searchParams.get('limit'), 10) || 50));
@@ -580,11 +769,14 @@ async function handleStats(env, user) {
   let streak = 0;
   let cursor = daySet.has(today) ? today : today - 1;
   while (daySet.has(cursor)) { streak++; cursor--; }
+  await autoReturnDueLoans(env, user.id);
+  const loans = await loanCounts(env, user.id);
   return json({
     stats: {
       reading: byStatus.reading, want: byStatus.want, finished: byStatus.finished,
       rated: rated?.n || 0, total_points: total, rank: rankFor(total),
       streak_days: streak, reading_days: daySet.size,
+      active_loans: loans.active, due_soon_loans: loans.due_soon, next_due_at: loans.next_due_at,
     },
   });
 }
@@ -1027,6 +1219,14 @@ export default {
         return finish(err('Not found.', 404));
       }
       if (parts[0] === 'history' && method === 'GET') return finish(await handleHistory(request, env, user));
+      if (parts[0] === 'loans') {
+        if (parts.length === 1 && method === 'GET') return finish(await handleListLoans(env, user));
+        if (parts[1] === 'status' && method === 'GET') return finish(await handleLoanStatus(request, env, user));
+        if (parts[1] === 'borrow' && method === 'POST') return finish(await handleBorrow(request, env, user));
+        if (parts[1] === 'return' && method === 'POST') return finish(await handleReturnLoan(request, env, user));
+        if (parts[1] === 'renew' && method === 'POST') return finish(await handleRenewLoan(request, env, user));
+        return finish(err('Not found.', 404));
+      }
       if (parts[0] === 'stats' && method === 'GET') return finish(await handleStats(env, user));
       if (parts[0] === 'fix') {
         if (method === 'POST') return finish(await handleFixReport(request, env, user));
