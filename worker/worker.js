@@ -1287,14 +1287,22 @@ async function handleLendCopies(env) {
   const groups = new Map();
   for (const c of rows.results || []) {
     if (!groups.has(c.book_key)) {
-      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null });
+      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null, proof_copy_id: null, max_days: null, available_until: null });
     }
     const g = groups.get(c.book_key);
     if (!g.cover_copy_id && c.cover_key) g.cover_copy_id = c.id;
+    if (!g.proof_copy_id && c.photo_key) g.proof_copy_id = c.id;
     g.copies_total++;
     if (lendCopyAvailableAt(c, t)) {
       const busy = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
-      if (!busy) g.copies_available++;
+      if (!busy) {
+        g.copies_available++;
+        if (g.max_days === null) {
+          // First available copy in borrow order decides what a borrower can take.
+          g.available_until = c.available_until || null;
+          g.max_days = c.available_until ? Math.max(1, Math.min(7, Math.ceil((c.available_until - t) / DAY_MS))) : 7;
+        }
+      }
       else if (!g.next_free_at || busy.due_at < g.next_free_at) g.next_free_at = busy.due_at;
     }
   }
@@ -1657,6 +1665,23 @@ async function handleLendCoverGet(request, env) {
   const type = copy.cover_key.endsWith('.png') ? 'image/png' : copy.cover_key.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
   return new Response(obj.body, { headers: { 'Content-Type': type, 'Cache-Control': copy.status === 'approved' ? 'public, max-age=86400' : 'private, no-store', 'Access-Control-Allow-Origin': '*' } });
 }
+async function handleLendProofGet(request, env) {
+  await ensureLendTables(env);
+  const url = new URL(request.url);
+  const copyId = cleanStr(url.searchParams.get('copy_id'), 80);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(copyId).first();
+  if (!copy || !copy.photo_key || !env.LEND_R2) return err('Proof not found.', 404);
+  const user = await getSessionUser(request, env);
+  const allowed = copy.status === 'approved' || (user && (user.id === copy.owner_id || isLendAdmin(user)));
+  if (!allowed) return err('Proof not found.', 404);
+  const obj = await env.LEND_R2.get(copy.photo_key);
+  if (!obj) return err('Proof not found.', 404);
+  const buf = new Uint8Array(await obj.arrayBuffer());
+  let type = 'image/jpeg';
+  if (buf[0] === 0x89 && buf[1] === 0x50) type = 'image/png';
+  else if (buf[0] === 0x52 && buf[1] === 0x49) type = 'image/webp';
+  return new Response(buf, { headers: { 'Content-Type': type, 'Cache-Control': copy.status === 'approved' ? 'public, max-age=86400' : 'private, no-store', 'Access-Control-Allow-Origin': '*' } });
+}
 async function handleLendProgress(request, env, user) {
   await ensureLendTables(env);
   const body = await readBody(request);
@@ -1857,6 +1882,7 @@ export default {
       // --- public lending-library browse (no sign-in needed to look) ---
       if (parts[0] === 'lend' && parts[1] === 'copies' && method === 'GET') return finish(await handleLendCopies(env));
       if (parts[0] === 'lend' && parts[1] === 'cover' && method === 'GET') return finish(await handleLendCoverGet(request, env));
+      if (parts[0] === 'lend' && parts[1] === 'proof' && method === 'GET') return finish(await handleLendProofGet(request, env));
 
       // --- everything below needs a signed-in user ---
       const user = await getSessionUser(request, env);
