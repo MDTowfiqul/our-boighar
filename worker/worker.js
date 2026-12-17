@@ -1152,6 +1152,10 @@ async function ensureLendTables(env) {
   await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_active_borrower ON lend_loans(borrower_id) WHERE returned_at IS NULL').run();
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_wait_key ON lend_waitlist(book_key, status, created_at)').run();
   await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_waiting ON lend_waitlist(user_id) WHERE status = \'waiting\'').run();
+  const cols = await env.DB.prepare('PRAGMA table_info(lend_copies)').all();
+  if (!(cols.results || []).some((c) => c.name === 'cover_key')) {
+    await env.DB.prepare('ALTER TABLE lend_copies ADD COLUMN cover_key TEXT').run();
+  }
   lendTablesReady = true;
 }
 function lendBookKey(title, author) {
@@ -1271,7 +1275,7 @@ function publicLendLoan(loan, copy) {
     last_read_at: loan.last_read_at,
     inactive_days: Math.floor((t - loan.last_read_at) / DAY_MS),
     warned: !!loan.warned_at, progress_pct: loan.progress_pct || 0,
-    status: loan.status,
+    status: loan.status, cover_copy_id: copy && copy.cover_key ? copy.id : null,
   };
 }
 async function handleLendCopies(env) {
@@ -1283,9 +1287,10 @@ async function handleLendCopies(env) {
   const groups = new Map();
   for (const c of rows.results || []) {
     if (!groups.has(c.book_key)) {
-      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0 });
+      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null });
     }
     const g = groups.get(c.book_key);
+    if (!g.cover_copy_id && c.cover_key) g.cover_copy_id = c.id;
     g.copies_total++;
     if (lendCopyAvailableAt(c, t)) {
       const busy = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
@@ -1326,7 +1331,7 @@ async function handleLendMe(env, user) {
     const active = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
     givenOut.push({
       id: c.id, title: c.title, author: c.author, status: c.status, phrase: c.phrase,
-      available_until: c.available_until, note: c.note || null,
+      available_until: c.available_until, note: c.note || null, has_cover: !!c.cover_key,
       borrowed_until: active ? active.due_at : null, created_at: c.created_at,
     });
   }
@@ -1393,6 +1398,7 @@ async function handleLendSubmit(request, env, user) {
   await env.DB.prepare(
     "UPDATE lend_copies SET file_key = ?, file_size = ?, photo_key = ?, available_until = ?, status = 'pending', updated_at = ? WHERE id = ?"
   ).bind('lend/' + copy.id + '.epub', book.size, 'lend/' + copy.id + '-photo', availableUntil, t, copy.id).run();
+  if (form.get('cover')) { try { await lendStoreCover(env, copy, form.get('cover')); } catch (e) { /* cover is optional */ } }
   await logHistory(env, user.id, null, 'lend_submitted', copy.title);
   return json({ ok: true, status: 'pending' });
 }
@@ -1429,6 +1435,7 @@ async function handleLendRequestFulfill(request, env, user) {
     'INSERT INTO lend_copies (id, owner_id, creator_id, request_id, book_key, title, author, language, category, file_key, file_size, photo_key, phrase, status, available_until, note, decided_at, decided_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, ?, ?, NULL, NULL, NULL, NULL, ?, ?)'
   ).bind(copyId, req.requester_id, user.id, req.id, req.book_key, req.title, req.author, 'bn', 'lend/' + copyId + '.epub', book.size, phrase, 'awaiting_photo', t, t).run();
   await env.DB.prepare("UPDATE lend_requests SET status = 'in_progress', updated_at = ? WHERE id = ?").bind(t, req.id).run();
+  if (form.get('cover')) { try { await lendStoreCover(env, { id: copyId, cover_key: null }, form.get('cover')); } catch (e) { /* cover is optional */ } }
   await logHistory(env, user.id, null, 'lend_created', req.title);
   await logHistory(env, req.requester_id, null, 'lend_request_progress', req.title);
   return json({ ok: true, copy_id: copyId });
@@ -1600,10 +1607,55 @@ async function handleLendRemove(request, env, user) {
   if (env.LEND_R2) {
     if (copy.file_key) { try { await env.LEND_R2.delete(copy.file_key); } catch (e) { /* row deletion below is what matters */ } }
     if (copy.photo_key) { try { await env.LEND_R2.delete(copy.photo_key); } catch (e) { /* row deletion below is what matters */ } }
+    if (copy.cover_key) { try { await env.LEND_R2.delete(copy.cover_key); } catch (e) { /* row deletion below is what matters */ } }
   }
   await env.DB.prepare('DELETE FROM lend_copies WHERE id = ?').bind(copy.id).run();
   await logHistory(env, user.id, null, 'lend_removed', copy.title);
   return json({ ok: true, transferred });
+}
+async function lendStoreCover(env, copy, file) {
+  if (!file || !env.LEND_R2) return false;
+  const buf = new Uint8Array(await file.arrayBuffer());
+  if (!buf.length || buf.length > 2 * 1024 * 1024) return false;
+  let ext = null, type = null;
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) { ext = 'jpg'; type = 'image/jpeg'; }
+  else if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) { ext = 'png'; type = 'image/png'; }
+  else if (buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46) { ext = 'webp'; type = 'image/webp'; }
+  if (!ext) return false;
+  const key = 'lend/' + copy.id + '-cover.' + ext;
+  await env.LEND_R2.put(key, buf, { httpMetadata: { contentType: type } });
+  if (copy.cover_key && copy.cover_key !== key) { try { await env.LEND_R2.delete(copy.cover_key); } catch (e) { /* replaced below */ } }
+  await env.DB.prepare('UPDATE lend_copies SET cover_key = ?, updated_at = ? WHERE id = ?').bind(key, now(), copy.id).run();
+  copy.cover_key = key;
+  return true;
+}
+async function handleLendCoverSet(request, env, user) {
+  await ensureLendTables(env);
+  if (!env.LEND_R2) return err('Lending storage is not set up yet. Please try again later.', 503);
+  const form = await request.formData().catch(() => null);
+  if (!form) return err('Invalid upload.', 400);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(cleanStr(form.get('copy_id'), 80)).first();
+  if (!copy) return err('Copy not found.', 404);
+  if (copy.owner_id !== user.id) return err('This copy is not yours.', 403);
+  const file = form.get('cover');
+  if (!file || typeof file.arrayBuffer !== 'function') return err('Choose a cover image first.', 400);
+  const okCover = await lendStoreCover(env, copy, file);
+  if (!okCover) return err('That cover image could not be used. Use a JPG or PNG under 2 MB.', 400);
+  return json({ ok: true });
+}
+async function handleLendCoverGet(request, env) {
+  await ensureLendTables(env);
+  const url = new URL(request.url);
+  const copyId = cleanStr(url.searchParams.get('copy_id'), 80);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(copyId).first();
+  if (!copy || !copy.cover_key || !env.LEND_R2) return err('Cover not found.', 404);
+  const user = await getSessionUser(request, env);
+  const allowed = copy.status === 'approved' || (user && (user.id === copy.owner_id || isLendAdmin(user)));
+  if (!allowed) return err('Cover not found.', 404);
+  const obj = await env.LEND_R2.get(copy.cover_key);
+  if (!obj) return err('Cover not found.', 404);
+  const type = copy.cover_key.endsWith('.png') ? 'image/png' : copy.cover_key.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+  return new Response(obj.body, { headers: { 'Content-Type': type, 'Cache-Control': copy.status === 'approved' ? 'public, max-age=86400' : 'private, no-store', 'Access-Control-Allow-Origin': '*' } });
 }
 async function handleLendProgress(request, env, user) {
   await ensureLendTables(env);
@@ -1804,6 +1856,7 @@ export default {
 
       // --- public lending-library browse (no sign-in needed to look) ---
       if (parts[0] === 'lend' && parts[1] === 'copies' && method === 'GET') return finish(await handleLendCopies(env));
+      if (parts[0] === 'lend' && parts[1] === 'cover' && method === 'GET') return finish(await handleLendCoverGet(request, env));
 
       // --- everything below needs a signed-in user ---
       const user = await getSessionUser(request, env);
@@ -1846,6 +1899,7 @@ export default {
         if (parts[1] === 'photo' && method === 'POST') return finish(await handleLendPhoto(request, env, user));
         if (parts[1] === 'relist' && method === 'POST') return finish(await handleLendRelist(request, env, user));
         if (parts[1] === 'remove' && method === 'POST') return finish(await handleLendRemove(request, env, user));
+        if (parts[1] === 'cover' && method === 'POST') return finish(await handleLendCoverSet(request, env, user));
         if (parts[1] === 'requests' && parts.length === 2 && method === 'POST') return finish(await handleLendRequestCreate(request, env, user));
         if (parts[1] === 'requests' && parts[2] === 'fulfill' && method === 'POST') return finish(await handleLendRequestFulfill(request, env, user));
         if (parts[1] === 'borrow' && method === 'POST') return finish(await handleLendBorrow(request, env, user));
