@@ -143,8 +143,29 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     catch (e) { return ''; }
   }
   function daysWord(n) { return en() ? (n + (n === 1 ? ' day' : ' days')) : (window.__obDigits(n) + ' দিন'); }
-  function fail(e) { var el = $('lend-err'); el.textContent = (e && e.message) || T('কিছু ভুল হয়েছে। আবার চেষ্টা করুন।', 'Something went wrong. Please try again.'); show(el, true); }
-  function okMsg(msg) { var el = $('lend-ok'); el.textContent = msg; show(el, true); setTimeout(function () { show(el, false); }, 5000); }
+  function fail(e) { var el = $('lend-err'); el.textContent = (e && e.message) || T('কিছু ভুল হয়েছে। আবার চেষ্টা করুন।', 'Something went wrong. Please try again.'); show(el, true); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function okMsg(msg) { var el = $('lend-ok'); el.textContent = msg; show(el, true); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { show(el, false); }, 6000); }
+  function shrinkPhoto(file) {
+    return new Promise(function (resolve) {
+      try {
+        if (!file || file.size <= 1500000 || !/^image\//.test(file.type || '')) { resolve(file); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var max = 1600, scale = Math.min(1, max / Math.max(img.width, img.height));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            c.toBlob(function (b) { resolve(b ? new File([b], 'photo.jpg', { type: 'image/jpeg' }) : file); }, 'image/jpeg', 0.85);
+          } catch (e) { URL.revokeObjectURL(url); resolve(file); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      } catch (e) { resolve(file); }
+    });
+  }
   function coverTile(book) {
     var h = 0, s = book.book_key || book.title || '';
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
@@ -250,14 +271,14 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       }
       if (g.status === 'draft') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('আপলোড বাকি — ইবুক ও ছবি দিয়ে জমা দিন, তারপর যাচাইয়ে যাবে। কাগজে লিখুন:', 'Upload pending — submit the ebook and photo, then it goes to review. Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
-          '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept=".epub" data-lend-draft-file="' + esc(g.id) + '" class="text-sm">' +
-          '<input type="file" accept="image/*" data-lend-draft-photo="' + esc(g.id) + '" class="text-sm">' +
+          '<div class="flex flex-wrap gap-3 mt-2 items-end"><label class="text-xs font-bold">' + T('ইবুক ফাইল (EPUB)', 'Ebook file (EPUB)') + '<br><input type="file" accept=".epub" data-lend-draft-file="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
+          '<label class="text-xs font-bold">' + T('মালিকানার ছবি', 'Ownership photo') + '<br><input type="file" accept="image/*" data-lend-draft-photo="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
           durOptions('data-lend-draft-dur', 'data-lend-draft-dur-custom', g.id) +
           '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-draft-send="' + esc(g.id) + '">' + T('জমা দিন', 'Submit') + '</button></div></div>';
       }
       if (g.status === 'awaiting_photo') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('কাগজে লিখুন:', 'Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
-          '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept="image/*" data-lend-photo-file="' + esc(g.id) + '" class="text-sm">' +
+          '<div class="flex flex-wrap gap-3 mt-2 items-end"><label class="text-xs font-bold">' + T('মালিকানার ছবি', 'Ownership photo') + '<br><input type="file" accept="image/*" data-lend-photo-file="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
           durOptions('data-lend-photo-dur', 'data-lend-photo-dur-custom', g.id) +
           '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-photo-send="' + esc(g.id) + '">' + T('ছবি জমা দিন', 'Submit photo') + '</button></div></div>';
       }
@@ -282,10 +303,12 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var durEl = document.querySelector('[data-lend-photo-dur="' + CSS.escape(id) + '"]');
         var durCustomEl = document.querySelector('[data-lend-photo-dur-custom="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0]) { fail(new Error(T('আগে ছবি বেছে নিন।', 'Choose a photo first.'))); return; }
-        var form = new FormData();
-        form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('photo', fileEl.files[0]);
-        btn.disabled = true;
-        API.lendPhoto(form).then(function () { okMsg(T('ছবি জমা হয়েছে। যাচাইয়ের পর বই তালিকায় উঠবে।', 'Photo submitted. The book lists after review.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
+        btn.disabled = true; var oldText2 = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
+        shrinkPhoto(fileEl.files[0]).then(function (photo) {
+          var form = new FormData();
+          form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('photo', photo);
+          return API.lendPhoto(form);
+        }).then(function () { okMsg(T('ছবি জমা হয়েছে। যাচাইয়ের পর বই তালিকায় উঠবে।', 'Photo submitted. The book lists after review.')); refresh(); }).catch(function (e) { btn.disabled = false; btn.textContent = oldText2; fail(e); });
       };
     });
 
@@ -314,10 +337,12 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var durEl = document.querySelector('[data-lend-draft-dur="' + CSS.escape(id) + '"]');
         var durCustomEl = document.querySelector('[data-lend-draft-dur-custom="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0] || !photoEl || !photoEl.files[0]) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
-        var form = new FormData();
-        form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', photoEl.files[0]);
-        btn.disabled = true;
-        API.lendSubmit(form).then(function () { okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
+        btn.disabled = true; var oldText = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
+        shrinkPhoto(photoEl.files[0]).then(function (photo) {
+          var form = new FormData();
+          form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', photo);
+          return API.lendSubmit(form);
+        }).then(function () { okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.')); refresh(); }).catch(function (e) { btn.disabled = false; btn.textContent = oldText; fail(e); });
       };
     });
 
@@ -392,16 +417,18 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     if (!giveCopyId) return;
     var file = $('give-file').files[0], photo = $('give-photo').files[0];
     if (!file || !photo) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
-    var form = new FormData();
-    form.set('copy_id', giveCopyId);
-    form.set('duration_days', durValue($('give-duration'), $('give-duration-custom')));
-    form.set('file', file); form.set('photo', photo);
     this.disabled = true;
-    var btn = this;
-    API.lendSubmit(form).then(function () {
+    var btn = this; var oldText3 = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
+    shrinkPhoto(photo).then(function (shrunk) {
+      var form = new FormData();
+      form.set('copy_id', giveCopyId);
+      form.set('duration_days', durValue($('give-duration'), $('give-duration-custom')));
+      form.set('file', file); form.set('photo', shrunk);
+      return API.lendSubmit(form);
+    }).then(function () {
       okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.'));
-      show($('give-step2'), false); giveCopyId = null; btn.disabled = false; refresh();
-    }).catch(function (e) { btn.disabled = false; fail(e); });
+      show($('give-step2'), false); giveCopyId = null; btn.disabled = false; btn.textContent = oldText3; refresh();
+    }).catch(function (e) { btn.disabled = false; btn.textContent = oldText3; fail(e); });
   };
   $('req-create').onclick = function () {
     var title = $('req-title').value.trim(), author = $('req-author').value.trim();
