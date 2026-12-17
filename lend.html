@@ -322,12 +322,21 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         ? '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800">' + T('পাওয়া যাচ্ছে', 'Available') + ' · ' + window.__obDigits(b.copies_available) + '/' + window.__obDigits(b.copies_total) + '</span>'
         : '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('ধারে আছে', 'On loan') + (b.next_free_at ? ' · ' + T('ফেরত: ', 'Back: ') + esc(fmtDate(b.next_free_at)) : '') + '</span>';
       var waiting = b.waiting ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('অপেক্ষায়: ', 'Waiting: ') + window.__obDigits(b.waiting) + '</span>' : '';
+      var giving = '';
+      if (avail) {
+        if (b.available_until) {
+          var leftDays = Math.max(1, Math.ceil((b.available_until - Date.now()) / 86400000));
+          giving = '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">' + T('দেওয়া আছে আরও ', 'Given for ') + daysWord(leftDays) + ' · ' + esc(fmtDate(b.available_until)) + T(' পর্যন্ত', '') + '</span>';
+        } else {
+          giving = '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">' + T('অনির্দিষ্টকাল দেওয়া আছে', 'Given indefinitely') + '</span>';
+        }
+      }
       var action = '';
       if (user) {
         if (avail) {
           action = '<div class="flex flex-wrap items-center gap-2 mt-2">' +
             '<select data-lend-days="' + esc(b.book_key) + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
-            [7, 6, 5, 4, 3, 2, 1].map(function (d) { return '<option value="' + d + '">' + daysWord(d) + '</option>'; }).join('') + '</select>' +
+            (function () { var md = b.max_days || 7, opts = ''; for (var d = md; d >= 1; d--) opts += '<option value="' + d + '">' + daysWord(d) + '</option>'; return opts; })() + '</select>' +
             '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-borrow="' + esc(b.book_key) + '">' + T('ধার নিন', 'Borrow') + '</button></div>';
         } else {
           action = '<div class="mt-2"><button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-wait="' + esc(b.book_key) + '">' + T('অপেক্ষা তালিকায় যোগ দিন', 'Join waiting list') + '</button></div>';
@@ -336,7 +345,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-3">' + coverTile(b) +
         '<div class="min-w-0 flex-1"><p class="font-bold leading-tight">' + esc(b.title) + '</p>' +
         '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(b.author) + '</p>' +
-        '<div class="flex flex-wrap items-center gap-2 mt-2">' + status + waiting + '</div>' + action + '</div></div>';
+        '<div class="flex flex-wrap items-center gap-2 mt-2">' + status + giving + waiting + '</div>' + action + '</div></div>';
     }).join('');
     wrap.querySelectorAll('[data-lend-borrow]').forEach(function (btn) {
       btn.onclick = function () {

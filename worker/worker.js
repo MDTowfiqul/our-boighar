@@ -1287,14 +1287,21 @@ async function handleLendCopies(env) {
   const groups = new Map();
   for (const c of rows.results || []) {
     if (!groups.has(c.book_key)) {
-      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null });
+      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null, max_days: null, available_until: null });
     }
     const g = groups.get(c.book_key);
     if (!g.cover_copy_id && c.cover_key) g.cover_copy_id = c.id;
     g.copies_total++;
     if (lendCopyAvailableAt(c, t)) {
       const busy = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
-      if (!busy) g.copies_available++;
+      if (!busy) {
+        g.copies_available++;
+        if (g.max_days === null) {
+          // First available copy in borrow order decides what a borrower can take.
+          g.available_until = c.available_until || null;
+          g.max_days = c.available_until ? Math.max(1, Math.min(7, Math.ceil((c.available_until - t) / DAY_MS))) : 7;
+        }
+      }
       else if (!g.next_free_at || busy.due_at < g.next_free_at) g.next_free_at = busy.due_at;
     }
   }
