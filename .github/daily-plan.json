@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-17T05:36:00+06:00",
+      "time": "2026-12-18T05:36:00+06:00",
       "kind": "single",
-      "book_id": "sera-muslim-monishider-jibonkotha-vol-1",
-      "caption": "সেরা মুসলিম মনীষীদের জীবনকথা (১ম খণ্ড)\n\nসেরা মুসলিম মনীষীদের জীবনকথা (১ম খণ্ড) — নাসির হেলালের সংকলন; ইতিহাসের শ্রেষ্ঠ মুসলিম পণ্ডিত, বিজ্ঞানী ও চিন্তাবিদদের জীবনকথার প্রথম খণ্ড।\n\nলেখক: নাসির হেলাল\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sera-muslim-monishider-jibonkotha-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sera-muslim-monishider-jibonkotha-vol-1.jpg"
+      "book_id": "sud-shah-muhammad-habibur-rahman",
+      "caption": "সূদ শাহ মুহাম্মদ হাবীবুর রহমান\n\nসূদ — শাহ মুহাম্মদ হাবীবুর রহমানের রচনা; সূদের সংজ্ঞা, প্রকার, ইতিহাস ও অর্থনৈতিক কুফল এবং ইসলামের দৃষ্টিতে এর নিষেধাজ্ঞার বিশ্লেষণ।\n\nলেখক: শাহ মুহাম্মদ হাবীবুর রহমান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sud-shah-muhammad-habibur-rahman/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sud-shah-muhammad-habibur-rahman.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-17T12:19:00+06:00",
+      "time": "2026-12-18T12:19:00+06:00",
       "kind": "single",
-      "book_id": "hingsa-o-ohongkar",
-      "caption": "হিংসা ও অহংকার\n\nহিংসা ও অহংকার — ড. মুহাম্মাদ আসাদুল্লাহ আল-গালিবের পুস্তিকা; হৃদয়ের দুই মারাত্মক রোগ হিংসা ও অহংকারের ক্ষতি এবং কুরআন-সুন্নাহর আলোকে এর চিকিৎসা।\n\nলেখক: মুহাম্মাদ আসাদুল্লাহ আল-গালিব\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/hingsa-o-ohongkar/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hingsa-o-ohongkar.jpg"
+      "book_id": "koborer-bornona",
+      "caption": "কবরের বর্ণনা\n\nকবরের বর্ণনা — মুহাম্মদ ইকবাল কীলানীর রচনা; কবরের জীবন, আজাব ও নেয়ামত সম্পর্কে কুরআন-হাদীসের বিবরণ।\n\nলেখক: মুহাম্মদ ইকবাল কীলানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/koborer-bornona/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-koborer-bornona.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-17T16:06:00+06:00",
+      "time": "2026-12-18T16:07:00+06:00",
       "kind": "category",
-      "category": "Women",
+      "category": "Islamic Q&A",
       "book_ids": [
-        "jannati-20-romoni",
-        "now-you-are-a-mother",
-        "o-my-daughter"
+        "islam-objections-bn",
+        "shottokothon-collection-2",
+        "dr-zakir-naik-lecture-somogro"
       ],
-      "caption": "নারী — বইয়ের সংগ্রহ\n\nইসলামে নারীর মর্যাদা, অধিকার ও ভূমিকা নিয়ে এই বিভাগের বইগুলো। নারীদের জীবন, পরিবার ও সমাজে তাঁদের স্থান — সবকিছু ইসলামি দৃষ্টিকোণ থেকে আলোচনা করা হয়েছে।\n\nআজকের তিনটি বই:\n\n১। জান্নাতী ২০ রমণী – মুয়াল্লীমা মোরশেদা বেগম — মুয়াল্লীমা মোরশেদা বেগম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jannati-20-romoni/\n২। Now You are a Mother — Du'aa Ra'oof Shaheen\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/now-you-are-a-mother/\n৩। হে আমার মেয়ে — ড. আলী তানতাবী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/o-my-daughter/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-jannati-20-romoni.jpg"
+      "caption": "ইসলামি প্রশ্নোত্তর — বইয়ের সংগ্রহ\n\nমনে অনেক প্রশ্ন জাগে — ঈমান, ইবাদত আর দৈনন্দিন জীবন নিয়ে। এই বিভাগের বইগুলো সেই প্রশ্নগুলোর সংক্ষিপ্ত ও পরিষ্কার উত্তর দেয়।\n\nআজকের তিনটি বই:\n\n১। ইসলাম সম্পর্কে অমুসলিমদের আপত্তিসমূহের জবাব — ড. জাকির নায়েক (বক্তৃতা সংকলন)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islam-objections-bn/\n২। সত্যকথন (সংকলন ২) — সত্যকথন টিম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shottokothon-collection-2/\n৩। ডা. জাকির নায়েক লেকচার সমগ্র — ড. জাকির নায়েক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/dr-zakir-naik-lecture-somogro/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-17T17:42:00+06:00",
+      "time": "2026-12-18T17:42:00+06:00",
       "kind": "single",
-      "book_id": "sahih-sunnahr-aloke-jannater-bishistho",
-      "caption": "সহীহ সুন্নাহ'র আলোকে জান্নাতের বৈশিষ্ট্য\n\nসহীহ সুন্নাহ’র আলোকে জান্নাতের বৈশিষ্ট্য — ওয়াহিদ ইবন আবদিস সালাম বালীর রচনা (অনুবাদ: মোঃ আমিনুল ইসলাম; সম্পাদনা: ড. আবু বকর মুহাম্মাদ যাকারিয়া): কুরআন ও সহীহ হাদীসের আলোকে জান্নাতের বর্ণনা ও বৈশিষ্ট্য। কৃতজ্ঞতায়: IslamHouse.com।\n\nলেখক: ওয়াহিদ ইবন আবদিস সালাম বালী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sahih-sunnahr-aloke-jannater-bishistho/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sahih-sunnahr-aloke-jannater-bishistho.jpg"
+      "book_id": "nafser-golami-o-muktir-upay",
+      "caption": "নফসের গোলামী ও মুক্তির উপায়\n\nনফসের গোলামী ও মুক্তির উপায় — আবু আহমাদ সাইফুদ্দীন বেলালের পুস্তিকা: প্রবৃত্তির দাসত্বের কারণ ও তা থেকে মুক্তির কুরআন-সুন্নাহভিত্তিক উপায়। সম্পাদনা: আল-আহসা ইসলামিক সেন্টার, সৌদি আরব (বাংলা বিভাগ)।\n\nলেখক: আবু আহমাদ সাইফুদ্দীন বেলাল\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/nafser-golami-o-muktir-upay/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-nafser-golami-o-muktir-upay.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-17T19:02:00+06:00",
+      "time": "2026-12-18T19:02:00+06:00",
       "kind": "tip",
-      "tip": "প্রতিদিন একটু করে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: প্রতিদিন একটু করে পড়ুন\n\nবড় বই দেখে ভয় পাবেন না। প্রতিদিন মাত্র দশ মিনিট পড়লেও মাস শেষে একটি বই শেষ হয়ে যায়। নামাজের পর বা ঘুমের আগে একটু সময় বের করে নিলেই অভ্যাসটা গড়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বুকমার্ক করে রাখুন",
+      "caption": "ইবুক পড়ার টিপস: বুকমার্ক করে রাখুন\n\nবই পড়তে পড়তে যেখানে থামবেন, সেখানে বুকমার্ক দিয়ে রাখুন। বইঘরের পাঠকে বুকমার্ক সেভ থাকে, আর Our Reader-এও আপনার পড়ার জায়গা মনে থাকে। ফলে পরে ঠিক সেখান থেকেই পড়া শুরু করা যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
