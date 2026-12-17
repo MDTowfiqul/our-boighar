@@ -297,16 +297,24 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       }
       var withdraw = (g.status === 'approved' || g.status === 'pending' || g.status === 'awaiting_photo' || g.status === 'draft')
         ? '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-withdraw="' + esc(g.id) + '">' + T('ফেরত নিন', 'Withdraw') + '</button>' : '';
+      var removeBtn = '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-red-300 dark:border-red-700 text-red-600 dark:text-red-400" data-lend-remove="' + esc(g.id) + '">' + T('সম্পূর্ণ মুছুন', 'Remove completely') + '</button>';
       var until = g.available_until ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('দেওয়া আছে: ', 'Given until: ') + esc(fmtDate(g.available_until)) + '</span>' : (g.status === 'approved' ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</span>' : '');
       var borrowed = g.borrowed_until ? '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('ধারে আছে · ফেরত: ', 'On loan · back: ') + esc(fmtDate(g.borrowed_until)) + '</span>' : '';
       var note = g.note ? '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">' + esc(g.note) + '</p>' : '';
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(g.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(g.author) + '</span>' + statusChip(g.status) + borrowed + until + withdraw + '</div>' + note + extra + '</div>';
+      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(g.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(g.author) + '</span>' + statusChip(g.status) + borrowed + until + withdraw + removeBtn + '</div>' + note + extra + '</div>';
     }).join('') : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('এখনো কোনো বই দেননি।', 'You have not given a book yet.') + '</p>';
 
     $('lend-my-given').querySelectorAll('[data-lend-withdraw]').forEach(function (btn) {
       btn.onclick = function () {
         if (!confirm(T('বইটি ফেরত নেবেন? ধারে থাকলে পাঠকের পড়া বন্ধ হয়ে যাবে (অন্য কপি থাকলে সেখানে চলে যাবে)।', 'Withdraw this book? A current borrower will lose access (or move to another copy if one exists).'))) return;
         API.lendWithdraw(btn.getAttribute('data-lend-withdraw')).then(function () { okMsg(T('বই ফেরত নেওয়া হয়েছে।', 'Book withdrawn.')); refresh(); }).catch(fail);
+      };
+    });
+    $('lend-my-given').querySelectorAll('[data-lend-remove]').forEach(function (btn) {
+      btn.onclick = function () {
+        if (!confirm(T('বইটি সম্পূর্ণ মুছে ফেলবেন? ইবুক ও ছবি চিরতরে মুছে যাবে, আর ফেরত আনা যাবে না। ধারে থাকলে পাঠকের পড়া বন্ধ হয়ে যাবে (অন্য কপি থাকলে সেখানে চলে যাবে)। আবার দিতে চাইলে নতুন করে শুরু করতে হবে।', 'Remove this book completely? The ebook and photo are deleted forever and cannot be restored. A current borrower will lose access (or move to another copy if one exists). Giving it again means starting over.'))) return;
+        btn.disabled = true;
+        API.lendRemove(btn.getAttribute('data-lend-remove')).then(function () { okMsg(T('বইটি সম্পূর্ণ মুছে ফেলা হয়েছে।', 'The book has been removed completely.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
       };
     });
     $('lend-my-given').querySelectorAll('[data-lend-photo-send]').forEach(function (btn) {

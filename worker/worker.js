@@ -1576,6 +1576,35 @@ async function handleLendRelist(request, env, user) {
   await logHistory(env, user.id, null, 'lend_relisted', copy.title);
   return json({ ok: true, status });
 }
+async function handleLendRemove(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(cleanStr(body.copy_id, 80)).first();
+  if (!copy) return err('Copy not found.', 404);
+  if (copy.owner_id !== user.id) return err('This copy is not yours.', 403);
+  const t = now();
+  // An active borrow moves to another copy of the same book when one exists,
+  // otherwise it ends — same rule as withdrawing.
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(copy.id).first();
+  let transferred = false;
+  if (loan) {
+    const other = await lendAvailableCopy(env, copy.book_key, copy.id);
+    if (other) {
+      await env.DB.prepare('UPDATE lend_loans SET copy_id = ?, updated_at = ? WHERE id = ?').bind(other.id, t, loan.id).run();
+      await logHistory(env, loan.borrower_id, null, 'lend_transferred', copy.title);
+      transferred = true;
+    } else {
+      await lendEndLoan(env, loan, 'withdrawn', 'lend_withdrawn');
+    }
+  }
+  if (env.LEND_R2) {
+    if (copy.file_key) { try { await env.LEND_R2.delete(copy.file_key); } catch (e) { /* row deletion below is what matters */ } }
+    if (copy.photo_key) { try { await env.LEND_R2.delete(copy.photo_key); } catch (e) { /* row deletion below is what matters */ } }
+  }
+  await env.DB.prepare('DELETE FROM lend_copies WHERE id = ?').bind(copy.id).run();
+  await logHistory(env, user.id, null, 'lend_removed', copy.title);
+  return json({ ok: true, transferred });
+}
 async function handleLendProgress(request, env, user) {
   await ensureLendTables(env);
   const body = await readBody(request);
@@ -1816,6 +1845,7 @@ export default {
         if (parts[1] === 'submit' && method === 'POST') return finish(await handleLendSubmit(request, env, user));
         if (parts[1] === 'photo' && method === 'POST') return finish(await handleLendPhoto(request, env, user));
         if (parts[1] === 'relist' && method === 'POST') return finish(await handleLendRelist(request, env, user));
+        if (parts[1] === 'remove' && method === 'POST') return finish(await handleLendRemove(request, env, user));
         if (parts[1] === 'requests' && parts.length === 2 && method === 'POST') return finish(await handleLendRequestCreate(request, env, user));
         if (parts[1] === 'requests' && parts[2] === 'fulfill' && method === 'POST') return finish(await handleLendRequestFulfill(request, env, user));
         if (parts[1] === 'borrow' && method === 'POST') return finish(await handleLendBorrow(request, env, user));
