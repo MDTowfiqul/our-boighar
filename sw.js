@@ -8,7 +8,7 @@ layout: null
    Rules: same-origin GET only; navigations are network-first (new books
    never go stale); EPUBs and images are cache-first; everything else is
    network-first with a cache fallback. Nothing is uploaded anywhere. */
-var OB_CACHE = 'our-boighar-v3';
+var OB_CACHE = 'our-boighar-v4';
 var SHELL = [
   '{{ '/' | relative_url }}',
   '{{ '/browse/' | relative_url }}',
