@@ -10,6 +10,14 @@ binding = "DB"
 database_name = "our-boighar-db"
 database_id = "2adb67ee-313f-46e0-9ec0-a251e198ac8b"
 
+[[r2_buckets]]
+# Lending Library storage (EPUBs + ownership photos). Must live here, not
+# only in the dashboard — a GitHub build replaces bindings with this file,
+# so a dashboard-only R2 binding gets wiped on the next push (that is how
+# lending storage went missing on 2026-12-17).
+binding = "LEND_R2"
+bucket_name = "our-boighar-lending"
+
 [observability]
 # Keep Workers Logs on across GitHub deploys — the dashboard warns a deploy
 # may otherwise switch logging off again (it was off during the 1101s).
