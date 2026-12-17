@@ -56,7 +56,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   <section id="lend-give" class="hidden mt-5">
     <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
       <h2 class="serif text-xl font-semibold" data-bn="বই দিন" data-en="Give a book">বই দিন</h2>
-      <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে।" data-en="Enter your finished book. We will give you a phrase — write it on paper, place it beside the book cover, and take a photo. The book is listed only after we confirm it is really yours.">পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে।</p>
+      <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে। এই ছবিটি বইয়ের প্রমাণ হিসেবে সবাই দেখতে পারবে — ছবিতে মুখ বা ব্যক্তিগত কিছু রাখবেন না।" data-en="Enter your finished book. We will give you a phrase — write it on paper, place it beside the book cover, and take a photo. The book is listed only after we confirm it is really yours. This photo will be shown publicly as the book proof — keep faces and personal details out of it.">পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে। এই ছবিটি বইয়ের প্রমাণ হিসেবে সবাই দেখতে পারবে — ছবিতে মুখ বা ব্যক্তিগত কিছু রাখবেন না।</p>
       <div id="give-step1" class="grid sm:grid-cols-2 gap-3 mt-4">
         <label class="text-sm font-semibold"><span data-bn="বইয়ের নাম" data-en="Book title">বইয়ের নাম</span><input id="give-title" type="text" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
         <label class="text-sm font-semibold"><span data-bn="লেখক" data-en="Author">লেখক</span><input id="give-author" type="text" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
@@ -313,6 +313,27 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   };
   var user = null, me = null, books = [];
 
+  function openProof(copyId, title) {
+    var old = document.getElementById('lend-proof-modal');
+    if (old) old.remove();
+    var modal = document.createElement('div');
+    modal.id = 'lend-proof-modal';
+    modal.className = 'fixed inset-0 z-[9999] flex items-center justify-center p-4';
+    modal.style.background = 'rgba(0,0,0,0.75)';
+    modal.innerHTML = '<div class="bg-white dark:bg-neutral-900 rounded-2xl max-w-lg w-full p-4 max-h-[90vh] overflow-auto">' +
+      '<div class="flex items-start justify-between gap-3"><div><p class="font-bold">' + T('মালিকানার প্রমাণ', 'Ownership proof') + '</p>' +
+      '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(title || '') + '</p></div>' +
+      '<button type="button" id="lend-proof-close" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600">' + T('বন্ধ করুন', 'Close') + '</button></div>' +
+      '<img src="' + esc(API.lendProofUrl(copyId)) + '" alt="" class="w-full rounded-xl mt-3 border border-neutral-200 dark:border-neutral-700">' +
+      '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2">' + T('বইদাতা বইয়ের কভারের পাশে যাচাই বাক্য লিখে এই ছবি দিয়েছেন। বইটি যে সত্যিই তাঁর কাছে আছে, এটাই তার প্রমাণ।', 'The giver photographed the book cover beside a verification phrase. This proves the book is really with them.') + '</p></div>';
+    document.body.appendChild(modal);
+    function close() { modal.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+    document.getElementById('lend-proof-close').onclick = close;
+  }
+
   function renderBooks() {
     var wrap = $('lend-books');
     show($('lend-books-empty'), !books.length);
@@ -345,7 +366,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-3">' + coverTile(b) +
         '<div class="min-w-0 flex-1"><p class="font-bold leading-tight">' + esc(b.title) + '</p>' +
         '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(b.author) + '</p>' +
-        '<div class="flex flex-wrap items-center gap-2 mt-2">' + status + giving + waiting + '</div>' + action + '</div></div>';
+        '<div class="flex flex-wrap items-center gap-2 mt-2">' + status + giving + waiting + (b.proof_copy_id ? '<button type="button" class="font-bold rounded-full px-3 py-1 text-xs border border-neutral-300 dark:border-neutral-600" data-lend-proof="' + esc(b.proof_copy_id) + '" data-lend-proof-title="' + esc(b.title) + '">' + T('প্রমাণ দেখুন', 'Show proof') + '</button>' : '') + '</div>' + action + '</div></div>';
     }).join('');
     wrap.querySelectorAll('[data-lend-borrow]').forEach(function (btn) {
       btn.onclick = function () {
@@ -355,6 +376,9 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         btn.disabled = true;
         API.lendBorrow(key, days).then(function () { okMsg(T('ধার নেওয়া হয়েছে! "আমার ধার" থেকে পড়ুন।', 'Borrowed! Read it from "My lending".')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
       };
+    });
+    wrap.querySelectorAll('[data-lend-proof]').forEach(function (btn) {
+      btn.onclick = function () { openProof(btn.getAttribute('data-lend-proof'), btn.getAttribute('data-lend-proof-title')); };
     });
     wrap.querySelectorAll('[data-lend-wait]').forEach(function (btn) {
       btn.onclick = function () {

@@ -388,6 +388,7 @@
   function lendRemove(copyId) { return api('/api/lend/remove', { method: 'POST', body: { copy_id: copyId } }); }
   function lendCoverSet(form) { return apiForm('/api/lend/cover', form); }
   function lendCoverUrl(copyId) { return BASE + '/api/lend/cover?copy_id=' + encodeURIComponent(copyId); }
+  function lendProofUrl(copyId) { return BASE + '/api/lend/proof?copy_id=' + encodeURIComponent(copyId); }
   var lendProgTimer = null;
   function lendProgress(loanId, pct, cfi) {
     clearTimeout(lendProgTimer);
@@ -461,6 +462,7 @@
     lendRemove: lendRemove,
     lendCoverSet: lendCoverSet,
     lendCoverUrl: lendCoverUrl,
+    lendProofUrl: lendProofUrl,
     lendProgress: lendProgress,
     lendHeartbeat: lendHeartbeat,
     lendFile: lendFile,
