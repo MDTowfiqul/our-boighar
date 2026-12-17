@@ -1548,6 +1548,34 @@ async function handleLendWithdraw(request, env, user) {
   await logHistory(env, user.id, null, 'lend_withdrew', copy.title);
   return json({ ok: true, transferred });
 }
+async function handleLendRelist(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(cleanStr(body.copy_id, 80)).first();
+  if (!copy) return err('Copy not found.', 404);
+  if (copy.owner_id !== user.id) return err('This copy is not yours.', 403);
+  if (!['withdrawn', 'expired', 'rejected'].includes(copy.status)) return err('This book is already in the library flow.', 409);
+  const durRaw = parseInt(body.duration_days, 10);
+  const availableUntil = Number.isFinite(durRaw) && durRaw > 0 ? now() + Math.min(durRaw, 3650) * DAY_MS : null;
+  const t = now();
+  let status;
+  if (!copy.file_key) {
+    // Never finished uploading: back to draft so the owner can complete it.
+    status = copy.creator_id && copy.creator_id !== copy.owner_id ? 'awaiting_photo' : 'draft';
+    await env.DB.prepare('UPDATE lend_copies SET status = ?, available_until = NULL, updated_at = ? WHERE id = ?').bind(status, t, copy.id).run();
+  } else if (copy.status === 'rejected' || !copy.decided_at) {
+    // Ownership was never confirmed (or was rejected): review again with the same file + photo.
+    status = 'pending';
+    await env.DB.prepare("UPDATE lend_copies SET status = 'pending', available_until = ?, note = NULL, decided_at = NULL, decided_by = NULL, updated_at = ? WHERE id = ?").bind(availableUntil, t, copy.id).run();
+  } else {
+    // Previously approved: ownership already confirmed, list again at once.
+    status = 'approved';
+    await env.DB.prepare("UPDATE lend_copies SET status = 'approved', available_until = ?, updated_at = ? WHERE id = ?").bind(availableUntil, t, copy.id).run();
+    await lendPromote(env, copy.book_key);
+  }
+  await logHistory(env, user.id, null, 'lend_relisted', copy.title);
+  return json({ ok: true, status });
+}
 async function handleLendProgress(request, env, user) {
   await ensureLendTables(env);
   const body = await readBody(request);
@@ -1787,6 +1815,7 @@ export default {
         if (parts[1] === 'start' && method === 'POST') return finish(await handleLendStart(request, env, user));
         if (parts[1] === 'submit' && method === 'POST') return finish(await handleLendSubmit(request, env, user));
         if (parts[1] === 'photo' && method === 'POST') return finish(await handleLendPhoto(request, env, user));
+        if (parts[1] === 'relist' && method === 'POST') return finish(await handleLendRelist(request, env, user));
         if (parts[1] === 'requests' && parts.length === 2 && method === 'POST') return finish(await handleLendRequestCreate(request, env, user));
         if (parts[1] === 'requests' && parts[2] === 'fulfill' && method === 'POST') return finish(await handleLendRequestFulfill(request, env, user));
         if (parts[1] === 'borrow' && method === 'POST') return finish(await handleLendBorrow(request, env, user));

@@ -238,6 +238,16 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 
     $('lend-my-given').innerHTML = (me.given || []).length ? me.given.map(function (g) {
       var extra = '';
+      if (g.status === 'withdrawn' || g.status === 'expired' || g.status === 'rejected') {
+        var relistLabel = g.status === 'rejected' ? T('আবার জমা দিন', 'Submit again') : T('আবার দিন', 'Give again');
+        var relistHint = g.status === 'rejected'
+          ? T('আবার জমা দিলে একই ইবুক ও ছবি দিয়ে আবার যাচাই হবে।', 'Submitting again re-reviews the same ebook and photo.')
+          : T('এক ট্যাপেই আবার তালিকায় উঠবে — আগের যাচাই থাকলে নতুন করে যাচাই লাগবে না।', 'One tap lists it again — if it was approved before, no new review is needed.');
+        extra = '<div class="mt-2"><p class="text-sm text-neutral-500 dark:text-neutral-400">' + relistHint + '</p>' +
+          '<div class="flex flex-wrap gap-2 mt-2 items-center">' +
+          durOptions('data-lend-relist-dur', 'data-lend-relist-dur-custom', g.id) +
+          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-relist="' + esc(g.id) + '">' + relistLabel + '</button></div></div>';
+      }
       if (g.status === 'draft') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('আপলোড বাকি — ইবুক ও ছবি দিয়ে জমা দিন, তারপর যাচাইয়ে যাবে। কাগজে লিখুন:', 'Upload pending — submit the ebook and photo, then it goes to review. Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
           '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept=".epub" data-lend-draft-file="' + esc(g.id) + '" class="text-sm">' +
@@ -279,6 +289,21 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       };
     });
 
+    wireDurCustom($('lend-my-given'), 'data-lend-relist-dur', 'data-lend-relist-dur-custom');
+    $('lend-my-given').querySelectorAll('[data-lend-relist]').forEach(function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute('data-lend-relist');
+        var durEl = document.querySelector('[data-lend-relist-dur="' + CSS.escape(id) + '"]');
+        var durCustomEl = document.querySelector('[data-lend-relist-dur-custom="' + CSS.escape(id) + '"]');
+        btn.disabled = true;
+        API.lendRelist(id, durValue(durEl, durCustomEl)).then(function (d) {
+          if (d.status === 'approved') okMsg(T('বইটি আবার তালিকায় উঠেছে!', 'The book is listed again!'));
+          else if (d.status === 'pending') okMsg(T('আবার জমা হয়েছে। যাচাইয়ের পর তালিকায় উঠবে।', 'Submitted again. It lists after review.'));
+          else okMsg(T('আবার শুরু হয়েছে — নিচে ইবুক ও ছবি দিয়ে জমা দিন।', 'Restarted — submit the ebook and photo below.'));
+          refresh();
+        }).catch(function (e) { btn.disabled = false; fail(e); });
+      };
+    });
     wireDurCustom($('lend-my-given'), 'data-lend-photo-dur', 'data-lend-photo-dur-custom');
     wireDurCustom($('lend-my-given'), 'data-lend-draft-dur', 'data-lend-draft-dur-custom');
     $('lend-my-given').querySelectorAll('[data-lend-draft-send]').forEach(function (btn) {
