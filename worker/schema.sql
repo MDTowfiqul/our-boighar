@@ -67,11 +67,28 @@ CREATE TABLE IF NOT EXISTS history (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   book_id TEXT REFERENCES books(id),
-  event TEXT NOT NULL,               -- started|progress|finished|rated|shelved|unshelved
+  event TEXT NOT NULL,               -- started|progress|finished|rated|shelved|unshelved|borrowed|returned|returned_auto|renewed
   detail TEXT,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_history_user ON history(user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS loans (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_id TEXT NOT NULL REFERENCES books(id),
+  borrowed_at INTEGER NOT NULL,      -- unix ms
+  due_at INTEGER NOT NULL,           -- unix ms; auto-returned on/after this time
+  returned_at INTEGER,               -- unix ms; NULL while active
+  renewals INTEGER NOT NULL DEFAULT 0,
+  loan_days INTEGER NOT NULL DEFAULT 14,
+  auto_returned INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_loans_user_due ON loans(user_id, returned_at, due_at);
+CREATE INDEX IF NOT EXISTS idx_loans_book ON loans(book_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_loans_one_active ON loans(user_id, book_id) WHERE returned_at IS NULL;
 
 CREATE TABLE IF NOT EXISTS points (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
