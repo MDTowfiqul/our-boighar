@@ -70,7 +70,9 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
             <option value="90" data-bn="৯০ দিন" data-en="90 days">৯০ দিন</option>
             <option value="365" data-bn="১ বছর" data-en="1 year">১ বছর</option>
             <option value="0" data-bn="অনির্দিষ্টকাল (যেকোনো সময় ফেরত নেওয়া যাবে)" data-en="Indefinite (withdraw anytime)">অনির্দিষ্টকাল (যেকোনো সময় ফেরত নেওয়া যাবে)</option>
-          </select></label>
+            <option value="custom" data-bn="নিজের মতো দিন…" data-en="Custom days…">নিজের মতো দিন…</option>
+          </select>
+          <input id="give-duration-custom" type="number" min="1" max="3650" inputmode="numeric" class="hidden mt-2 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5" data-bn-ph="কত দিন? (১–৩৬৫০)" data-en-ph="How many days? (1–3650)" placeholder="কত দিন? (১–৩৬৫০)"></label>
       </div>
       <button id="give-start" type="button" class="mt-4 font-bold rounded-[10px] px-5 py-2.5 accent-bg text-white" data-bn="শুরু করুন" data-en="Start">শুরু করুন</button>
       <div id="give-step2" class="hidden mt-4">
@@ -108,6 +110,25 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 <script>
 (function () {
   var API = window.OBApi;
+  function durValue(sel, customEl) {
+    if (!sel) return '0';
+    if (sel.value !== 'custom') return sel.value;
+    var n = parseInt(customEl && customEl.value, 10);
+    if (!Number.isFinite(n) || n < 1) return '0';
+    return String(Math.min(n, 3650));
+  }
+  function durOptions(selAttr, customAttr, id) {
+    return '<select ' + selAttr + '="' + esc(id) + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
+      '<option value="30">' + T('৩০ দিন', '30 days') + '</option><option value="90">' + T('৯০ দিন', '90 days') + '</option><option value="365">' + T('১ বছর', '1 year') + '</option><option value="0">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</option><option value="custom">' + T('নিজের মতো দিন…', 'Custom days…') + '</option></select>' +
+      '<input type="number" min="1" max="3650" inputmode="numeric" ' + customAttr + '="' + esc(id) + '" class="hidden border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm w-28" placeholder="' + T('দিন', 'Days') + '">';
+  }
+  function wireDurCustom(root, selAttr, customAttr) {
+    root.querySelectorAll('[' + selAttr + ']').forEach(function (sel) {
+      var id = sel.getAttribute(selAttr);
+      var customEl = root.querySelector('[' + customAttr + '="' + CSS.escape(id) + '"]');
+      sel.onchange = function () { if (customEl) customEl.classList.toggle('hidden', sel.value !== 'custom'); };
+    });
+  }
   function en() { return localStorage.getItem('ob-lang') === 'en'; }
   function T(bn, eng) { return en() ? eng : bn; }
   function esc(s) {
@@ -217,11 +238,17 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 
     $('lend-my-given').innerHTML = (me.given || []).length ? me.given.map(function (g) {
       var extra = '';
+      if (g.status === 'draft') {
+        extra = '<div class="mt-2"><p class="text-sm">' + T('আপলোড বাকি — ইবুক ও ছবি দিয়ে জমা দিন, তারপর যাচাইয়ে যাবে। কাগজে লিখুন:', 'Upload pending — submit the ebook and photo, then it goes to review. Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
+          '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept=".epub" data-lend-draft-file="' + esc(g.id) + '" class="text-sm">' +
+          '<input type="file" accept="image/*" data-lend-draft-photo="' + esc(g.id) + '" class="text-sm">' +
+          durOptions('data-lend-draft-dur', 'data-lend-draft-dur-custom', g.id) +
+          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-draft-send="' + esc(g.id) + '">' + T('জমা দিন', 'Submit') + '</button></div></div>';
+      }
       if (g.status === 'awaiting_photo') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('কাগজে লিখুন:', 'Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
           '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept="image/*" data-lend-photo-file="' + esc(g.id) + '" class="text-sm">' +
-          '<select data-lend-photo-dur="' + esc(g.id) + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
-          '<option value="30">' + T('৩০ দিন', '30 days') + '</option><option value="90">' + T('৯০ দিন', '90 days') + '</option><option value="365">' + T('১ বছর', '1 year') + '</option><option value="0">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</option></select>' +
+          durOptions('data-lend-photo-dur', 'data-lend-photo-dur-custom', g.id) +
           '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-photo-send="' + esc(g.id) + '">' + T('ছবি জমা দিন', 'Submit photo') + '</button></div></div>';
       }
       var withdraw = (g.status === 'approved' || g.status === 'pending' || g.status === 'awaiting_photo' || g.status === 'draft')
@@ -243,11 +270,29 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var id = btn.getAttribute('data-lend-photo-send');
         var fileEl = document.querySelector('[data-lend-photo-file="' + CSS.escape(id) + '"]');
         var durEl = document.querySelector('[data-lend-photo-dur="' + CSS.escape(id) + '"]');
+        var durCustomEl = document.querySelector('[data-lend-photo-dur-custom="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0]) { fail(new Error(T('আগে ছবি বেছে নিন।', 'Choose a photo first.'))); return; }
         var form = new FormData();
-        form.set('copy_id', id); form.set('duration_days', durEl ? durEl.value : '0'); form.set('photo', fileEl.files[0]);
+        form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('photo', fileEl.files[0]);
         btn.disabled = true;
         API.lendPhoto(form).then(function () { okMsg(T('ছবি জমা হয়েছে। যাচাইয়ের পর বই তালিকায় উঠবে।', 'Photo submitted. The book lists after review.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
+      };
+    });
+
+    wireDurCustom($('lend-my-given'), 'data-lend-photo-dur', 'data-lend-photo-dur-custom');
+    wireDurCustom($('lend-my-given'), 'data-lend-draft-dur', 'data-lend-draft-dur-custom');
+    $('lend-my-given').querySelectorAll('[data-lend-draft-send]').forEach(function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute('data-lend-draft-send');
+        var fileEl = document.querySelector('[data-lend-draft-file="' + CSS.escape(id) + '"]');
+        var photoEl = document.querySelector('[data-lend-draft-photo="' + CSS.escape(id) + '"]');
+        var durEl = document.querySelector('[data-lend-draft-dur="' + CSS.escape(id) + '"]');
+        var durCustomEl = document.querySelector('[data-lend-draft-dur-custom="' + CSS.escape(id) + '"]');
+        if (!fileEl || !fileEl.files[0] || !photoEl || !photoEl.files[0]) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
+        var form = new FormData();
+        form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', photoEl.files[0]);
+        btn.disabled = true;
+        API.lendSubmit(form).then(function () { okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
       };
     });
 
@@ -303,6 +348,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     }).catch(function () { show($('lend-admin'), false); });
   }
 
+  $('give-duration').onchange = function () { $('give-duration-custom').classList.toggle('hidden', this.value !== 'custom'); };
   var giveCopyId = null;
   $('give-start').onclick = function () {
     var title = $('give-title').value.trim(), author = $('give-author').value.trim();
@@ -313,6 +359,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       giveCopyId = d.copy_id;
       $('give-phrase').textContent = d.phrase;
       show($('give-step2'), true);
+      $('give-step2').scrollIntoView({ behavior: 'smooth', block: 'center' });
       btn.disabled = false;
     }).catch(function (e) { btn.disabled = false; fail(e); });
   };
@@ -322,7 +369,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     if (!file || !photo) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
     var form = new FormData();
     form.set('copy_id', giveCopyId);
-    form.set('duration_days', $('give-duration').value);
+    form.set('duration_days', durValue($('give-duration'), $('give-duration-custom')));
     form.set('file', file); form.set('photo', photo);
     this.disabled = true;
     var btn = this;
