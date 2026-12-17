@@ -182,10 +182,22 @@
   .ob-check{accent-color:var(--accent)}
   .group:hover .ob-accent-hover{color:var(--accent)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
-  /* bottom nav */
-  .ob-nav{background:var(--navbg);box-shadow:0 4px 16px rgba(0,0,0,.12);border:1px solid var(--line)}
-  .ob-nav-item{color:var(--muted)}
-  .ob-nav-item.on{background:var(--navpill);color:var(--ink)}
+  /* bottom nav (HUD) — floating glass tab bar with a sliding indicator.
+     Reference: TAB Bar Design No.17 (xiyuanqian). One soft shadow, one
+     indicator tile, no glow: the motion carries the design. */
+  .ob-nav{background:color-mix(in srgb,var(--navbg) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 32px rgba(0,0,0,.18);border:1px solid var(--line)}
+  .ob-nav-ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 55%),var(--navpill);transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .25s ease;opacity:0;pointer-events:none}
+  .ob-nav-ind.ready{opacity:1}
+  .ob-nav-ind.no-anim{transition:none}
+  .ob-nav-item{position:relative;z-index:1;color:var(--muted);-webkit-tap-highlight-color:transparent}
+  .ob-nav-item .ob-ic{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease;opacity:.75}
+  .ob-nav-item span{opacity:.75;transition:opacity .3s ease}
+  .ob-nav-item.on{color:var(--ink)}
+  .ob-nav-item.on .ob-ic{opacity:1;transform:translateY(-1px) scale(1.06)}
+  .ob-nav-item.on span{opacity:1}
+  .ob-nav-item:active .ob-ic{transform:scale(.92)}
+  @keyframes ob-nav-pop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-3px) scale(1.12)}100%{transform:translateY(-1px) scale(1.06)}}
+  .ob-nav-item.pop .ob-ic{animation:ob-nav-pop .38s cubic-bezier(.22,1,.36,1)}
   /* drawer sheet rows */
   .ob-card{background:var(--surface);border:1px solid var(--line);border-radius:20px}
   .ob-chip-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -499,23 +511,69 @@
   <p>© মোঃ তৌফিকুল ইসলাম · <a class="accent-text font-semibold hover:underline" href="https://mdtowfiqul.github.io/Our-Days/">Our Days</a> · <a class="accent-text font-semibold hover:underline" href="https://github.com/MDTowfiqul">GitHub</a></p>
 </footer>
 
-<!-- FLOATING BOTTOM NAV -->
-<nav class="ob-nav fixed bottom-3 inset-x-3 sm:inset-x-0 sm:max-w-md sm:mx-auto z-30 rounded-[16px] flex justify-between px-2 py-1.5">
-  <a href="{{ '/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[10px] py-1.5 {% if page.url == '/' %}on{% endif %}">
+<!-- FLOATING BOTTOM NAV (HUD) -->
+<nav id="ob-nav" class="ob-nav fixed inset-x-3 sm:inset-x-0 sm:max-w-lg sm:mx-auto z-30 rounded-[26px] flex px-1.5 py-1.5" style="bottom:calc(0.75rem + env(safe-area-inset-bottom))" aria-label="Primary">
+  <span class="ob-nav-ind" id="ob-nav-ind" aria-hidden="true"></span>
+  <a href="{{ '/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[18px] py-2 {% if page.url == '/' %}on{% endif %}" data-nav="home">
     <svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-home"/></svg>
-    <span class="text-xs font-bold" data-bn="হোম" data-en="Home">হোম</span>
+    <span class="text-[11px] font-bold leading-none" data-bn="হোম" data-en="Home">হোম</span>
   </a>
-  <a href="{{ '/forum/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[10px] py-1.5 {% if page.url == '/forum/' %}on{% endif %}">
+  <a href="{{ '/browse/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[18px] py-2 {% if page.url == '/browse/' or page.url contains '/books/' or page.url contains '/authors/' or page.url contains '/lists/' %}on{% endif %}" data-nav="ebooks">
+    <svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book"/></svg>
+    <span class="text-[11px] font-bold leading-none" data-bn="ইবুক" data-en="Ebooks">ইবুক</span>
+  </a>
+  <a href="{{ '/lend/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[18px] py-2 {% if page.url == '/lend/' %}on{% endif %}" data-nav="loan">
+    <svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg>
+    <span class="text-[11px] font-bold leading-none" data-bn="ধার নিন" data-en="Loan">ধার নিন</span>
+  </a>
+  <a href="{{ '/forum/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[18px] py-2 {% if page.url == '/forum/' %}on{% endif %}" data-nav="forum">
     <svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-message"/></svg>
-    <span class="text-xs font-bold" data-bn="ফোরাম" data-en="Forum">ফোরাম</span>
+    <span class="text-[11px] font-bold leading-none" data-bn="ফোরাম" data-en="Forum">ফোরাম</span>
   </a>
-  <a href="{{ '/audio/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[10px] py-1.5 {% if page.url == '/audio/' %}on{% endif %}">
+  <a href="{{ '/audio/' | relative_url }}" class="ob-nav-item flex-1 flex flex-col items-center gap-0.5 rounded-[18px] py-2 {% if page.url == '/audio/' %}on{% endif %}" data-nav="audio">
     <svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-music"/></svg>
-    <span class="text-xs font-bold" data-bn="অডিও" data-en="Audio">অডিও</span>
+    <span class="text-[11px] font-bold leading-none" data-bn="অডিও" data-en="Audio">অডিও</span>
   </a>
 </nav>
+<div aria-hidden="true" style="height:calc(92px + env(safe-area-inset-bottom))"></div>
 
 <script>
+(function(){
+  /* HUD tab bar: sliding indicator (reference TAB Bar No.17).
+     Places the tile under the active tab, slides it on tap, then
+     navigates. Reduced-motion users navigate immediately. */
+  var nav = document.getElementById('ob-nav');
+  var ind = document.getElementById('ob-nav-ind');
+  if (nav && ind) {
+    var items = Array.prototype.slice.call(nav.querySelectorAll('.ob-nav-item'));
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function place(item, animate) {
+      if (!item) { ind.classList.remove('ready'); return; }
+      if (!animate) ind.classList.add('no-anim');
+      ind.style.width = item.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + item.offsetLeft + 'px)';
+      ind.classList.add('ready');
+      if (!animate) { void ind.offsetWidth; ind.classList.remove('no-anim'); }
+    }
+    function current() { return nav.querySelector('.ob-nav-item.on'); }
+    place(current(), false);
+    window.addEventListener('resize', function () { place(current(), false); });
+    window.addEventListener('load', function () { place(current(), false); });
+    items.forEach(function (item) {
+      item.addEventListener('click', function (e) {
+        if (item.classList.contains('on')) return;
+        items.forEach(function (i) { i.classList.remove('on', 'pop'); });
+        item.classList.add('on', 'pop');
+        place(item, true);
+        if (!reduce) {
+          e.preventDefault();
+          var href = item.getAttribute('href');
+          setTimeout(function () { window.location.href = href; }, 180);
+        }
+      });
+    });
+  }
+})();
 (function(){
   function store(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
   function read(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
