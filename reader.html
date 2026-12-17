@@ -200,6 +200,7 @@ layout: null
 (function(){
   var q = new URLSearchParams(location.search);
   var file = q.get('file'), drive = q.get('drive_id'), title = q.get('title') || 'Reader';
+  var lendLoanId = q.get('lend');
   document.getElementById('book-title').textContent = title;
   var viewer = document.getElementById('viewer');
   var BN = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
@@ -231,6 +232,29 @@ layout: null
     document.getElementById('botbar').style.display = 'none';
     viewer.style.bottom = '0';
     viewer.innerHTML = '<iframe id="pdf-frame" src="https://drive.google.com/file/d/' + encodeURIComponent(drive) + '/preview" allow="autoplay"></iframe>';
+    return;
+  }
+  if(lendLoanId){
+    /* Lending library: the EPUB is served by the Worker only while the
+       borrow is active (online-only, no download, no offline cache).
+       Progress syncs to the lending engine, which monitors reading
+       activity (warning after 2 inactive days, cancel after 3). */
+    document.getElementById('progtext').textContent = 'ধারের বই লোড হচ্ছে…';
+    var lendBootAt = Date.now();
+    var lendBeat = setInterval(function(){
+      if(window.OBApi) OBApi.lendHeartbeat(lendLoanId, Math.floor((Date.now() - lendBootAt) / 1000));
+    }, 60000);
+    if(window.OBApi){
+      OBApi.lendFile(lendLoanId).then(function(buf){
+        bootEpub(buf, 'lend:' + lendLoanId);
+      }).catch(function(e){
+        clearInterval(lendBeat);
+        viewer.innerHTML = '<div class="msg">এই ধারটি আর সক্রিয় নেই। বইটি আবার ধার নিতে ধার লাইব্রেরিতে যান।<br><br><a href="{{ "/lend/" | relative_url }}" style="font-weight:700;text-decoration:underline">ধার লাইব্রেরি</a></div>';
+        document.getElementById('progtext').textContent = 'ধার শেষ';
+      });
+    } else {
+      viewer.innerHTML = '<div class="msg">ধারের বই খোলা সম্ভব হয়নি। পেজটি আবার লোড করুন।</div>';
+    }
     return;
   }
   if(!file){
@@ -284,7 +308,8 @@ layout: null
     keys.slice(30).forEach(function(k){ delete progress[k]; });
     lsSet(PROGKEY, progress);
     /* Phase 4: sync progress to the account when signed in (debounced, EPUBs only) */
-    if (window.OBApi && /\.epub$/i.test(srcUrl)) OBApi.syncProgress(storeKey, cur.pct || 0, cur.cfi);
+    if (window.OBApi && lendLoanId) OBApi.lendProgress(lendLoanId, cur.pct || 0, cur.cfi);
+    else if (window.OBApi && /\.epub$/i.test(srcUrl)) OBApi.syncProgress(storeKey, cur.pct || 0, cur.cfi);
   }
 
   /* ---------- epub.js ---------- */
