@@ -298,8 +298,89 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       } catch (e) { resolve(null); }
     });
   }
-  function coverFromEpub(file) {
-    return extractEpubCover(file).then(function (blob) { return blob ? shrinkCover(blob) : null; }).catch(function () { return null; });
+  function coverFromEpub(file, title, author) {
+    return extractEpubCover(file).then(function (blob) {
+      if (blob) return shrinkCover(blob);
+      return generateCover(title, author);
+    }).catch(function () { return generateCover(title, author); });
+  }
+  function generateCover(title, author) {
+    return new Promise(function (resolve) {
+      try {
+        title = String(title || '').trim() || T('নামহীন বই', 'Untitled book');
+        author = String(author || '').trim();
+        var h = 0, seed = title + '|' + author;
+        for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+        var palettes = [
+          ['#16283f', '#1f3a5f', '#d4af37'], ['#123528', '#1b4d3a', '#e8c766'], ['#2b1b45', '#3d2766', '#d4af37'],
+          ['#3d1420', '#5c1f31', '#e8c766'], ['#33230f', '#4d3517', '#d4af37'], ['#102a33', '#1a4049', '#e8c766']
+        ];
+        var pal = palettes[h % palettes.length];
+        var W = 600, H = 900;
+        var c = document.createElement('canvas'); c.width = W; c.height = H;
+        var x = c.getContext('2d');
+        var grad = x.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, pal[1]); grad.addColorStop(1, pal[0]);
+        x.fillStyle = grad; x.fillRect(0, 0, W, H);
+        // subtle arcs pattern
+        x.strokeStyle = 'rgba(255,255,255,0.06)'; x.lineWidth = 2;
+        for (var r = 60; r <= 420; r += 60) { x.beginPath(); x.arc(W / 2, H * 0.36, r, 0, Math.PI * 2); x.stroke(); }
+        // gold frame
+        x.strokeStyle = pal[2]; x.lineWidth = 4; x.strokeRect(26, 26, W - 52, H - 52);
+        x.lineWidth = 1.5; x.strokeRect(40, 40, W - 80, H - 80);
+        // top ornament
+        x.fillStyle = pal[2];
+        x.beginPath(); x.arc(W / 2, 118, 7, 0, Math.PI * 2); x.fill();
+        x.fillRect(W / 2 - 90, 116, 64, 3); x.fillRect(W / 2 + 26, 116, 64, 3);
+        // title (wrapped, auto-sized)
+        function wrap(font, maxWidth) {
+          x.font = font;
+          var words = title.split(/\s+/), lines = [], line = '';
+          for (var w = 0; w < words.length; w++) {
+            var test = line ? line + ' ' + words[w] : words[w];
+            if (x.measureText(test).width > maxWidth && line) { lines.push(line); line = words[w]; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+        var size = 58, lines = [];
+        while (size > 26) {
+          lines = wrap('700 ' + size + 'px sans-serif', W - 150);
+          if (lines.length <= 5) break;
+          size -= 6;
+        }
+        x.font = '700 ' + size + 'px sans-serif';
+        x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        var lh = size * 1.35, ty = H * 0.36 - (lines.length - 1) * lh / 2;
+        lines.forEach(function (ln, idx) { x.fillText(ln, W / 2, ty + idx * lh); });
+        // divider
+        var dy = ty + lines.length * lh + 26;
+        x.fillStyle = pal[2]; x.fillRect(W / 2 - 60, dy, 120, 3);
+        // author
+        if (author) {
+          x.font = '600 34px sans-serif'; x.fillStyle = pal[2];
+          var aLines = wrapAuthor(author);
+          aLines.forEach(function (ln, idx) { x.fillText(ln, W / 2, dy + 52 + idx * 44); });
+        }
+        function wrapAuthor(a) {
+          x.font = '600 34px sans-serif';
+          if (x.measureText(a).width <= W - 150) return [a];
+          var words = a.split(/\s+/), lines2 = [], line2 = '';
+          for (var w2 = 0; w2 < words.length; w2++) {
+            var test2 = line2 ? line2 + ' ' + words[w2] : words[w2];
+            if (x.measureText(test2).width > W - 150 && line2) { lines2.push(line2); line2 = words[w2]; }
+            else line2 = test2;
+          }
+          if (line2) lines2.push(line2);
+          return lines2.slice(0, 2);
+        }
+        // footer
+        x.font = '600 24px sans-serif'; x.fillStyle = 'rgba(255,255,255,0.75)';
+        x.fillText(T('আমাদের বইঘর · ধার লাইব্রেরি', 'Our Boighar · Lending Library'), W / 2, H - 84);
+        c.toBlob(function (b) { resolve(b ? new File([b], 'cover.jpg', { type: 'image/jpeg' }) : null); }, 'image/jpeg', 0.88);
+      } catch (e) { resolve(null); }
+    });
   }
 
   window.__lendTileFallback = function (title, author, key) {
@@ -488,7 +569,8 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var btn = document.querySelector('[data-lend-cover-btn="' + CSS.escape(id) + '"]');
         if (btn) { btn.disabled = true; btn.textContent = T('কভার বসছে…', 'Setting cover…'); }
         var isEpub = /\.epub$/i.test(f.name || '') || (f.type || '').indexOf('epub') >= 0;
-        (isEpub ? coverFromEpub(f) : shrinkCover(f)).then(function (cover) {
+        var cEntry = ((me && me.given) || []).filter(function (x) { return x.id === id; })[0] || {};
+        (isEpub ? coverFromEpub(f, cEntry.title, cEntry.author) : shrinkCover(f)).then(function (cover) {
           if (!cover) throw new Error(T('এই ফাইল থেকে কভার পাওয়া যায়নি। ছবি বা EPUB দিন।', 'No cover found in that file. Choose an image or an EPUB.'));
           var form = new FormData();
           form.set('copy_id', id); form.set('cover', cover);
@@ -538,7 +620,8 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var durCustomEl = document.querySelector('[data-lend-draft-dur-custom="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0] || !photoEl || !photoEl.files[0]) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
         btn.disabled = true; var oldText = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
-        Promise.all([shrinkPhoto(photoEl.files[0]), coverFromEpub(fileEl.files[0])]).then(function (res) {
+        var gEntry = ((me && me.given) || []).filter(function (x) { return x.id === id; })[0] || {};
+        Promise.all([shrinkPhoto(photoEl.files[0]), coverFromEpub(fileEl.files[0], gEntry.title, gEntry.author)]).then(function (res) {
           var form = new FormData();
           form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', res[0]);
           if (res[1]) form.set('cover', res[1]);
@@ -564,7 +647,8 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var fileEl = document.querySelector('[data-lend-fulfill-file="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0]) { fail(new Error(T('আগে ইবুক ফাইল বেছে নিন।', 'Choose the ebook file first.'))); return; }
         btn.disabled = true;
-        coverFromEpub(fileEl.files[0]).then(function (cover) {
+        var rEntry = ((me && me.open_requests) || []).filter(function (x) { return x.id === id; })[0] || {};
+        coverFromEpub(fileEl.files[0], rEntry.title, rEntry.author).then(function (cover) {
           var form = new FormData();
           form.set('request_id', id); form.set('file', fileEl.files[0]);
           if (cover) form.set('cover', cover);
@@ -623,7 +707,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     if (!file || !photo) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
     this.disabled = true;
     var btn = this; var oldText3 = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
-    Promise.all([shrinkPhoto(photo), coverFromEpub(file)]).then(function (res) {
+    Promise.all([shrinkPhoto(photo), coverFromEpub(file, $('give-title').value.trim(), $('give-author').value.trim())]).then(function (res) {
       var form = new FormData();
       form.set('copy_id', giveCopyId);
       form.set('duration_days', durValue($('give-duration'), $('give-duration-custom')));
