@@ -180,6 +180,9 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     });
   }
   function coverTile(book) {
+    if (book.cover_copy_id) {
+      return '<img src="' + esc(API.lendCoverUrl(book.cover_copy_id)) + '" alt="" loading="lazy" class="shrink-0 w-16 h-24 rounded-lg object-cover border-2" style="border-color:#d4af37" onerror="this.outerHTML=window.__lendTileFallback(this.dataset.t,this.dataset.a,this.dataset.k)" data-t="' + esc(book.title) + '" data-a="' + esc(book.author) + '" data-k="' + esc(book.book_key || '') + '">';
+    }
     var h = 0, s = book.book_key || book.title || '';
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     var hues = [[222, 45], [160, 40], [265, 40], [200, 50], [350, 45], [35, 55]];
@@ -189,6 +192,125 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       '<span class="text-[10px] mt-1 leading-tight line-clamp-2" style="color:#d4af37">' + esc(book.author) + '</span></div>';
   }
 
+  function extractEpubCover(file) {
+    return (async function () {
+      try {
+        var buf = await file.arrayBuffer();
+        var dv = new DataView(buf);
+        var eocd = -1;
+        for (var i = buf.byteLength - 22; i >= 0 && i >= buf.byteLength - 66000; i--) {
+          if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+        }
+        if (eocd < 0) return null;
+        var count = dv.getUint16(eocd + 10, true);
+        var off = dv.getUint32(eocd + 16, true);
+        var entries = new Map();
+        var dec = new TextDecoder();
+        for (var n = 0; n < count; n++) {
+          if (dv.getUint32(off, true) !== 0x02014b50) break;
+          var method = dv.getUint16(off + 10, true);
+          var compSize = dv.getUint32(off + 20, true);
+          var nameLen = dv.getUint16(off + 28, true);
+          var extraLen = dv.getUint16(off + 30, true);
+          var commentLen = dv.getUint16(off + 32, true);
+          var localOff = dv.getUint32(off + 42, true);
+          entries.set(dec.decode(new Uint8Array(buf, off + 46, nameLen)), { method: method, compSize: compSize, localOff: localOff });
+          off += 46 + nameLen + extraLen + commentLen;
+        }
+        async function read(name) {
+          var e = entries.get(name);
+          if (!e) return null;
+          var lNameLen = dv.getUint16(e.localOff + 26, true);
+          var lExtraLen = dv.getUint16(e.localOff + 28, true);
+          var dataOff = e.localOff + 30 + lNameLen + lExtraLen;
+          var comp = new Uint8Array(buf, dataOff, e.compSize);
+          if (e.method === 0) return comp.slice();
+          if (e.method === 8 && typeof DecompressionStream !== 'undefined') {
+            var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+            return new Uint8Array(await new Response(stream).arrayBuffer());
+          }
+          return null;
+        }
+        var opfPath = null;
+        var container = await read('META-INF/container.xml');
+        if (container) { var m = dec.decode(container).match(/full-path="([^"]+)"/); if (m) opfPath = m[1]; }
+        if (!opfPath) { for (var k of entries.keys()) { if (k.toLowerCase().endsWith('.opf')) { opfPath = k; break; } } }
+        if (!opfPath) return null;
+        var opfBytes = await read(opfPath);
+        if (!opfBytes) return null;
+        var opf = dec.decode(opfBytes);
+        var base = opfPath.indexOf('/') >= 0 ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
+        var items = {};
+        var itemRe = /<item\b[^>]*>/g, mm;
+        while ((mm = itemRe.exec(opf))) {
+          var tag = mm[0];
+          var id = (tag.match(/\bid="([^"]+)"/) || [])[1];
+          var href = (tag.match(/\bhref="([^"]+)"/) || [])[1];
+          var type = (tag.match(/\bmedia-type="([^"]+)"/) || [])[1] || '';
+          var props = (tag.match(/\bproperties="([^"]+)"/) || [])[1] || '';
+          if (id && href) items[id] = { href: href, type: type, props: props };
+        }
+        var coverItem = null;
+        var metaCover = (opf.match(/<meta[^>]*name="cover"[^>]*content="([^"]+)"/) || [])[1];
+        if (metaCover && items[metaCover]) coverItem = items[metaCover];
+        if (!coverItem) { for (var id1 in items) { if ((items[id1].props || '').indexOf('cover-image') >= 0) { coverItem = items[id1]; break; } } }
+        if (!coverItem) { for (var id2 in items) { if (/^image\//.test(items[id2].type) && /cover/i.test(items[id2].href)) { coverItem = items[id2]; break; } } }
+        if (!coverItem) return null;
+        var href2 = decodeURIComponent(coverItem.href);
+        var bytes = await read(base + href2) || await read(href2);
+        if (!bytes) {
+          var fn = href2.split('/').pop();
+          for (var k2 of entries.keys()) { if (k2.endsWith('/' + fn) || k2 === fn) { bytes = await read(k2); break; } }
+        }
+        if (!bytes) return null;
+        return new Blob([bytes], { type: /^image\//.test(coverItem.type) ? coverItem.type : 'image/jpeg' });
+      } catch (e) { return null; }
+    })();
+  }
+  function shrinkCover(blob) {
+    return new Promise(function (resolve) {
+      try {
+        if (!blob) { resolve(null); return; }
+        if (blob.size <= 307200 && /image\/(jpeg|png|webp)/.test(blob.type || '')) { resolve(new File([blob], 'cover.jpg', { type: blob.type })); return; }
+        var url = URL.createObjectURL(blob);
+        var img = new Image();
+        img.onload = function () {
+          var steps = [[800, 0.85], [640, 0.75], [512, 0.65], [400, 0.55]];
+          var best = null;
+          (function attempt(i) {
+            try {
+              var scale = Math.min(1, steps[i][0] / Math.max(img.width, img.height));
+              var c = document.createElement('canvas');
+              c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              c.toBlob(function (b) {
+                if (b) best = b;
+                if (b && b.size <= 307200) { URL.revokeObjectURL(url); resolve(new File([b], 'cover.jpg', { type: 'image/jpeg' })); return; }
+                if (i + 1 < steps.length) { attempt(i + 1); return; }
+                URL.revokeObjectURL(url);
+                resolve(best ? new File([best], 'cover.jpg', { type: 'image/jpeg' }) : null);
+              }, 'image/jpeg', steps[i][1]);
+            } catch (e) { URL.revokeObjectURL(url); resolve(null); }
+          })(0);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      } catch (e) { resolve(null); }
+    });
+  }
+  function coverFromEpub(file) {
+    return extractEpubCover(file).then(function (blob) { return blob ? shrinkCover(blob) : null; }).catch(function () { return null; });
+  }
+
+  window.__lendTileFallback = function (title, author, key) {
+    var h = 0, s = key || title || '';
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    var hues = [[222, 45], [160, 40], [265, 40], [200, 50], [350, 45], [35, 55]];
+    var c = hues[h % hues.length];
+    return '<div class="shrink-0 w-16 h-24 rounded-lg flex flex-col items-center justify-center text-center px-1.5 border-2" style="background:hsl(' + c[0] + ',' + c[1] + '%,22%);border-color:#d4af37">' +
+      '<span class="text-white text-[11px] font-bold leading-tight line-clamp-3">' + esc(title) + '</span>' +
+      '<span class="text-[10px] mt-1 leading-tight line-clamp-2" style="color:#d4af37">' + esc(author) + '</span></div>';
+  };
   var user = null, me = null, books = [];
 
   function renderBooks() {
@@ -300,8 +422,10 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       var removeBtn = '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-red-300 dark:border-red-700 text-red-600 dark:text-red-400" data-lend-remove="' + esc(g.id) + '">' + T('সম্পূর্ণ মুছুন', 'Remove completely') + '</button>';
       var until = g.available_until ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('দেওয়া আছে: ', 'Given until: ') + esc(fmtDate(g.available_until)) + '</span>' : (g.status === 'approved' ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</span>' : '');
       var borrowed = g.borrowed_until ? '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('ধারে আছে · ফেরত: ', 'On loan · back: ') + esc(fmtDate(g.borrowed_until)) + '</span>' : '';
+      var thumb = g.has_cover ? '<img src="' + esc(API.lendCoverUrl(g.id)) + '" alt="" loading="lazy" class="w-10 h-14 rounded object-cover border border-neutral-300 dark:border-neutral-600">' : '';
+      var coverBtn = '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-cover-btn="' + esc(g.id) + '">' + (g.has_cover ? T('কভার বদলান', 'Change cover') : T('কভার বসান', 'Set cover')) + '</button><input type="file" accept=".epub,image/*" class="hidden" data-lend-cover-file="' + esc(g.id) + '">';
       var note = g.note ? '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">' + esc(g.note) + '</p>' : '';
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(g.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(g.author) + '</span>' + statusChip(g.status) + borrowed + until + withdraw + removeBtn + '</div>' + note + extra + '</div>';
+      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2">' + thumb + '<span class="font-bold">' + esc(g.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(g.author) + '</span>' + statusChip(g.status) + borrowed + until + withdraw + coverBtn + removeBtn + '</div>' + note + extra + '</div>';
     }).join('') : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('এখনো কোনো বই দেননি।', 'You have not given a book yet.') + '</p>';
 
     $('lend-my-given').querySelectorAll('[data-lend-withdraw]').forEach(function (btn) {
@@ -315,6 +439,28 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         if (!confirm(T('বইটি সম্পূর্ণ মুছে ফেলবেন? ইবুক ও ছবি চিরতরে মুছে যাবে, আর ফেরত আনা যাবে না। ধারে থাকলে পাঠকের পড়া বন্ধ হয়ে যাবে (অন্য কপি থাকলে সেখানে চলে যাবে)। আবার দিতে চাইলে নতুন করে শুরু করতে হবে।', 'Remove this book completely? The ebook and photo are deleted forever and cannot be restored. A current borrower will lose access (or move to another copy if one exists). Giving it again means starting over.'))) return;
         btn.disabled = true;
         API.lendRemove(btn.getAttribute('data-lend-remove')).then(function () { okMsg(T('বইটি সম্পূর্ণ মুছে ফেলা হয়েছে।', 'The book has been removed completely.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
+      };
+    });
+    $('lend-my-given').querySelectorAll('[data-lend-cover-btn]').forEach(function (btn) {
+      btn.onclick = function () {
+        var input = document.querySelector('[data-lend-cover-file="' + CSS.escape(btn.getAttribute('data-lend-cover-btn')) + '"]');
+        if (input) input.click();
+      };
+    });
+    $('lend-my-given').querySelectorAll('[data-lend-cover-file]').forEach(function (input) {
+      input.onchange = function () {
+        var id = input.getAttribute('data-lend-cover-file');
+        var f = input.files[0];
+        if (!f) return;
+        var btn = document.querySelector('[data-lend-cover-btn="' + CSS.escape(id) + '"]');
+        if (btn) { btn.disabled = true; btn.textContent = T('কভার বসছে…', 'Setting cover…'); }
+        var isEpub = /\.epub$/i.test(f.name || '') || (f.type || '').indexOf('epub') >= 0;
+        (isEpub ? coverFromEpub(f) : shrinkCover(f)).then(function (cover) {
+          if (!cover) throw new Error(T('এই ফাইল থেকে কভার পাওয়া যায়নি। ছবি বা EPUB দিন।', 'No cover found in that file. Choose an image or an EPUB.'));
+          var form = new FormData();
+          form.set('copy_id', id); form.set('cover', cover);
+          return API.lendCoverSet(form);
+        }).then(function () { okMsg(T('কভার বসানো হয়েছে!', 'Cover set!')); refresh(); }).catch(function (e) { if (btn) btn.disabled = false; fail(e); });
       };
     });
     $('lend-my-given').querySelectorAll('[data-lend-photo-send]').forEach(function (btn) {
@@ -359,9 +505,10 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var durCustomEl = document.querySelector('[data-lend-draft-dur-custom="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0] || !photoEl || !photoEl.files[0]) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
         btn.disabled = true; var oldText = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
-        shrinkPhoto(photoEl.files[0]).then(function (photo) {
+        Promise.all([shrinkPhoto(photoEl.files[0]), coverFromEpub(fileEl.files[0])]).then(function (res) {
           var form = new FormData();
-          form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', photo);
+          form.set('copy_id', id); form.set('duration_days', durValue(durEl, durCustomEl)); form.set('file', fileEl.files[0]); form.set('photo', res[0]);
+          if (res[1]) form.set('cover', res[1]);
           return API.lendSubmit(form);
         }).then(function () { okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.')); refresh(); }).catch(function (e) { btn.disabled = false; btn.textContent = oldText; fail(e); });
       };
@@ -383,10 +530,13 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         var id = btn.getAttribute('data-lend-fulfill');
         var fileEl = document.querySelector('[data-lend-fulfill-file="' + CSS.escape(id) + '"]');
         if (!fileEl || !fileEl.files[0]) { fail(new Error(T('আগে ইবুক ফাইল বেছে নিন।', 'Choose the ebook file first.'))); return; }
-        var form = new FormData();
-        form.set('request_id', id); form.set('file', fileEl.files[0]);
         btn.disabled = true;
-        API.lendFulfill(form).then(function () { okMsg(T('ইবুক জমা হয়েছে! মালিকের ছবি ও যাচাইয়ের পর +২০০ পয়েন্ট পাবেন।', 'Ebook submitted! You earn +200 after the owner photo and review.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
+        coverFromEpub(fileEl.files[0]).then(function (cover) {
+          var form = new FormData();
+          form.set('request_id', id); form.set('file', fileEl.files[0]);
+          if (cover) form.set('cover', cover);
+          return API.lendFulfill(form);
+        }).then(function () { okMsg(T('ইবুক জমা হয়েছে! মালিকের ছবি ও যাচাইয়ের পর +২০০ পয়েন্ট পাবেন।', 'Ebook submitted! You earn +200 after the owner photo and review.')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
       };
     });
   }
@@ -440,11 +590,12 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     if (!file || !photo) { fail(new Error(T('ইবুক ফাইল ও ছবি দুটোই বেছে নিন।', 'Choose both the ebook file and the photo.'))); return; }
     this.disabled = true;
     var btn = this; var oldText3 = btn.textContent; btn.textContent = T('জমা হচ্ছে…', 'Submitting…');
-    shrinkPhoto(photo).then(function (shrunk) {
+    Promise.all([shrinkPhoto(photo), coverFromEpub(file)]).then(function (res) {
       var form = new FormData();
       form.set('copy_id', giveCopyId);
       form.set('duration_days', durValue($('give-duration'), $('give-duration-custom')));
-      form.set('file', file); form.set('photo', shrunk);
+      form.set('file', file); form.set('photo', res[0]);
+      if (res[1]) form.set('cover', res[1]);
       return API.lendSubmit(form);
     }).then(function () {
       okMsg(T('জমা হয়েছে! যাচাইয়ের পর বই তালিকায় উঠবে এবং +১০০ পয়েন্ট পাবেন।', 'Submitted! After review the book lists and you earn +100 points.'));
