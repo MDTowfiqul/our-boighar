@@ -385,6 +385,7 @@
   function lendReturn(finished) { return api('/api/lend/return', { method: 'POST', body: { finished: !!finished } }); }
   function lendWithdraw(copyId) { return api('/api/lend/withdraw', { method: 'POST', body: { copy_id: copyId } }); }
   function lendRelist(copyId, days) { return api('/api/lend/relist', { method: 'POST', body: { copy_id: copyId, duration_days: days } }); }
+  function lendRemove(copyId) { return api('/api/lend/remove', { method: 'POST', body: { copy_id: copyId } }); }
   var lendProgTimer = null;
   function lendProgress(loanId, pct, cfi) {
     clearTimeout(lendProgTimer);
@@ -455,6 +456,7 @@
     lendReturn: lendReturn,
     lendWithdraw: lendWithdraw,
     lendRelist: lendRelist,
+    lendRemove: lendRemove,
     lendProgress: lendProgress,
     lendHeartbeat: lendHeartbeat,
     lendFile: lendFile,
