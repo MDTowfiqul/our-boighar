@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS history (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   book_id TEXT REFERENCES books(id),
-  event TEXT NOT NULL,               -- started|progress|finished|rated|shelved|unshelved|borrowed|returned|returned_auto|renewed
+  event TEXT NOT NULL,               -- started|progress|finished|rated|shelved|unshelved|borrowed|returned|returned_auto|renewed|lend_* (lending library)
   detail TEXT,
   created_at INTEGER NOT NULL
 );
@@ -93,7 +93,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_loans_one_active ON loans(user_id, book_id
 CREATE TABLE IF NOT EXISTS points (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  reason TEXT NOT NULL,              -- started|finished|rated|shelved|streak|fix|like|comment
+  reason TEXT NOT NULL,              -- started|finished|rated|shelved|streak|fix|like|comment|lend_give(100)|lend_read(50)|lend_create(200)
   points INTEGER NOT NULL,
   book_id TEXT REFERENCES books(id),
   created_at INTEGER NOT NULL
@@ -154,3 +154,84 @@ CREATE TABLE IF NOT EXISTS dislikes (
   PRIMARY KEY (book_id, user_id)
 );
 CREATE INDEX IF NOT EXISTS idx_dislikes_book ON dislikes(book_id);
+
+-- Lending library (peer-to-peer single-copy lending). The Worker creates
+-- these lazily on first use (ensureLendTables), like loans/comments.
+-- Book files + ownership photos live in R2 (binding LEND_R2).
+CREATE TABLE IF NOT EXISTS lend_copies (
+  id TEXT PRIMARY KEY,
+  owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  creator_id TEXT,                   -- who made the ebook for a request (may differ from owner)
+  request_id TEXT,
+  book_key TEXT NOT NULL,            -- normalized title|author, groups copies of one book
+  title TEXT NOT NULL,
+  author TEXT NOT NULL,
+  language TEXT,
+  category TEXT,
+  file_key TEXT,                     -- R2 key of the EPUB
+  file_size INTEGER,
+  photo_key TEXT,                    -- R2 key of the ownership photo
+  phrase TEXT,                       -- phrase written on paper in the photo
+  status TEXT NOT NULL,              -- draft|awaiting_photo|pending|approved|rejected|withdrawn|expired
+  available_until INTEGER,           -- NULL = indefinite giving
+  note TEXT,
+  decided_at INTEGER,
+  decided_by TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_lend_copies_key ON lend_copies(book_key, status);
+CREATE INDEX IF NOT EXISTS idx_lend_copies_owner ON lend_copies(owner_id, status);
+
+CREATE TABLE IF NOT EXISTS lend_loans (
+  id TEXT PRIMARY KEY,
+  copy_id TEXT NOT NULL,
+  book_key TEXT NOT NULL,
+  borrower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  borrowed_at INTEGER NOT NULL,
+  due_at INTEGER NOT NULL,           -- max 7 days, clamped to the copy's availability
+  days INTEGER NOT NULL,
+  returned_at INTEGER,
+  status TEXT NOT NULL,              -- active|returned|finished|cancelled|withdrawn
+  last_read_at INTEGER NOT NULL,     -- reading-activity monitor (warn 2d, cancel 3d)
+  warned_at INTEGER,
+  progress_pct REAL NOT NULL DEFAULT 0,
+  progress_cfi TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_lend_loans_copy ON lend_loans(copy_id, returned_at);
+CREATE INDEX IF NOT EXISTS idx_lend_loans_borrower ON lend_loans(borrower_id, returned_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_active_copy ON lend_loans(copy_id) WHERE returned_at IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_active_borrower ON lend_loans(borrower_id) WHERE returned_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS lend_waitlist (
+  id TEXT PRIMARY KEY,
+  book_key TEXT NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL,              -- waiting|promoted|cancelled
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_lend_wait_key ON lend_waitlist(book_key, status, created_at);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_waiting ON lend_waitlist(user_id) WHERE status = 'waiting';
+
+CREATE TABLE IF NOT EXISTS lend_requests (
+  id TEXT PRIMARY KEY,
+  requester_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  author TEXT NOT NULL,
+  book_key TEXT NOT NULL,
+  status TEXT NOT NULL,              -- open|in_progress|fulfilled
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- Dedup ledger for lending points (points.book_id stays NULL for lending).
+CREATE TABLE IF NOT EXISTS lend_awards (
+  user_id TEXT NOT NULL,
+  reason TEXT NOT NULL,              -- lend_give|lend_read|lend_create
+  ref_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, reason, ref_id)
+);

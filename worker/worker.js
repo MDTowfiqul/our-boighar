@@ -16,7 +16,7 @@ const TIERS = [
   [1800, 'বিদ্যানুরাগী'], [2200, 'প্রজ্ঞাবান'], [2650, 'জ্ঞানভান্ডার'],
   [3150, 'আলোকিত পাঠক'], [3700, 'দীপশিখা'], [4300, 'আলোকবর্তিকা'], [5000, 'ইলমের ভান্ডার'],
 ];
-const POINTS = { started: 1, finished: 10, rated: 2, shelved: 1, streak: 2, fix: 5, like: 2, comment: 5 };
+const POINTS = { started: 1, finished: 10, rated: 2, shelved: 1, streak: 2, fix: 5, like: 2, comment: 5, lend_give: 100, lend_read: 50, lend_create: 200 };
 const MAX_SHELVES = 10;
 const MAX_SHELF_BOOKS = 100;
 const DEFAULT_SHELVES = ['পড়ছি', 'পড়বো', 'পড়া হয়েছে'];
@@ -1112,6 +1112,558 @@ async function handleDeleteComment(env, user, bookId, commentId) {
   return json({ ok: true });
 }
 
+
+// ---------- lending library (peer-to-peer single-copy lending) ----------
+// Owners give finished books to the library for a set duration (or
+// indefinitely, withdrawable anytime). Towfiqul confirms ownership from a
+// photo of the book cover beside a phrase written on paper before a copy
+// is listed. One copy = one borrower, max 7 days, online-only reading.
+// Reading is monitored from progress sync: warning after 2 inactive days,
+// auto-cancel after 3. Points: give 100, read-and-finish 50, create a
+// requested ebook 200. Files live in R2 (binding LEND_R2); without the
+// binding, uploads return a clear 503 and browsing still works.
+const LEND_MAX_DAYS = 7;
+const LEND_WARN_MS = 2 * DAY_MS;
+const LEND_CANCEL_MS = 3 * DAY_MS;
+const LEND_TELEGRAM = 'https://t.me/Our_Family_bd/9';
+let lendTablesReady = false;
+async function ensureLendTables(env) {
+  if (lendTablesReady) return;
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS lend_copies (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, creator_id TEXT, request_id TEXT, book_key TEXT NOT NULL, title TEXT NOT NULL, author TEXT NOT NULL, language TEXT, category TEXT, file_key TEXT, file_size INTEGER, photo_key TEXT, phrase TEXT, status TEXT NOT NULL, available_until INTEGER, note TEXT, decided_at INTEGER, decided_by TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+  ).run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS lend_loans (id TEXT PRIMARY KEY, copy_id TEXT NOT NULL, book_key TEXT NOT NULL, borrower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, borrowed_at INTEGER NOT NULL, due_at INTEGER NOT NULL, days INTEGER NOT NULL, returned_at INTEGER, status TEXT NOT NULL, last_read_at INTEGER NOT NULL, warned_at INTEGER, progress_pct REAL NOT NULL DEFAULT 0, progress_cfi TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+  ).run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS lend_waitlist (id TEXT PRIMARY KEY, book_key TEXT NOT NULL, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, status TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+  ).run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS lend_requests (id TEXT PRIMARY KEY, requester_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, title TEXT NOT NULL, author TEXT NOT NULL, book_key TEXT NOT NULL, status TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)'
+  ).run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS lend_awards (user_id TEXT NOT NULL, reason TEXT NOT NULL, ref_id TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, reason, ref_id))'
+  ).run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_copies_key ON lend_copies(book_key, status)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_copies_owner ON lend_copies(owner_id, status)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_loans_copy ON lend_loans(copy_id, returned_at)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_loans_borrower ON lend_loans(borrower_id, returned_at)').run();
+  await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_active_copy ON lend_loans(copy_id) WHERE returned_at IS NULL').run();
+  await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_active_borrower ON lend_loans(borrower_id) WHERE returned_at IS NULL').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_lend_wait_key ON lend_waitlist(book_key, status, created_at)').run();
+  await env.DB.prepare('CREATE UNIQUE INDEX IF NOT EXISTS idx_lend_one_waiting ON lend_waitlist(user_id) WHERE status = \'waiting\'').run();
+  lendTablesReady = true;
+}
+function lendBookKey(title, author) {
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  return norm(title) + '|' + norm(author);
+}
+function lendPhrase() {
+  const words = ['crescent', 'lantern', 'garden', 'river', 'star', 'pearl', 'olive', 'dawn', 'bridge', 'lamp'];
+  const w = words[Math.floor(Math.random() * words.length)];
+  return 'BOIGHAR-' + w.toUpperCase() + '-' + String(1000 + Math.floor(Math.random() * 9000));
+}
+function isLendAdmin(user) {
+  return String(user.email || '').toLowerCase() === OWNER_EMAIL;
+}
+async function awardLendPoints(env, userId, reason, refId) {
+  const pts = POINTS[reason];
+  if (!pts) return;
+  const seen = await env.DB.prepare(
+    'SELECT ref_id FROM lend_awards WHERE user_id = ? AND reason = ? AND ref_id = ?'
+  ).bind(userId, reason, refId).first();
+  if (seen) return;
+  await env.DB.prepare(
+    'INSERT INTO lend_awards (user_id, reason, ref_id, created_at) VALUES (?, ?, ?, ?)'
+  ).bind(userId, reason, refId, now()).run();
+  await env.DB.prepare(
+    'INSERT INTO points (user_id, reason, points, book_id, created_at) VALUES (?, ?, ?, NULL, ?)'
+  ).bind(userId, reason, pts, now()).run();
+}
+function lendCopyAvailableAt(copy, t) {
+  return copy.status === 'approved' && (!copy.available_until || copy.available_until > t);
+}
+async function lendAvailableCopy(env, bookKey, excludeCopyId) {
+  const t = now();
+  const rows = await env.DB.prepare(
+    `SELECT c.* FROM lend_copies c WHERE c.book_key = ? AND c.status = 'approved'
+       AND (c.available_until IS NULL OR c.available_until > ?)
+       AND NOT EXISTS (SELECT 1 FROM lend_loans l WHERE l.copy_id = c.id AND l.returned_at IS NULL)
+       ORDER BY c.created_at ASC`
+  ).bind(bookKey, t).all();
+  const list = (rows.results || []).filter((c) => c.id !== excludeCopyId);
+  return list[0] || null;
+}
+async function lendActiveLoanFor(env, borrowerId) {
+  return env.DB.prepare(
+    'SELECT * FROM lend_loans WHERE borrower_id = ? AND returned_at IS NULL'
+  ).bind(borrowerId).first();
+}
+async function lendEndLoan(env, loan, status, historyEvent) {
+  const t = now();
+  await env.DB.prepare(
+    'UPDATE lend_loans SET returned_at = ?, status = ?, updated_at = ? WHERE id = ? AND returned_at IS NULL'
+  ).bind(t, status, t, loan.id).run();
+  const copy = await env.DB.prepare('SELECT title FROM lend_copies WHERE id = ?').bind(loan.copy_id).first();
+  await logHistory(env, loan.borrower_id, null, historyEvent, copy ? copy.title : loan.book_key);
+}
+async function lendPromote(env, bookKey) {
+  const copy = await lendAvailableCopy(env, bookKey, null);
+  if (!copy) return;
+  const waiting = await env.DB.prepare(
+    "SELECT * FROM lend_waitlist WHERE book_key = ? AND status = 'waiting' ORDER BY created_at ASC"
+  ).bind(bookKey).all();
+  for (const w of waiting.results || []) {
+    const busy = await lendActiveLoanFor(env, w.user_id);
+    if (busy) continue;
+    const t = now();
+    let days = LEND_MAX_DAYS;
+    let dueAt = t + days * DAY_MS;
+    if (copy.available_until) {
+      days = Math.max(1, Math.min(days, Math.ceil((copy.available_until - t) / DAY_MS)));
+      dueAt = Math.min(dueAt, copy.available_until);
+    }
+    const loanId = crypto.randomUUID();
+    await env.DB.prepare(
+      'INSERT INTO lend_loans (id, copy_id, book_key, borrower_id, borrowed_at, due_at, days, returned_at, status, last_read_at, warned_at, progress_pct, progress_cfi, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, NULL, ?, ?)'
+    ).bind(loanId, copy.id, bookKey, w.user_id, t, dueAt, days, 'active', t, t, t).run();
+    await env.DB.prepare(
+      "UPDATE lend_waitlist SET status = 'promoted', updated_at = ? WHERE id = ?"
+    ).bind(t, w.id).run();
+    await logHistory(env, w.user_id, null, 'lend_borrowed', copy.title + ' (waiting list)');
+    return;
+  }
+}
+async function lendSweep(env) {
+  await ensureLendTables(env);
+  const t = now();
+  // Expire copies whose giving duration ended (active loans are clamped
+  // to the availability window at borrow time, so none outlive it).
+  await env.DB.prepare(
+    "UPDATE lend_copies SET status = 'expired', updated_at = ? WHERE status = 'approved' AND available_until IS NOT NULL AND available_until <= ? AND NOT EXISTS (SELECT 1 FROM lend_loans l WHERE l.copy_id = lend_copies.id AND l.returned_at IS NULL)"
+  ).bind(t, t).run();
+  const active = await env.DB.prepare(
+    'SELECT * FROM lend_loans WHERE returned_at IS NULL ORDER BY due_at ASC'
+  ).all();
+  const freedKeys = new Set();
+  for (const loan of active.results || []) {
+    if (loan.due_at <= t) {
+      await lendEndLoan(env, loan, 'returned', 'lend_returned_auto');
+      freedKeys.add(loan.book_key);
+    } else if (t - loan.last_read_at >= LEND_CANCEL_MS) {
+      await lendEndLoan(env, loan, 'cancelled', 'lend_cancelled');
+      freedKeys.add(loan.book_key);
+    } else if (t - loan.last_read_at >= LEND_WARN_MS && !loan.warned_at) {
+      await env.DB.prepare('UPDATE lend_loans SET warned_at = ?, updated_at = ? WHERE id = ?').bind(t, t, loan.id).run();
+      const copy = await env.DB.prepare('SELECT title FROM lend_copies WHERE id = ?').bind(loan.copy_id).first();
+      await logHistory(env, loan.borrower_id, null, 'lend_warning', copy ? copy.title : loan.book_key);
+    }
+  }
+  for (const key of freedKeys) await lendPromote(env, key);
+}
+function publicLendLoan(loan, copy) {
+  const t = now();
+  return {
+    id: loan.id, copy_id: loan.copy_id, book_key: loan.book_key,
+    title: copy ? copy.title : loan.book_key, author: copy ? copy.author : '',
+    borrowed_at: loan.borrowed_at, due_at: loan.due_at, days: loan.days,
+    days_left: Math.max(0, Math.ceil((loan.due_at - t) / DAY_MS)),
+    last_read_at: loan.last_read_at,
+    inactive_days: Math.floor((t - loan.last_read_at) / DAY_MS),
+    warned: !!loan.warned_at, progress_pct: loan.progress_pct || 0,
+    status: loan.status,
+  };
+}
+async function handleLendCopies(env) {
+  await lendSweep(env);
+  const t = now();
+  const rows = await env.DB.prepare(
+    "SELECT * FROM lend_copies WHERE status = 'approved' ORDER BY title ASC, created_at ASC"
+  ).all();
+  const groups = new Map();
+  for (const c of rows.results || []) {
+    if (!groups.has(c.book_key)) {
+      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0 });
+    }
+    const g = groups.get(c.book_key);
+    g.copies_total++;
+    if (lendCopyAvailableAt(c, t)) {
+      const busy = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
+      if (!busy) g.copies_available++;
+      else if (!g.next_free_at || busy.due_at < g.next_free_at) g.next_free_at = busy.due_at;
+    }
+  }
+  for (const g of groups.values()) {
+    const w = await env.DB.prepare("SELECT COUNT(*) AS n FROM lend_waitlist WHERE book_key = ? AND status = 'waiting'").bind(g.book_key).first();
+    g.waiting = w ? w.n : 0;
+  }
+  return json({ books: [...groups.values()] });
+}
+async function handleLendMe(env, user) {
+  await lendSweep(env);
+  const loan = await lendActiveLoanFor(env, user.id);
+  let loanOut = null;
+  if (loan) {
+    const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(loan.copy_id).first();
+    loanOut = publicLendLoan(loan, copy);
+  }
+  const waitRow = await env.DB.prepare(
+    "SELECT * FROM lend_waitlist WHERE user_id = ? AND status = 'waiting'"
+  ).bind(user.id).first();
+  let waiting = null;
+  if (waitRow) {
+    const pos = await env.DB.prepare(
+      "SELECT COUNT(*) AS n FROM lend_waitlist WHERE book_key = ? AND status = 'waiting' AND created_at <= ?"
+    ).bind(waitRow.book_key, waitRow.created_at).first();
+    const copy = await env.DB.prepare('SELECT title, author FROM lend_copies WHERE book_key = ? ORDER BY created_at ASC LIMIT 1').bind(waitRow.book_key).first();
+    waiting = { book_key: waitRow.book_key, title: copy ? copy.title : waitRow.book_key, author: copy ? copy.author : '', position: pos ? pos.n : 1, since: waitRow.created_at };
+  }
+  const given = await env.DB.prepare(
+    'SELECT * FROM lend_copies WHERE owner_id = ? ORDER BY created_at DESC'
+  ).bind(user.id).all();
+  const givenOut = [];
+  for (const c of given.results || []) {
+    const active = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
+    givenOut.push({
+      id: c.id, title: c.title, author: c.author, status: c.status, phrase: c.phrase,
+      available_until: c.available_until, note: c.note || null,
+      borrowed_until: active ? active.due_at : null, created_at: c.created_at,
+    });
+  }
+  const myReq = await env.DB.prepare(
+    'SELECT * FROM lend_requests WHERE requester_id = ? ORDER BY created_at DESC'
+  ).bind(user.id).all();
+  const openReq = await env.DB.prepare(
+    "SELECT r.*, u.name AS requester_name FROM lend_requests r JOIN users u ON u.id = r.requester_id WHERE r.status = 'open' AND r.requester_id != ? ORDER BY r.created_at ASC"
+  ).bind(user.id).all();
+  return json({
+    loan: loanOut, waiting, given: givenOut,
+    my_requests: (myReq.results || []).map((r) => ({ id: r.id, title: r.title, author: r.author, status: r.status, created_at: r.created_at })),
+    open_requests: (openReq.results || []).map((r) => ({ id: r.id, title: r.title, author: r.author, requester_name: r.requester_name, created_at: r.created_at })),
+    telegram: LEND_TELEGRAM, is_admin: isLendAdmin(user),
+    points: { give: POINTS.lend_give, read: POINTS.lend_read, create: POINTS.lend_create },
+  });
+}
+async function handleLendStart(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const title = cleanStr(body.title, 300);
+  const author = cleanStr(body.author, 200);
+  if (!title || !author) return err('Book title and author are required.', 400);
+  const id = crypto.randomUUID();
+  const phrase = lendPhrase();
+  const t = now();
+  await env.DB.prepare(
+    'INSERT INTO lend_copies (id, owner_id, creator_id, request_id, book_key, title, author, language, category, file_key, file_size, photo_key, phrase, status, available_until, note, decided_at, decided_by, created_at, updated_at) VALUES (?, ?, NULL, NULL, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?, ?, NULL, NULL, NULL, NULL, ?, ?)'
+  ).bind(id, user.id, lendBookKey(title, author), title, author, cleanStr(body.language, 10) || 'bn', cleanStr(body.category, 80) || null, phrase, 'draft', t, t).run();
+  return json({ copy_id: id, phrase });
+}
+async function lendStoreUpload(env, key, file, maxBytes, kinds) {
+  if (!env.LEND_R2) return { error: 'Lending storage is not set up yet. Please try again later.', status: 503 };
+  if (!file || typeof file.arrayBuffer !== 'function') return { error: 'A file is required.', status: 400 };
+  if (file.size > maxBytes) return { error: 'File is too large.', status: 400 };
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf.slice(0, 4));
+  const isZip = head[0] === 0x50 && head[1] === 0x4b;
+  const isJpeg = head[0] === 0xff && head[1] === 0xd8;
+  const isPng = head[0] === 0x89 && head[1] === 0x50;
+  const isWebp = head[0] === 0x52 && head[1] === 0x49;
+  if (kinds === 'epub' && !isZip) return { error: 'The book file must be an EPUB.', status: 400 };
+  if (kinds === 'photo' && !(isJpeg || isPng || isWebp)) return { error: 'The ownership photo must be a JPG, PNG or WebP image.', status: 400 };
+  await env.LEND_R2.put(key, buf, { httpMetadata: { contentType: file.type || 'application/octet-stream' } });
+  return { size: buf.byteLength };
+}
+async function handleLendSubmit(request, env, user) {
+  await ensureLendTables(env);
+  if (await rateLimited(env, request, 'lend-upload', 5)) return err('Too many uploads. Please wait a minute and try again.', 429);
+  const form = await request.formData().catch(() => null);
+  if (!form) return err('Invalid upload.', 400);
+  const copyId = cleanStr(form.get('copy_id'), 80);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(copyId).first();
+  if (!copy) return err('Submission not found.', 404);
+  if (copy.owner_id !== user.id) return err('This submission is not yours.', 403);
+  if (copy.status !== 'draft') return err('This submission was already sent.', 409);
+  const durRaw = parseInt(form.get('duration_days'), 10);
+  const availableUntil = Number.isFinite(durRaw) && durRaw > 0 ? now() + Math.min(durRaw, 3650) * DAY_MS : null;
+  const book = await lendStoreUpload(env, 'lend/' + copy.id + '.epub', form.get('file'), 25 * 1024 * 1024, 'epub');
+  if (book.error) return err(book.error, book.status);
+  const photo = await lendStoreUpload(env, 'lend/' + copy.id + '-photo', form.get('photo'), 5 * 1024 * 1024, 'photo');
+  if (photo.error) return err(photo.error, photo.status);
+  const t = now();
+  await env.DB.prepare(
+    "UPDATE lend_copies SET file_key = ?, file_size = ?, photo_key = ?, available_until = ?, status = 'pending', updated_at = ? WHERE id = ?"
+  ).bind('lend/' + copy.id + '.epub', book.size, 'lend/' + copy.id + '-photo', availableUntil, t, copy.id).run();
+  await logHistory(env, user.id, null, 'lend_submitted', copy.title);
+  return json({ ok: true, status: 'pending' });
+}
+async function handleLendRequestCreate(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const title = cleanStr(body.title, 300);
+  const author = cleanStr(body.author, 200);
+  if (!title || !author) return err('Book title and author are required.', 400);
+  const id = crypto.randomUUID();
+  const t = now();
+  await env.DB.prepare(
+    'INSERT INTO lend_requests (id, requester_id, title, author, book_key, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind(id, user.id, title, author, lendBookKey(title, author), 'open', t, t).run();
+  await logHistory(env, user.id, null, 'lend_requested', title);
+  return json({ request_id: id, telegram: LEND_TELEGRAM });
+}
+async function handleLendRequestFulfill(request, env, user) {
+  await ensureLendTables(env);
+  if (await rateLimited(env, request, 'lend-upload', 5)) return err('Too many uploads. Please wait a minute and try again.', 429);
+  const form = await request.formData().catch(() => null);
+  if (!form) return err('Invalid upload.', 400);
+  const reqId = cleanStr(form.get('request_id'), 80);
+  const req = await env.DB.prepare('SELECT * FROM lend_requests WHERE id = ?').bind(reqId).first();
+  if (!req) return err('Request not found.', 404);
+  if (req.status !== 'open') return err('This request is no longer open.', 409);
+  if (req.requester_id === user.id) return err('You cannot fulfill your own request.', 400);
+  const copyId = crypto.randomUUID();
+  const book = await lendStoreUpload(env, 'lend/' + copyId + '.epub', form.get('file'), 25 * 1024 * 1024, 'epub');
+  if (book.error) return err(book.error, book.status);
+  const t = now();
+  const phrase = lendPhrase();
+  await env.DB.prepare(
+    'INSERT INTO lend_copies (id, owner_id, creator_id, request_id, book_key, title, author, language, category, file_key, file_size, photo_key, phrase, status, available_until, note, decided_at, decided_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, ?, ?, NULL, NULL, NULL, NULL, ?, ?)'
+  ).bind(copyId, req.requester_id, user.id, req.id, req.book_key, req.title, req.author, 'bn', 'lend/' + copyId + '.epub', book.size, phrase, 'awaiting_photo', t, t).run();
+  await env.DB.prepare("UPDATE lend_requests SET status = 'in_progress', updated_at = ? WHERE id = ?").bind(t, req.id).run();
+  await logHistory(env, user.id, null, 'lend_created', req.title);
+  await logHistory(env, req.requester_id, null, 'lend_request_progress', req.title);
+  return json({ ok: true, copy_id: copyId });
+}
+async function handleLendPhoto(request, env, user) {
+  await ensureLendTables(env);
+  if (await rateLimited(env, request, 'lend-upload', 5)) return err('Too many uploads. Please wait a minute and try again.', 429);
+  const form = await request.formData().catch(() => null);
+  if (!form) return err('Invalid upload.', 400);
+  const copyId = cleanStr(form.get('copy_id'), 80);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(copyId).first();
+  if (!copy) return err('Submission not found.', 404);
+  if (copy.owner_id !== user.id) return err('This submission is not yours.', 403);
+  if (copy.status !== 'awaiting_photo') return err('This submission is not waiting for a photo.', 409);
+  const durRaw = parseInt(form.get('duration_days'), 10);
+  const availableUntil = Number.isFinite(durRaw) && durRaw > 0 ? now() + Math.min(durRaw, 3650) * DAY_MS : null;
+  const photo = await lendStoreUpload(env, 'lend/' + copy.id + '-photo', form.get('photo'), 5 * 1024 * 1024, 'photo');
+  if (photo.error) return err(photo.error, photo.status);
+  const t = now();
+  await env.DB.prepare(
+    "UPDATE lend_copies SET photo_key = ?, available_until = ?, status = 'pending', updated_at = ? WHERE id = ?"
+  ).bind('lend/' + copy.id + '-photo', availableUntil, t, copy.id).run();
+  await logHistory(env, user.id, null, 'lend_submitted', copy.title);
+  return json({ ok: true, status: 'pending' });
+}
+async function handleLendBorrow(request, env, user) {
+  await lendSweep(env);
+  const body = await readBody(request);
+  const bookKey = cleanStr(body.book_key, 400);
+  if (!bookKey) return err('Book is required.', 400);
+  const busy = await lendActiveLoanFor(env, user.id);
+  if (busy) return err('You already have a borrowed book. Return it before borrowing another.', 409);
+  const copy = await lendAvailableCopy(env, bookKey, null);
+  if (!copy) return json({ error: 'No copy is available right now. You can join the waiting list.', available: false }, 409);
+  const t = now();
+  let days = parseInt(body.days, 10);
+  if (!Number.isFinite(days)) days = LEND_MAX_DAYS;
+  days = Math.max(1, Math.min(LEND_MAX_DAYS, days));
+  let dueAt = t + days * DAY_MS;
+  if (copy.available_until) {
+    if (copy.available_until <= t) return err('This copy is no longer available.', 409);
+    days = Math.min(days, Math.ceil((copy.available_until - t) / DAY_MS));
+    dueAt = Math.min(dueAt, copy.available_until);
+  }
+  const loanId = crypto.randomUUID();
+  await env.DB.prepare(
+    'INSERT INTO lend_loans (id, copy_id, book_key, borrower_id, borrowed_at, due_at, days, returned_at, status, last_read_at, warned_at, progress_pct, progress_cfi, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, NULL, ?, ?)'
+  ).bind(loanId, copy.id, bookKey, user.id, t, dueAt, days, 'active', t, t, t).run();
+  await env.DB.prepare(
+    "UPDATE lend_waitlist SET status = 'promoted', updated_at = ? WHERE user_id = ? AND book_key = ? AND status = 'waiting'"
+  ).bind(t, user.id, bookKey).run();
+  await logHistory(env, user.id, null, 'lend_borrowed', copy.title);
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE id = ?').bind(loanId).first();
+  return json({ loan: publicLendLoan(loan, copy) });
+}
+async function handleLendWait(request, env, user) {
+  await lendSweep(env);
+  const body = await readBody(request);
+  const bookKey = cleanStr(body.book_key, 400);
+  if (!bookKey) return err('Book is required.', 400);
+  const exists = await env.DB.prepare("SELECT id FROM lend_copies WHERE book_key = ? AND status = 'approved' LIMIT 1").bind(bookKey).first();
+  if (!exists) return err('This book is not in the lending library.', 404);
+  const mine = await env.DB.prepare("SELECT * FROM lend_waitlist WHERE user_id = ? AND status = 'waiting'").bind(user.id).first();
+  if (mine) {
+    if (mine.book_key === bookKey) return json({ ok: true, already: true });
+    return err('You are already waiting for another book. Leave that list first.', 409);
+  }
+  const copy = await lendAvailableCopy(env, bookKey, null);
+  if (copy) return json({ error: 'A copy is available — borrow it now instead of waiting.', available: true }, 409);
+  const t = now();
+  await env.DB.prepare(
+    'INSERT INTO lend_waitlist (id, book_key, user_id, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)'
+  ).bind(crypto.randomUUID(), bookKey, user.id, 'waiting', t, t).run();
+  const pos = await env.DB.prepare("SELECT COUNT(*) AS n FROM lend_waitlist WHERE book_key = ? AND status = 'waiting'").bind(bookKey).first();
+  return json({ ok: true, position: pos ? pos.n : 1 });
+}
+async function handleLendWaitLeave(env, user) {
+  await ensureLendTables(env);
+  await env.DB.prepare(
+    "UPDATE lend_waitlist SET status = 'cancelled', updated_at = ? WHERE user_id = ? AND status = 'waiting'"
+  ).bind(now(), user.id).run();
+  return json({ ok: true });
+}
+async function handleLendReturn(request, env, user) {
+  await lendSweep(env);
+  const body = await readBody(request);
+  const loan = await lendActiveLoanFor(env, user.id);
+  if (!loan) return err('You have no borrowed book to return.', 404);
+  const finished = body.finished === true || body.finished === 'true';
+  await lendEndLoan(env, loan, finished ? 'finished' : 'returned', finished ? 'lend_finished' : 'lend_returned');
+  if (finished) await awardLendPoints(env, user.id, 'lend_read', loan.id);
+  await lendPromote(env, loan.book_key);
+  return json({ ok: true, finished });
+}
+async function handleLendWithdraw(request, env, user) {
+  await lendSweep(env);
+  const body = await readBody(request);
+  const copyId = cleanStr(body.copy_id, 80);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(copyId).first();
+  if (!copy) return err('Copy not found.', 404);
+  if (copy.owner_id !== user.id) return err('This copy is not yours.', 403);
+  if (copy.status === 'withdrawn') return json({ ok: true, already: true });
+  const t = now();
+  await env.DB.prepare("UPDATE lend_copies SET status = 'withdrawn', updated_at = ? WHERE id = ?").bind(t, copy.id).run();
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(copy.id).first();
+  let transferred = false;
+  if (loan) {
+    const other = await lendAvailableCopy(env, copy.book_key, copy.id);
+    if (other) {
+      await env.DB.prepare('UPDATE lend_loans SET copy_id = ?, updated_at = ? WHERE id = ?').bind(other.id, t, loan.id).run();
+      await logHistory(env, loan.borrower_id, null, 'lend_transferred', copy.title);
+      transferred = true;
+    } else {
+      await lendEndLoan(env, loan, 'withdrawn', 'lend_withdrawn');
+    }
+  }
+  await logHistory(env, user.id, null, 'lend_withdrew', copy.title);
+  return json({ ok: true, transferred });
+}
+async function handleLendProgress(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE id = ? AND borrower_id = ? AND returned_at IS NULL').bind(cleanStr(body.loan_id, 80), user.id).first();
+  if (!loan) return err('Borrow not found.', 404);
+  const pct = Math.max(0, Math.min(100, Number(body.percent) || 0));
+  const t = now();
+  if (pct > (loan.progress_pct || 0)) {
+    await env.DB.prepare(
+      'UPDATE lend_loans SET progress_pct = ?, progress_cfi = ?, last_read_at = ?, warned_at = NULL, updated_at = ? WHERE id = ?'
+    ).bind(pct, cleanStr(body.cfi, 500) || loan.progress_cfi, t, t, loan.id).run();
+  } else {
+    await env.DB.prepare('UPDATE lend_loans SET progress_cfi = ?, updated_at = ? WHERE id = ?')
+      .bind(cleanStr(body.cfi, 500) || loan.progress_cfi, t, loan.id).run();
+  }
+  return json({ ok: true });
+}
+async function handleLendHeartbeat(request, env, user) {
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE id = ? AND borrower_id = ? AND returned_at IS NULL').bind(cleanStr(body.loan_id, 80), user.id).first();
+  if (!loan) return err('Borrow not found.', 404);
+  const elapsed = Number(body.elapsed_sec) || 0;
+  const t = now();
+  if (elapsed >= 300 && t - loan.last_read_at >= 3600000) {
+    await env.DB.prepare('UPDATE lend_loans SET last_read_at = ?, warned_at = NULL, updated_at = ? WHERE id = ?').bind(t, t, loan.id).run();
+  }
+  return json({ ok: true });
+}
+async function handleLendFile(request, env, user) {
+  await lendSweep(env);
+  const url = new URL(request.url);
+  const loanId = url.searchParams.get('loan_id') || '';
+  const loan = await env.DB.prepare('SELECT * FROM lend_loans WHERE id = ? AND borrower_id = ? AND returned_at IS NULL').bind(loanId, user.id).first();
+  if (!loan) return err('This borrow is no longer active.', 403);
+  if (loan.due_at <= now()) return err('This borrow has ended.', 403);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(loan.copy_id).first();
+  if (!copy || !copy.file_key) return err('Book file not found.', 404);
+  if (!env.LEND_R2) return err('Lending storage is not set up yet.', 503);
+  const obj = await env.LEND_R2.get(copy.file_key);
+  if (!obj) return err('Book file not found.', 404);
+  return new Response(obj.body, {
+    headers: {
+      'Content-Type': 'application/epub+zip',
+      'Cache-Control': 'no-store, private',
+      'Content-Disposition': 'inline; filename="book.epub"',
+    },
+  });
+}
+async function handleLendAdminPending(env, user) {
+  if (!isLendAdmin(user)) return err('Only the library owner can review submissions.', 403);
+  await ensureLendTables(env);
+  const rows = await env.DB.prepare(
+    `SELECT c.*, u.name AS owner_name, u.email AS owner_email, cu.name AS creator_name
+       FROM lend_copies c JOIN users u ON u.id = c.owner_id
+       LEFT JOIN users cu ON cu.id = c.creator_id
+      WHERE c.status = 'pending' ORDER BY c.created_at ASC`
+  ).all();
+  return json({
+    pending: (rows.results || []).map((c) => ({
+      id: c.id, title: c.title, author: c.author, language: c.language, phrase: c.phrase,
+      owner_name: c.owner_name, owner_email: c.owner_email, creator_name: c.creator_name || null,
+      file_size: c.file_size, available_until: c.available_until, created_at: c.created_at,
+      has_photo: !!c.photo_key,
+    })),
+  });
+}
+async function handleLendAdminPhoto(request, env, user) {
+  if (!isLendAdmin(user)) return err('Only the library owner can view ownership photos.', 403);
+  await ensureLendTables(env);
+  const url = new URL(request.url);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(url.searchParams.get('copy_id') || '').first();
+  if (!copy || !copy.photo_key) return err('Photo not found.', 404);
+  if (!env.LEND_R2) return err('Lending storage is not set up yet.', 503);
+  const obj = await env.LEND_R2.get(copy.photo_key);
+  if (!obj) return err('Photo not found.', 404);
+  return new Response(obj.body, {
+    headers: { 'Content-Type': (obj.httpMetadata && obj.httpMetadata.contentType) || 'image/jpeg', 'Cache-Control': 'no-store, private' },
+  });
+}
+async function handleLendAdminDecide(request, env, user) {
+  if (!isLendAdmin(user)) return err('Only the library owner can review submissions.', 403);
+  await ensureLendTables(env);
+  const body = await readBody(request);
+  const copy = await env.DB.prepare('SELECT * FROM lend_copies WHERE id = ?').bind(cleanStr(body.copy_id, 80)).first();
+  if (!copy) return err('Submission not found.', 404);
+  if (copy.status !== 'pending') return err('This submission was already decided.', 409);
+  const t = now();
+  const approve = body.approve === true || body.approve === 'true';
+  const note = cleanStr(body.note, 300) || null;
+  if (approve) {
+    await env.DB.prepare(
+      "UPDATE lend_copies SET status = 'approved', decided_at = ?, decided_by = ?, note = ?, updated_at = ? WHERE id = ?"
+    ).bind(t, user.id, note, t, copy.id).run();
+    await awardLendPoints(env, copy.owner_id, 'lend_give', copy.id);
+    await logHistory(env, copy.owner_id, null, 'lend_listed', copy.title);
+    if (copy.creator_id && copy.creator_id !== copy.owner_id) {
+      await awardLendPoints(env, copy.creator_id, 'lend_create', copy.id);
+      await logHistory(env, copy.creator_id, null, 'lend_created_approved', copy.title);
+    }
+    if (copy.request_id) {
+      await env.DB.prepare("UPDATE lend_requests SET status = 'fulfilled', updated_at = ? WHERE id = ?").bind(t, copy.request_id).run();
+    }
+    await lendPromote(env, copy.book_key);
+  } else {
+    await env.DB.prepare(
+      "UPDATE lend_copies SET status = 'rejected', decided_at = ?, decided_by = ?, note = ?, updated_at = ? WHERE id = ?"
+    ).bind(t, user.id, note, t, copy.id).run();
+    await logHistory(env, copy.owner_id, null, 'lend_rejected', copy.title);
+    if (copy.request_id) {
+      await env.DB.prepare("UPDATE lend_requests SET status = 'open', updated_at = ? WHERE id = ?").bind(t, copy.request_id).run();
+    }
+  }
+  return json({ ok: true, approved: approve });
+}
+
 // ---------- router ----------
 function route(path) {
   // returns [handler-group, params]
@@ -1193,6 +1745,9 @@ export default {
         return finish(await handleGetComments(env, bookId, user));
       }
 
+      // --- public lending-library browse (no sign-in needed to look) ---
+      if (parts[0] === 'lend' && parts[1] === 'copies' && method === 'GET') return finish(await handleLendCopies(env));
+
       // --- everything below needs a signed-in user ---
       const user = await getSessionUser(request, env);
       if (!user) return finish(err('Please sign in first.', 401));
@@ -1225,6 +1780,26 @@ export default {
         if (parts[1] === 'borrow' && method === 'POST') return finish(await handleBorrow(request, env, user));
         if (parts[1] === 'return' && method === 'POST') return finish(await handleReturnLoan(request, env, user));
         if (parts[1] === 'renew' && method === 'POST') return finish(await handleRenewLoan(request, env, user));
+        return finish(err('Not found.', 404));
+      }
+      if (parts[0] === 'lend') {
+        if (parts[1] === 'me' && method === 'GET') return finish(await handleLendMe(env, user));
+        if (parts[1] === 'start' && method === 'POST') return finish(await handleLendStart(request, env, user));
+        if (parts[1] === 'submit' && method === 'POST') return finish(await handleLendSubmit(request, env, user));
+        if (parts[1] === 'photo' && method === 'POST') return finish(await handleLendPhoto(request, env, user));
+        if (parts[1] === 'requests' && parts.length === 2 && method === 'POST') return finish(await handleLendRequestCreate(request, env, user));
+        if (parts[1] === 'requests' && parts[2] === 'fulfill' && method === 'POST') return finish(await handleLendRequestFulfill(request, env, user));
+        if (parts[1] === 'borrow' && method === 'POST') return finish(await handleLendBorrow(request, env, user));
+        if (parts[1] === 'wait' && parts.length === 2 && method === 'POST') return finish(await handleLendWait(request, env, user));
+        if (parts[1] === 'wait' && parts[2] === 'leave' && method === 'POST') return finish(await handleLendWaitLeave(env, user));
+        if (parts[1] === 'return' && method === 'POST') return finish(await handleLendReturn(request, env, user));
+        if (parts[1] === 'withdraw' && method === 'POST') return finish(await handleLendWithdraw(request, env, user));
+        if (parts[1] === 'progress' && method === 'POST') return finish(await handleLendProgress(request, env, user));
+        if (parts[1] === 'heartbeat' && method === 'POST') return finish(await handleLendHeartbeat(request, env, user));
+        if (parts[1] === 'file' && method === 'GET') return finish(await handleLendFile(request, env, user));
+        if (parts[1] === 'admin' && parts[2] === 'pending' && method === 'GET') return finish(await handleLendAdminPending(env, user));
+        if (parts[1] === 'admin' && parts[2] === 'photo' && method === 'GET') return finish(await handleLendAdminPhoto(request, env, user));
+        if (parts[1] === 'admin' && parts[2] === 'decide' && method === 'POST') return finish(await handleLendAdminDecide(request, env, user));
         return finish(err('Not found.', 404));
       }
       if (parts[0] === 'stats' && method === 'GET') return finish(await handleStats(env, user));

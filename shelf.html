@@ -146,6 +146,11 @@ var OB_BOOKS = [{% for b in site.books %}{
         <div id="loan-active-list" class="flex flex-col gap-3"></div>
         <h3 class="font-semibold mt-6 mb-3" data-bn="ফেরত দেওয়া" data-en="Returned">ফেরত দেওয়া</h3>
         <div id="loan-returned-list" class="space-y-2 text-neutral-500 dark:text-neutral-400"></div>
+        <hr class="my-6 border-neutral-200 dark:border-neutral-700">
+        <h3 class="font-semibold mb-1" data-bn="ধার লাইব্রেরি (অন্যের বই)" data-en="Lending Library (other readers' books)">ধার লাইব্রেরি (অন্যের বই)</h3>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400" data-bn="পাঠকদের দেওয়া বই ধার নিন — এক কপি, এক পাঠক, সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া।" data-en="Borrow books given by other readers — one copy, one reader, up to 7 days, read online only.">পাঠকদের দেওয়া বই ধার নিন — এক কপি, এক পাঠক, সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া।</p>
+        <div id="lend-summary" class="mt-3"></div>
+        <a href="{{ '/lend/' | relative_url }}" class="inline-block mt-3 font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-bn="ধার লাইব্রেরিতে যান" data-en="Open the Lending Library">ধার লাইব্রেরিতে যান</a>
       </div>
     </section>
 
@@ -670,11 +675,32 @@ var OB_BOOKS = [{% for b in site.books %}{
       return '<div class="flex justify-between gap-2 border-b border-neutral-100 dark:border-neutral-700 pb-2"><span><a class="font-bold hover:underline" href="' + bookUrl(loan.book_id) + '">' + esc(b.id ? bookTitle(b) : (loan.title || loan.book_id)) + '</a> — ' + (loan.auto_returned ? T('নিজে থেকেই ফেরত', 'Auto-returned') : T('ফেরত দেওয়া', 'Returned')) + '</span><span class="text-sm whitespace-nowrap">' + esc(fmtDate(loan.returned_at)) + '</span></div>';
     }).join('') : '<span>' + T('এখনো কোনো ফেরত দেওয়া ধার নেই।', 'No returned loans yet.') + '</span>';
   }
+  function renderLendSummary() {
+    var wrap = $('lend-summary');
+    if (!wrap) return;
+    if (!user) { wrap.innerHTML = '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('সাইন ইন করলে লাইব্রেরির ধার এখানে দেখা যাবে।', 'Sign in to see your library borrows here.') + '</p>'; return; }
+    API.lendMe().then(function (me) {
+      var parts = [];
+      if (me.loan) {
+        var l = me.loan;
+        parts.push('<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(l.title) + '</span>' +
+          '<span class="text-xs font-bold rounded-full px-2.5 py-1 ' + (l.warned ? 'bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800' : 'bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800') + '">' + (l.warned ? T('আজ পড়ুন, নইলে বাতিল', 'Read today or it cancels') : T('ফেরত: ', 'Due: ') + esc(fmtDate(l.due_at))) + '</span>' +
+          '<a class="font-bold rounded-[10px] px-3 py-1.5 text-sm accent-bg text-white" href="{{ "/reader.html" | relative_url }}?lend=' + encodeURIComponent(l.id) + '&title=' + encodeURIComponent(l.title) + '">' + T('এখন পড়ুন', 'Read now') + '</a></div>');
+      }
+      if (me.waiting) {
+        parts.push('<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(me.waiting.title) + '</span><span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('অপেক্ষায় · অবস্থান ', 'Waiting · position ') + window.__obDigits(me.waiting.position) + '</span></div>');
+      }
+      var givenCount = (me.given || []).filter(function (g) { return g.status === 'approved'; }).length;
+      if (givenCount) parts.push('<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('আপনার দেওয়া বই ধারে আছে: ', 'Your books listed for lending: ') + window.__obDigits(givenCount) + '</p>');
+      wrap.innerHTML = parts.length ? '<div class="flex flex-col gap-2">' + parts.join('') + '</div>' : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('লাইব্রেরি থেকে এখন কোনো ধার নেই।', 'No library borrow right now.') + '</p>';
+    }).catch(function () { wrap.innerHTML = ''; });
+  }
   function loadLoans() {
     showErr($('loan-err'), '');
     return refreshLoanMap().then(function (d) {
       if (!d) { showErr($('loan-err'), T('ধারের তালিকা লোড করা যায়নি।', 'Could not load your loans.')); return; }
       renderLoans();
+      renderLendSummary();
       renderContinue();
     });
   }
@@ -821,7 +847,8 @@ var OB_BOOKS = [{% for b in site.books %}{
     }).catch(function () {});
   }
   function eventLabel(ev) {
-    return { started: T('শুরু করেছেন', 'Started'), progress: T('পড়ছেন', 'Reading'), finished: T('শেষ করেছেন', 'Finished'), rated: T('রেটিং দিয়েছেন', 'Rated'), shelved: T('তাকে রেখেছেন', 'Shelved'), unshelved: T('তাক থেকে সরিয়েছেন', 'Removed from shelf'), borrowed: T('ধার নিয়েছেন', 'Borrowed'), returned: T('ফেরত দিয়েছেন', 'Returned'), returned_auto: T('নিজে থেকেই ফেরত', 'Auto-returned'), renewed: T('নবায়ন করেছেন', 'Renewed') }[ev] || ev;
+    return { started: T('শুরু করেছেন', 'Started'), progress: T('পড়ছেন', 'Reading'), finished: T('শেষ করেছেন', 'Finished'), rated: T('রেটিং দিয়েছেন', 'Rated'), shelved: T('তাকে রেখেছেন', 'Shelved'), unshelved: T('তাক থেকে সরিয়েছেন', 'Removed from shelf'), borrowed: T('ধার নিয়েছেন', 'Borrowed'), returned: T('ফেরত দিয়েছেন', 'Returned'), returned_auto: T('নিজে থেকেই ফেরত', 'Auto-returned'), renewed: T('নবায়ন করেছেন', 'Renewed'),
+      lend_borrowed: T('লাইব্রেরি থেকে ধার নিয়েছেন', 'Borrowed from the lending library'), lend_returned: T('লাইব্রেরির বই ফেরত দিয়েছেন', 'Returned a library book'), lend_returned_auto: T('লাইব্রেরির ধার নিজে থেকেই ফেরত', 'Library borrow auto-returned'), lend_finished: T('লাইব্রেরির বই শেষ করেছেন (+৫০)', 'Finished a library book (+50)'), lend_warning: T('ধার বাতিলের সতর্কবার্তা', 'Borrow cancellation warning'), lend_cancelled: T('না পড়ায় ধার বাতিল', 'Borrow cancelled for inactivity'), lend_transferred: T('ধার অন্য কপিতে গেছে', 'Borrow moved to another copy'), lend_withdrawn: T('মালিক বই ফেরত নিয়েছেন', 'Owner withdrew the book'), lend_submitted: T('ধারের জন্য বই জমা দিয়েছেন', 'Submitted a book for lending'), lend_listed: T('বই ধারে উঠেছে (+১০০)', 'Book listed for lending (+100)'), lend_rejected: T('ধারের বই বাতিল হয়েছে', 'Lending submission rejected'), lend_withdrew: T('ধার থেকে বই ফেরত নিয়েছেন', 'Withdrew a lending book'), lend_requested: T('ইবুক অনুরোধ করেছেন', 'Requested an ebook'), lend_created: T('অনুরোধের ইবুক জমা দিয়েছেন', 'Submitted a requested ebook'), lend_created_approved: T('ইবুক অনুমোদিত (+২০০)', 'Ebook approved (+200)'), lend_request_progress: T('অনুরোধের ইবুক এসেছে', 'Requested ebook received') }[ev] || ev;
   }
   function renderHistory(el, items, compact) {
     if (!items.length) { el.innerHTML = '<span>' + T('কোনো ইতিহাস নেই।', 'No history yet.') + '</span>'; return; }

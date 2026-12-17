@@ -354,6 +354,75 @@
     });
   }
 
+
+  // ---------- lending library (peer-to-peer single-copy lending) ----------
+  function apiForm(path, form) {
+    var headers = {};
+    var tok = storedToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    return fetch(BASE + path, { method: 'POST', headers: headers, credentials: 'include', body: form })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (!res.ok) {
+            var e = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+            e.status = res.status; e.data = data;
+            throw e;
+          }
+          return data;
+        });
+      });
+  }
+  function lendCopies() { return api('/api/lend/copies'); }
+  function lendMe() { return api('/api/lend/me'); }
+  function lendStart(body) { return api('/api/lend/start', { method: 'POST', body: body }); }
+  function lendSubmit(form) { return apiForm('/api/lend/submit', form); }
+  function lendPhoto(form) { return apiForm('/api/lend/photo', form); }
+  function lendRequest(body) { return api('/api/lend/requests', { method: 'POST', body: body }); }
+  function lendFulfill(form) { return apiForm('/api/lend/requests/fulfill', form); }
+  function lendBorrow(bookKey, days) { return api('/api/lend/borrow', { method: 'POST', body: { book_key: bookKey, days: days } }); }
+  function lendWait(bookKey) { return api('/api/lend/wait', { method: 'POST', body: { book_key: bookKey } }); }
+  function lendWaitLeave() { return api('/api/lend/wait/leave', { method: 'POST', body: {} }); }
+  function lendReturn(finished) { return api('/api/lend/return', { method: 'POST', body: { finished: !!finished } }); }
+  function lendWithdraw(copyId) { return api('/api/lend/withdraw', { method: 'POST', body: { copy_id: copyId } }); }
+  var lendProgTimer = null;
+  function lendProgress(loanId, pct, cfi) {
+    clearTimeout(lendProgTimer);
+    lendProgTimer = setTimeout(function () {
+      api('/api/lend/progress', { method: 'POST', body: { loan_id: loanId, percent: pct || 0, cfi: cfi || null } }).catch(function () {});
+    }, 1500);
+  }
+  function lendHeartbeat(loanId, elapsedSec) {
+    return api('/api/lend/heartbeat', { method: 'POST', body: { loan_id: loanId, elapsed_sec: elapsedSec } }).catch(function () {});
+  }
+  function lendFile(loanId) {
+    var headers = {};
+    var tok = storedToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    return fetch(BASE + '/api/lend/file?loan_id=' + encodeURIComponent(loanId), { headers: headers, credentials: 'include' })
+      .then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            var e = new Error((data && data.error) || ('Request failed (' + res.status + ')'));
+            e.status = res.status; e.data = data;
+            throw e;
+          });
+        }
+        return res.arrayBuffer();
+      });
+  }
+  function lendAdminPending() { return api('/api/lend/admin/pending'); }
+  function lendAdminPhotoUrl(copyId) {
+    var headers = {};
+    var tok = storedToken();
+    if (tok) headers.Authorization = 'Bearer ' + tok;
+    return fetch(BASE + '/api/lend/admin/photo?copy_id=' + encodeURIComponent(copyId), { headers: headers, credentials: 'include' })
+      .then(function (res) { if (!res.ok) throw new Error('photo ' + res.status); return res.blob(); })
+      .then(function (blob) { return URL.createObjectURL(blob); });
+  }
+  function lendAdminDecide(copyId, approve, note) {
+    return api('/api/lend/admin/decide', { method: 'POST', body: { copy_id: copyId, approve: !!approve, note: note || null } });
+  }
+
   window.OBApi = {
     base: BASE,
     api: api,
@@ -372,5 +441,23 @@
     returnBook: returnBook,
     renewBook: renewBook,
     syncLocalLoans: syncLocalLoans,
+    lendCopies: lendCopies,
+    lendMe: lendMe,
+    lendStart: lendStart,
+    lendSubmit: lendSubmit,
+    lendPhoto: lendPhoto,
+    lendRequest: lendRequest,
+    lendFulfill: lendFulfill,
+    lendBorrow: lendBorrow,
+    lendWait: lendWait,
+    lendWaitLeave: lendWaitLeave,
+    lendReturn: lendReturn,
+    lendWithdraw: lendWithdraw,
+    lendProgress: lendProgress,
+    lendHeartbeat: lendHeartbeat,
+    lendFile: lendFile,
+    lendAdminPending: lendAdminPending,
+    lendAdminPhotoUrl: lendAdminPhotoUrl,
+    lendAdminDecide: lendAdminDecide,
   };
 })();
