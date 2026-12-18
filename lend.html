@@ -13,14 +13,48 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 </script>
 <script src="{{ '/assets/js/boighar-api.js' | relative_url }}"></script>
 
+
+<style>
+  .lb-sec{display:flex;align-items:center;gap:.6rem}
+  .lb-sec::after{content:"";flex:1;height:1px;background:linear-gradient(to right,#d4af37,transparent)}
+  .lb-card{background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .dark .lb-card{background:#262626;border-color:#404040}
+  .lb-coverwrap{position:relative;flex-shrink:0;border-radius:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .lb-coverwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.22),rgba(0,0,0,0) 14%,rgba(255,255,255,.06) 30%,rgba(0,0,0,0) 55%);pointer-events:none}
+  .lb-cover{display:block;width:100%;height:100%;object-fit:cover}
+  .lb-btn{font-weight:700;border-radius:10px;padding:.55rem 1.1rem;font-size:.875rem;line-height:1.2}
+  .lb-btn-ghost{font-weight:700;border-radius:10px;padding:.5rem .9rem;font-size:.8125rem;border:1px solid #d4d4d4;background:transparent}
+  .dark .lb-btn-ghost{border-color:#525252}
+  .lb-btn-danger{font-weight:700;border-radius:10px;padding:.5rem .9rem;font-size:.8125rem;color:#dc2626;background:transparent}
+  .dark .lb-btn-danger{color:#f87171}
+  .lb-meta{font-size:.8125rem;color:#737373}
+  .dark .lb-meta{color:#a3a3a3}
+  .lb-ok{color:#047857;font-weight:700}
+  .dark .lb-ok{color:#34d399}
+  .lb-warn{color:#b45309;font-weight:700}
+  .dark .lb-warn{color:#fbbf24}
+  .lb-bad{color:#dc2626;font-weight:700}
+  .dark .lb-bad{color:#f87171}
+  .lb-progress{height:8px;border-radius:999px;background:#e5e5e5;overflow:hidden}
+  .dark .lb-progress{background:#404040}
+  .lb-progress>div{height:100%;background:#d4af37;border-radius:999px;transition:width .3s ease}
+  .lb-proof-thumb{border:2px solid transparent;border-radius:10px;padding:2px;background:transparent;cursor:pointer}
+  .lb-proof-thumb.sel{border-color:#d4af37}
+  .lb-step{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:999px;background:#d4af37;color:#1c1917;font-weight:800;font-size:.8125rem;flex-shrink:0}
+  .lb-points{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}
+  .dark .lb-points{border-color:#404040}
+  .lb-points>div{padding:.8rem .4rem;text-align:center}
+  .lb-points>div+div{border-left:1px solid #e5e5e5}
+  .dark .lb-points>div+div{border-color:#404040}
+</style>
 <main class="max-w-6xl mx-auto px-3 sm:px-4 pt-5 pb-10">
-  <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 sm:p-6 shadow-sm">
-    <h1 class="serif text-2xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span data-bn="ধার লাইব্রেরি" data-en="Lending Library">ধার লাইব্রেরি</span></h1>
-    <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-2" data-bn="পড়া শেষ করা বই অন্য পাঠককে ধার দিন। এক কপি, এক পাঠক — সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া যাবে, ডাউনলোড নয়। ২ দিন না পড়লে সতর্কবার্তা, ৩ দিন না পড়লে ধার বাতিল।" data-en="Lend a finished book to another reader. One copy, one reader — up to 7 days, read online only, no download. Two days without reading brings a warning; three days cancels the borrow.">পড়া শেষ করা বই অন্য পাঠককে ধার দিন। এক কপি, এক পাঠক — সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া যাবে, ডাউনলোড নয়। ২ দিন না পড়লে সতর্কবার্তা, ৩ দিন না পড়লে ধার বাতিল।</p>
-    <div class="flex flex-wrap gap-2 mt-4">
-      <span class="text-sm font-bold rounded-full px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800" data-bn="বই দিলে +১০০ পয়েন্ট" data-en="Give a book +100 points">বই দিলে +১০০ পয়েন্ট</span>
-      <span class="text-sm font-bold rounded-full px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800" data-bn="পড়ে শেষ করলে +৫০ পয়েন্ট" data-en="Read & finish +50 points">পড়ে শেষ করলে +৫০ পয়েন্ট</span>
-      <span class="text-sm font-bold rounded-full px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800" data-bn="অনুরোধের ইবুক বানালে +২০০ পয়েন্ট" data-en="Make a requested ebook +200 points">অনুরোধের ইবুক বানালে +২০০ পয়েন্ট</span>
+  <div>
+    <h1 class="serif text-3xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span data-bn="ধার লাইব্রেরি" data-en="Lending Library">ধার লাইব্রেরি</span></h1>
+    <p class="text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-300 mt-2 max-w-2xl" data-bn="পড়া শেষ করা বই অন্য পাঠককে ধার দিন। এক কপি, এক পাঠক — সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া যাবে, ডাউনলোড নয়। ২ দিন না পড়লে সতর্কবার্তা, ৩ দিন না পড়লে ধার বাতিল।" data-en="Lend a finished book to another reader. One copy, one reader — up to 7 days, read online only, no download. Two days without reading brings a warning; three days cancels the borrow.">পড়া শেষ করা বই অন্য পাঠককে ধার দিন। এক কপি, এক পাঠক — সর্বোচ্চ ৭ দিন, শুধু অনলাইনে পড়া যাবে, ডাউনলোড নয়। ২ দিন না পড়লে সতর্কবার্তা, ৩ দিন না পড়লে ধার বাতিল।</p>
+    <div class="lb-points mt-5">
+      <div><p class="text-xl font-extrabold" style="color:#b8912a">+১০০</p><p class="lb-meta mt-0.5" data-bn="বই দিলে" data-en="Give a book">বই দিলে</p></div>
+      <div><p class="text-xl font-extrabold" style="color:#b8912a">+৫০</p><p class="lb-meta mt-0.5" data-bn="পড়ে শেষ করলে" data-en="Read &amp; finish">পড়ে শেষ করলে</p></div>
+      <div><p class="text-xl font-extrabold" style="color:#b8912a">+২০০</p><p class="lb-meta mt-0.5" data-bn="অনুরোধের ইবুক বানালে" data-en="Make a requested ebook">অনুরোধের ইবুক বানালে</p></div>
     </div>
     <p id="lend-signin-note" class="hidden text-sm mt-4"><a class="font-bold underline" href="{{ '/shelf/' | relative_url }}" data-bn="ধার নিতে বা বই দিতে সাইন ইন করুন" data-en="Sign in to borrow or give a book">ধার নিতে বা বই দিতে সাইন ইন করুন</a></p>
   </div>
@@ -29,9 +63,9 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   <p id="lend-ok" class="hidden text-emerald-700 dark:text-emerald-300 text-sm mt-4"></p>
 
   <!-- My lending status -->
-  <section id="lend-mine" class="hidden mt-5">
-    <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
-      <h2 class="serif text-xl font-semibold" data-bn="আমার ধার" data-en="My lending">আমার ধার</h2>
+  <section id="lend-mine" class="hidden mt-8">
+    <div>
+      <h2 class="serif text-xl font-semibold lb-sec" data-bn="আমার ধার" data-en="My lending">আমার ধার</h2>
       <div id="lend-my-loan" class="mt-3"></div>
       <div id="lend-my-waiting" class="mt-3"></div>
       <h3 class="font-semibold mt-6 mb-2" data-bn="আমি যে বই দিয়েছি" data-en="Books I gave">আমি যে বই দিয়েছি</h3>
@@ -44,20 +78,21 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   </section>
 
   <!-- Browse -->
-  <section class="mt-5">
-    <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
-      <h2 class="serif text-xl font-semibold" data-bn="ধার নেওয়ার বই" data-en="Books to borrow">ধার নেওয়ার বই</h2>
-      <div id="lend-books" class="grid sm:grid-cols-2 gap-3 mt-4"></div>
+  <section class="mt-10">
+    <div>
+      <h2 class="serif text-xl font-semibold lb-sec" data-bn="ধার নেওয়ার বই" data-en="Books to borrow">ধার নেওয়ার বই</h2>
+      <div id="lend-books" class="grid sm:grid-cols-2 gap-4 mt-4"></div>
       <p id="lend-books-empty" class="hidden text-sm text-neutral-500 dark:text-neutral-400 mt-3" data-bn="এখনো কোনো বই ধারের জন্য আসেনি। প্রথম বইটি আপনিই দিন!" data-en="No lending books yet. Be the first to give one!">এখনো কোনো বই ধারের জন্য আসেনি। প্রথম বইটি আপনিই দিন!</p>
     </div>
   </section>
 
   <!-- Give a book -->
-  <section id="lend-give" class="hidden mt-5">
-    <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
-      <h2 class="serif text-xl font-semibold" data-bn="বই দিন" data-en="Give a book">বই দিন</h2>
+  <section id="lend-give" class="hidden mt-10">
+    <div>
+      <h2 class="serif text-xl font-semibold lb-sec" data-bn="বই দিন" data-en="Give a book">বই দিন</h2>
       <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1" data-bn="পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে। এই ছবিটি বইয়ের প্রমাণ হিসেবে সবাই দেখতে পারবে — ছবিতে মুখ বা ব্যক্তিগত কিছু রাখবেন না।" data-en="Enter your finished book. We will give you a phrase — write it on paper, place it beside the book cover, and take a photo. The book is listed only after we confirm it is really yours. This photo will be shown publicly as the book proof — keep faces and personal details out of it.">পড়া শেষ করা বইটির তথ্য দিন। তারপর আমরা একটি বাক্য দেব — সেটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন। বইটি সত্যিই আপনার, তা নিশ্চিত হলেই তালিকায় উঠবে। এই ছবিটি বইয়ের প্রমাণ হিসেবে সবাই দেখতে পারবে — ছবিতে মুখ বা ব্যক্তিগত কিছু রাখবেন না।</p>
-      <div id="give-step1" class="grid sm:grid-cols-2 gap-3 mt-4">
+      <p class="flex items-center gap-2 mt-5 font-bold"><span class="lb-step">১</span> <span data-bn="বইয়ের তথ্য" data-en="Book details">বইয়ের তথ্য</span></p>
+      <div id="give-step1" class="grid sm:grid-cols-2 gap-3 mt-3">
         <label class="text-sm font-semibold"><span data-bn="বইয়ের নাম" data-en="Book title">বইয়ের নাম</span><input id="give-title" type="text" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
         <label class="text-sm font-semibold"><span data-bn="লেখক" data-en="Author">লেখক</span><input id="give-author" type="text" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
         <label class="text-sm font-semibold"><span data-bn="ভাষা" data-en="Language">ভাষা</span>
@@ -72,11 +107,12 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
             <option value="0" data-bn="অনির্দিষ্টকাল (যেকোনো সময় ফেরত নেওয়া যাবে)" data-en="Indefinite (withdraw anytime)">অনির্দিষ্টকাল (যেকোনো সময় ফেরত নেওয়া যাবে)</option>
             <option value="custom" data-bn="নিজের মতো দিন…" data-en="Custom days…">নিজের মতো দিন…</option>
           </select>
-          <input id="give-duration-custom" type="number" min="1" max="3650" inputmode="numeric" class="hidden mt-2 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5" data-bn-ph="কত দিন? (১–৩৬৫০)" data-en-ph="How many days? (1–3650)" placeholder="কত দিন? (১–৩৬৫০)"></label>
+          <input id="give-duration-custom" type="number" min="1" max="3650" inputmode="numeric" aria-label="Custom days" class="hidden mt-2 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5" data-bn-ph="কত দিন? (১–৩৬৫০)" data-en-ph="How many days? (1–3650)" placeholder="কত দিন? (১–৩৬৫০)"></label>
       </div>
       <button id="give-start" type="button" class="mt-4 font-bold rounded-[10px] px-5 py-2.5 accent-bg text-white" data-bn="শুরু করুন" data-en="Start">শুরু করুন</button>
-      <div id="give-step2" class="hidden mt-4">
-        <p class="text-sm"><span data-bn="এই বাক্যটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন:" data-en="Write this phrase on paper, place it beside the book cover, and take a photo:">এই বাক্যটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন:</span> <strong id="give-phrase" class="text-lg"></strong></p>
+      <div id="give-step2" class="hidden mt-6">
+        <p class="flex items-center gap-2 font-bold"><span class="lb-step">২</span> <span data-bn="প্রমাণের ছবি ও ইবুক" data-en="Proof photo &amp; ebook">প্রমাণের ছবি ও ইবুক</span></p>
+        <p class="text-sm mt-3"><span data-bn="এই বাক্যটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন:" data-en="Write this phrase on paper, place it beside the book cover, and take a photo:">এই বাক্যটি কাগজে লিখে বইয়ের প্রচ্ছদের পাশে রেখে ছবি তুলুন:</span> <strong id="give-phrase" class="text-lg"></strong></p>
         <div class="grid sm:grid-cols-2 gap-3 mt-3">
           <label class="text-sm font-semibold"><span data-bn="ইবুক ফাইল (EPUB)" data-en="Ebook file (EPUB)">ইবুক ফাইল (EPUB)</span><input id="give-file" type="file" accept=".epub" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
           <label class="text-sm font-semibold"><span data-bn="মালিকানার ছবি" data-en="Ownership photo">মালিকানার ছবি</span><input id="give-photo" type="file" accept="image/*" class="mt-1 w-full border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5"></label>
@@ -98,9 +134,9 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   </section>
 
   <!-- Admin review -->
-  <section id="lend-admin" class="hidden mt-5">
-    <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
-      <h2 class="serif text-xl font-semibold" data-bn="মালিকানা যাচাই (অ্যাডমিন)" data-en="Ownership review (admin)">মালিকানা যাচাই (অ্যাডমিন)</h2>
+  <section id="lend-admin" class="hidden mt-10">
+    <div>
+      <h2 class="serif text-xl font-semibold lb-sec" data-bn="মালিকানা যাচাই (অ্যাডমিন)" data-en="Ownership review (admin)">মালিকানা যাচাই (অ্যাডমিন)</h2>
       <div id="lend-pending" class="flex flex-col gap-3 mt-4"></div>
       <p id="lend-pending-empty" class="hidden text-sm text-neutral-500 dark:text-neutral-400 mt-2" data-bn="যাচাইয়ের অপেক্ষায় কোনো বই নেই।" data-en="Nothing waiting for review.">যাচাইয়ের অপেক্ষায় কোনো বই নেই।</p>
     </div>
@@ -120,7 +156,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
   function durOptions(selAttr, customAttr, id) {
     return '<select ' + selAttr + '="' + esc(id) + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
       '<option value="30">' + T('৩০ দিন', '30 days') + '</option><option value="90">' + T('৯০ দিন', '90 days') + '</option><option value="365">' + T('১ বছর', '1 year') + '</option><option value="0">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</option><option value="custom">' + T('নিজের মতো দিন…', 'Custom days…') + '</option></select>' +
-      '<input type="number" min="1" max="3650" inputmode="numeric" ' + customAttr + '="' + esc(id) + '" class="hidden border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm w-28" placeholder="' + T('দিন', 'Days') + '">';
+      '<input type="number" min="1" max="3650" inputmode="numeric" aria-label="' + T('কত দিন', 'How many days') + '" ' + customAttr + '="' + esc(id) + '" class="hidden border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm w-28" placeholder="' + T('দিন', 'Days') + '">';
   }
   function wireDurCustom(root, selAttr, customAttr) {
     root.querySelectorAll('[' + selAttr + ']').forEach(function (sel) {
@@ -143,7 +179,7 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     catch (e) { return ''; }
   }
   function daysWord(n) { return en() ? (n + (n === 1 ? ' day' : ' days')) : (window.__obDigits(n) + ' দিন'); }
-  function fail(e) { var el = $('lend-err'); el.textContent = (e && e.message) || T('কিছু ভুল হয়েছে। আবার চেষ্টা করুন।', 'Something went wrong. Please try again.'); show(el, true); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function fail(e) { var el = $('lend-err'); el.textContent = (e && e.message) || T('কাজটি হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।', 'That did not work — check your connection and try again.'); show(el, true); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   function okMsg(msg) { var el = $('lend-ok'); el.textContent = msg; show(el, true); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { show(el, false); }, 6000); }
   function shrinkPhoto(file) {
     // Ownership photos only need to prove the book is the giver's, so squeeze
@@ -179,17 +215,12 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       } catch (e) { resolve(file); }
     });
   }
-  function coverTile(book) {
+  function coverTile(book, big) {
+    var size = big ? 'width:104px;height:156px' : 'width:92px;height:138px';
     if (book.cover_copy_id) {
-      return '<img src="' + esc(API.lendCoverUrl(book.cover_copy_id)) + '" alt="" loading="lazy" class="shrink-0 w-16 h-24 rounded-lg object-cover border-2" style="border-color:#d4af37" onerror="this.outerHTML=window.__lendTileFallback(this.dataset.t,this.dataset.a,this.dataset.k)" data-t="' + esc(book.title) + '" data-a="' + esc(book.author) + '" data-k="' + esc(book.book_key || '') + '">';
+      return '<span class="lb-coverwrap" style="' + size + '"><img src="' + esc(API.lendCoverUrl(book.cover_copy_id)) + '" alt="" loading="lazy" class="lb-cover" onerror="this.parentNode.outerHTML=window.__lendTileFallback(this.dataset.t,this.dataset.a,this.dataset.k)" data-t="' + esc(book.title) + '" data-a="' + esc(book.author) + '" data-k="' + esc(book.book_key || '') + '"></span>';
     }
-    var h = 0, s = book.book_key || book.title || '';
-    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-    var hues = [[222, 45], [160, 40], [265, 40], [200, 50], [350, 45], [35, 55]];
-    var c = hues[h % hues.length];
-    return '<div class="shrink-0 w-16 h-24 rounded-lg flex flex-col items-center justify-center text-center px-1.5 border-2" style="background:hsl(' + c[0] + ',' + c[1] + '%,22%);border-color:#d4af37">' +
-      '<span class="text-white text-[11px] font-bold leading-tight line-clamp-3">' + esc(book.title) + '</span>' +
-      '<span class="text-[10px] mt-1 leading-tight line-clamp-2" style="color:#d4af37">' + esc(book.author) + '</span></div>';
+    return window.__lendTileFallback(book.title, book.author, book.book_key || '');
   }
 
   function extractEpubCover(file) {
@@ -388,26 +419,40 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
     var hues = [[222, 45], [160, 40], [265, 40], [200, 50], [350, 45], [35, 55]];
     var c = hues[h % hues.length];
-    return '<div class="shrink-0 w-16 h-24 rounded-lg flex flex-col items-center justify-center text-center px-1.5 border-2" style="background:hsl(' + c[0] + ',' + c[1] + '%,22%);border-color:#d4af37">' +
-      '<span class="text-white text-[11px] font-bold leading-tight line-clamp-3">' + esc(title) + '</span>' +
-      '<span class="text-[10px] mt-1 leading-tight line-clamp-2" style="color:#d4af37">' + esc(author) + '</span></div>';
+    return '<span class="lb-coverwrap" style="width:92px;height:138px"><span class="lb-cover flex flex-col items-center justify-center text-center px-2" style="background:linear-gradient(160deg,hsl(' + c[0] + ',' + c[1] + '%,30%),hsl(' + c[0] + ',' + c[1] + '%,16%));box-shadow:inset 0 0 0 2px #d4af37">' +
+      '<span class="text-white text-[13px] font-bold leading-snug line-clamp-4">' + esc(title) + '</span>' +
+      '<span class="text-[11px] mt-1.5 leading-tight line-clamp-2" style="color:#d4af37">' + esc(author) + '</span></span></span>';
   };
   var user = null, me = null, books = [];
 
-  function openProof(copyId, title) {
+  function openProofs(book) {
+    var proofs = book.proofs || (book.proof_copy_id ? [{ copy_id: book.proof_copy_id, giver: '' }] : []);
+    if (!proofs.length) return;
     var old = document.getElementById('lend-proof-modal');
     if (old) old.remove();
     var modal = document.createElement('div');
     modal.id = 'lend-proof-modal';
     modal.className = 'fixed inset-0 z-[9999] flex items-center justify-center p-4';
-    modal.style.background = 'rgba(0,0,0,0.75)';
-    modal.innerHTML = '<div class="bg-white dark:bg-neutral-900 rounded-2xl max-w-lg w-full p-4 max-h-[90vh] overflow-auto">' +
-      '<div class="flex items-start justify-between gap-3"><div><p class="font-bold">' + T('মালিকানার প্রমাণ', 'Ownership proof') + '</p>' +
-      '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(title || '') + '</p></div>' +
-      '<button type="button" id="lend-proof-close" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600">' + T('বন্ধ করুন', 'Close') + '</button></div>' +
-      '<img src="' + esc(API.lendProofUrl(copyId)) + '" alt="" class="w-full rounded-xl mt-3 border border-neutral-200 dark:border-neutral-700">' +
-      '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2">' + T('বইদাতা বইয়ের কভারের পাশে যাচাই বাক্য লিখে এই ছবি দিয়েছেন। বইটি যে সত্যিই তাঁর কাছে আছে, এটাই তার প্রমাণ।', 'The giver photographed the book cover beside a verification phrase. This proves the book is really with them.') + '</p></div>';
+    modal.style.background = 'rgba(0,0,0,0.78)';
+    var thumbs = proofs.length > 1 ? '<div class="flex gap-2 mt-3 overflow-x-auto pb-1">' + proofs.map(function (pf, i) {
+      return '<button type="button" class="lb-proof-thumb' + (i === 0 ? ' sel' : '') + '" data-proof-idx="' + i + '"><img src="' + esc(API.lendProofUrl(pf.copy_id)) + '" alt="" loading="lazy" class="w-14 h-[72px] object-cover rounded-md block"><span class="block text-[11px] font-bold mt-1 max-w-[72px] truncate">' + T('কপি ', 'Copy ') + window.__obDigits(i + 1) + '</span></button>';
+    }).join('') + '</div>' : '';
+    modal.innerHTML = '<div class="bg-white dark:bg-neutral-900 rounded-2xl max-w-lg w-full p-4 max-h-[92vh] overflow-auto">' +
+      '<div class="flex items-start justify-between gap-3"><div><p class="font-bold text-lg">' + T('মালিকানার প্রমাণ', 'Ownership proof') + '</p>' +
+      '<p class="lb-meta">' + esc(book.title || '') + (proofs.length > 1 ? ' · ' + T(window.__obDigits(proofs.length) + 'টি কপি', proofs.length + ' copies') : '') + '</p></div>' +
+      '<button type="button" id="lend-proof-close" class="lb-btn-ghost">' + T('বন্ধ করুন', 'Close') + '</button></div>' +
+      '<img id="lend-proof-img" src="' + esc(API.lendProofUrl(proofs[0].copy_id)) + '" alt="" class="w-full rounded-xl mt-3 border border-neutral-200 dark:border-neutral-700 max-h-[55vh] object-contain bg-neutral-100 dark:bg-neutral-800">' +
+      '<p id="lend-proof-giver" class="text-sm font-bold mt-2"></p>' + thumbs +
+      '<p class="lb-meta mt-2">' + T('প্রতিটি কপির দাতা বইয়ের কভারের পাশে যাচাই বাক্য লিখে ছবি দিয়েছেন। বইটি যে সত্যিই তাঁদের কাছে আছে, এটাই তার প্রমাণ।', 'Each giver photographed the book cover beside a verification phrase. This proves the book is really with them.') + '</p></div>';
     document.body.appendChild(modal);
+    function showProof(i) {
+      var pf = proofs[i];
+      document.getElementById('lend-proof-img').src = API.lendProofUrl(pf.copy_id);
+      document.getElementById('lend-proof-giver').textContent = (proofs.length > 1 ? T('কপি ', 'Copy ') + window.__obDigits(i + 1) + ' · ' : '') + (pf.giver ? T('দাতা: ', 'Giver: ') + pf.giver : '');
+      modal.querySelectorAll('[data-proof-idx]').forEach(function (b) { b.classList.toggle('sel', parseInt(b.getAttribute('data-proof-idx'), 10) === i); });
+    }
+    modal.querySelectorAll('[data-proof-idx]').forEach(function (b) { b.onclick = function () { showProof(parseInt(b.getAttribute('data-proof-idx'), 10)); }; });
+    showProof(0);
     function close() { modal.remove(); document.removeEventListener('keydown', onKey); }
     function onKey(e) { if (e.key === 'Escape') close(); }
     document.addEventListener('keydown', onKey);
@@ -420,35 +465,44 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     show($('lend-books-empty'), !books.length);
     wrap.innerHTML = books.map(function (b) {
       var avail = b.copies_available > 0;
-      var status = avail
-        ? '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800">' + T('পাওয়া যাচ্ছে', 'Available') + ' · ' + window.__obDigits(b.copies_available) + '/' + window.__obDigits(b.copies_total) + '</span>'
-        : '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('ধারে আছে', 'On loan') + (b.next_free_at ? ' · ' + T('ফেরত: ', 'Back: ') + esc(fmtDate(b.next_free_at)) : '') + '</span>';
-      var waiting = b.waiting ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('অপেক্ষায়: ', 'Waiting: ') + window.__obDigits(b.waiting) + '</span>' : '';
+      var proofs = b.proofs || (b.proof_copy_id ? [{ copy_id: b.proof_copy_id, giver: '' }] : []);
+      var meta = avail
+        ? '<span class="lb-ok">' + T('পাওয়া যাচ্ছে', 'Available') + '</span> · ' + T(window.__obDigits(b.copies_available) + '/' + window.__obDigits(b.copies_total) + ' কপি', b.copies_available + '/' + b.copies_total + ' copies')
+        : '<span class="lb-warn">' + T('ধারে আছে', 'On loan') + '</span>' + (b.next_free_at ? ' · ' + T('ফেরত: ', 'Back: ') + esc(fmtDate(b.next_free_at)) : '');
       var giving = '';
       if (avail) {
-        if (b.available_until) {
-          var leftDays = Math.max(1, Math.ceil((b.available_until - Date.now()) / 86400000));
-          giving = '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">' + T('দেওয়া আছে আরও ', 'Given for ') + daysWord(leftDays) + ' · ' + esc(fmtDate(b.available_until)) + T(' পর্যন্ত', '') + '</span>';
-        } else {
-          giving = '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-sky-50 dark:bg-sky-900/30 border border-sky-200 dark:border-sky-800">' + T('অনির্দিষ্টকাল দেওয়া আছে', 'Given indefinitely') + '</span>';
-        }
+        giving = b.available_until
+          ? T('দেওয়া আছে আরও ', 'Given for ') + daysWord(Math.max(1, Math.ceil((b.available_until - Date.now()) / 86400000))) + ' · ' + esc(fmtDate(b.available_until)) + T(' পর্যন্ত', '')
+          : T('অনির্দিষ্টকাল দেওয়া আছে', 'Given indefinitely');
       }
+      var waiting = b.waiting ? ' · ' + T('অপেক্ষায়: ', 'Waiting: ') + window.__obDigits(b.waiting) : '';
       var action = '';
       if (user) {
         if (avail) {
-          action = '<div class="flex flex-wrap items-center gap-2 mt-2">' +
-            '<select data-lend-days="' + esc(b.book_key) + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
+          action = '<div class="flex flex-wrap items-center gap-2 mt-3">' +
+            '<select data-lend-days="' + esc(b.book_key) + '" aria-label="' + T('কত দিন ধার নেবেন', 'Borrow for how many days') + '" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-[10px] px-2 py-2 text-sm font-bold">' +
             (function () { var md = b.max_days || 7, opts = ''; for (var d = md; d >= 1; d--) opts += '<option value="' + d + '">' + daysWord(d) + '</option>'; return opts; })() + '</select>' +
-            '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-borrow="' + esc(b.book_key) + '">' + T('ধার নিন', 'Borrow') + '</button></div>';
+            '<button type="button" class="lb-btn accent-bg text-white" data-lend-borrow="' + esc(b.book_key) + '">' + T('ধার নিন', 'Borrow') + '</button></div>';
         } else {
-          action = '<div class="mt-2"><button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-wait="' + esc(b.book_key) + '">' + T('অপেক্ষা তালিকায় যোগ দিন', 'Join waiting list') + '</button></div>';
+          action = '<div class="mt-3"><button type="button" class="lb-btn-ghost" data-lend-wait="' + esc(b.book_key) + '">' + T('অপেক্ষা তালিকায় যোগ দিন', 'Join waiting list') + '</button></div>';
         }
       }
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-3">' + coverTile(b) +
-        '<div class="min-w-0 flex-1"><p class="font-bold leading-tight">' + esc(b.title) + '</p>' +
-        '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(b.author) + '</p>' +
-        '<div class="flex flex-wrap items-center gap-2 mt-2">' + status + giving + waiting + (b.proof_copy_id ? '<button type="button" class="font-bold rounded-full px-3 py-1 text-xs border border-neutral-300 dark:border-neutral-600" data-lend-proof="' + esc(b.proof_copy_id) + '" data-lend-proof-title="' + esc(b.title) + '">' + T('প্রমাণ দেখুন', 'Show proof') + '</button>' : '') + '</div>' + action + '</div></div>';
+      var proofBtn = proofs.length ? '<button type="button" class="lb-btn-ghost" data-lend-proof="' + esc(b.book_key) + '">' + T('প্রমাণ দেখুন', 'Show proof') + (proofs.length > 1 ? ' · ' + T(window.__obDigits(proofs.length) + 'টি কপি', proofs.length + ' copies') : '') + '</button>' : '';
+      return '<article class="lb-card p-4 flex gap-4">' + coverTile(b) +
+        '<div class="min-w-0 flex-1 flex flex-col">' +
+        '<h3 class="font-bold text-[17px] leading-snug">' + esc(b.title) + '</h3>' +
+        '<p class="lb-meta mt-0.5">' + esc(b.author) + '</p>' +
+        '<p class="lb-meta mt-2">' + meta + waiting + '</p>' +
+        (giving ? '<p class="lb-meta">' + giving + '</p>' : '') +
+        '<div class="flex flex-wrap items-center gap-2 mt-auto pt-3">' + proofBtn + '</div>' + action +
+        '</div></article>';
     }).join('');
+    wrap.querySelectorAll('[data-lend-proof]').forEach(function (btn) {
+      btn.onclick = function () {
+        var book = books.filter(function (x) { return x.book_key === btn.getAttribute('data-lend-proof'); })[0];
+        if (book) openProofs(book);
+      };
+    });
     wrap.querySelectorAll('[data-lend-borrow]').forEach(function (btn) {
       btn.onclick = function () {
         var key = btn.getAttribute('data-lend-borrow');
@@ -457,9 +511,6 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         btn.disabled = true;
         API.lendBorrow(key, days).then(function () { okMsg(T('ধার নেওয়া হয়েছে! "আমার ধার" থেকে পড়ুন।', 'Borrowed! Read it from "My lending".')); refresh(); }).catch(function (e) { btn.disabled = false; fail(e); });
       };
-    });
-    wrap.querySelectorAll('[data-lend-proof]').forEach(function (btn) {
-      btn.onclick = function () { openProof(btn.getAttribute('data-lend-proof'), btn.getAttribute('data-lend-proof-title')); };
     });
     wrap.querySelectorAll('[data-lend-wait]').forEach(function (btn) {
       btn.onclick = function () {
@@ -471,10 +522,11 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 
   function statusChip(st) {
     var map = {
-      draft: T('অসম্পূর্ণ', 'Draft'), awaiting_photo: T('ছবি বাকি', 'Photo needed'), pending: T('যাচাই চলছে', 'In review'),
-      approved: T('তালিকায় আছে', 'Listed'), rejected: T('বাতিল', 'Rejected'), withdrawn: T('ফেরত নেওয়া', 'Withdrawn'), expired: T('মেয়াদ শেষ', 'Expired')
+      draft: [T('অসম্পূর্ণ', 'Draft'), ''], awaiting_photo: [T('ছবি বাকি', 'Photo needed'), 'lb-warn'], pending: [T('যাচাই চলছে', 'In review'), 'lb-warn'],
+      approved: [T('তালিকায় আছে', 'Listed'), 'lb-ok'], rejected: [T('বাতিল', 'Rejected'), 'lb-bad'], withdrawn: [T('ফেরত নেওয়া', 'Withdrawn'), ''], expired: [T('মেয়াদ শেষ', 'Expired'), 'lb-warn']
     };
-    return '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-neutral-100 dark:bg-neutral-700 border border-neutral-200 dark:border-neutral-600">' + esc(map[st] || st) + '</span>';
+    var m = map[st] || [st, ''];
+    return '<span class="text-[13px] ' + m[1] + '">' + esc(m[0]) + '</span>';
   }
 
   function renderMine() {
@@ -483,14 +535,17 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     if (me.loan) {
       var l = me.loan;
       var warn = l.warned ? '<p class="text-sm font-bold text-red-600 dark:text-red-400 mt-2">' + T('সতর্কবার্তা: আজ না পড়লে ধার বাতিল হয়ে যাবে।', 'Warning: read today or this borrow will be cancelled.') + '</p>' : '';
-      loanWrap.innerHTML = '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-3">' + coverTile(l) +
-        '<div class="min-w-0 flex-1"><p class="font-bold leading-tight">' + esc(l.title) + '</p>' +
-        '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(l.author) + '</p>' +
-        '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">' + T('ফেরত: ', 'Due: ') + esc(fmtDate(l.due_at)) + ' · ' + T(window.__obDigits(l.days_left) + ' দিন বাকি', l.days_left + 'd left') + ' · ' + window.__obDigits(Math.round(l.progress_pct || 0)) + T('% পড়া', '% read') + '</p>' + warn +
-        '<div class="flex flex-wrap gap-2 mt-2">' +
-        '<a class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" href="{{ "/reader.html" | relative_url }}?lend=' + encodeURIComponent(l.id) + '&title=' + encodeURIComponent(l.title) + '">' + T('এখন পড়ুন', 'Read now') + '</a>' +
-        '<button type="button" id="lend-finish" class="font-bold rounded-[10px] px-4 py-2 text-sm border border-neutral-300 dark:border-neutral-600">' + T('পড়া শেষ (+৫০)', 'Finished (+50)') + '</button>' +
-        '<button type="button" id="lend-return" class="font-bold rounded-[10px] px-4 py-2 text-sm border border-neutral-300 dark:border-neutral-600">' + T('ফেরত দিন', 'Return') + '</button>' +
+      var pct = Math.max(0, Math.min(100, Math.round(l.progress_pct || 0)));
+      loanWrap.innerHTML = '<div class="lb-card p-4 flex gap-4">' + coverTile(l, true) +
+        '<div class="min-w-0 flex-1 flex flex-col"><p class="font-bold text-[17px] leading-snug">' + esc(l.title) + '</p>' +
+        '<p class="lb-meta mt-0.5">' + esc(l.author) + '</p>' +
+        '<p class="mt-3"><span class="font-extrabold text-lg">' + T(window.__obDigits(l.days_left) + ' দিন বাকি', l.days_left + ' days left') + '</span> <span class="lb-meta">· ' + T('ফেরত: ', 'Due: ') + esc(fmtDate(l.due_at)) + '</span></p>' +
+        '<div class="lb-progress mt-2"><div style="width:' + pct + '%"></div></div>' +
+        '<p class="lb-meta mt-1.5">' + window.__obDigits(pct) + T('% পড়া হয়েছে', '% read') + '</p>' + warn +
+        '<div class="flex flex-wrap gap-2 mt-auto pt-3">' +
+        '<a class="lb-btn accent-bg text-white" href="{{ "/reader.html" | relative_url }}?lend=' + encodeURIComponent(l.id) + '&title=' + encodeURIComponent(l.title) + '">' + T('এখন পড়ুন', 'Read now') + '</a>' +
+        '<button type="button" id="lend-finish" class="lb-btn-ghost">' + T('পড়া শেষ (+৫০)', 'Finished (+50)') + '</button>' +
+        '<button type="button" id="lend-return" class="lb-btn-ghost">' + T('ফেরত দিন', 'Return') + '</button>' +
         '</div></div></div>';
       $('lend-finish').onclick = function () { API.lendReturn(true).then(function () { okMsg(T('অভিনন্দন! +৫০ পয়েন্ট পেয়েছেন।', 'Well done! You earned +50 points.')); refresh(); }).catch(fail); };
       $('lend-return').onclick = function () { API.lendReturn(false).then(function () { okMsg(T('বই ফেরত দেওয়া হয়েছে।', 'Book returned.')); refresh(); }).catch(fail); };
@@ -499,10 +554,10 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
     }
     var waitWrap = $('lend-my-waiting');
     if (me.waiting) {
-      waitWrap.innerHTML = '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex flex-wrap items-center gap-2">' +
-        '<span class="font-bold">' + esc(me.waiting.title) + '</span>' +
-        '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('অপেক্ষায় · অবস্থান ', 'Waiting · position ') + window.__obDigits(me.waiting.position) + '</span>' +
-        '<button type="button" id="lend-leave" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600">' + T('তালিকা ছাড়ুন', 'Leave list') + '</button></div>';
+      waitWrap.innerHTML = '<div class="lb-card p-4 flex flex-wrap items-center gap-3">' +
+        '<div class="min-w-0 flex-1"><p class="font-bold">' + esc(me.waiting.title) + '</p>' +
+        '<p class="lb-meta"><span class="lb-warn">' + T('অপেক্ষায়', 'Waiting') + '</span> · ' + T('অবস্থান ', 'position ') + window.__obDigits(me.waiting.position) + '</p></div>' +
+        '<button type="button" id="lend-leave" class="lb-btn-ghost">' + T('তালিকা ছাড়ুন', 'Leave list') + '</button></div>';
       $('lend-leave').onclick = function () { API.lendWaitLeave().then(refresh).catch(fail); };
     } else waitWrap.innerHTML = '';
 
@@ -516,30 +571,36 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
         extra = '<div class="mt-2"><p class="text-sm text-neutral-500 dark:text-neutral-400">' + relistHint + '</p>' +
           '<div class="flex flex-wrap gap-2 mt-2 items-center">' +
           durOptions('data-lend-relist-dur', 'data-lend-relist-dur-custom', g.id) +
-          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-relist="' + esc(g.id) + '">' + relistLabel + '</button></div></div>';
+          '<button type="button" class="lb-btn accent-bg text-white" data-lend-relist="' + esc(g.id) + '">' + relistLabel + '</button></div></div>';
       }
       if (g.status === 'draft') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('আপলোড বাকি — ইবুক ও ছবি দিয়ে জমা দিন, তারপর যাচাইয়ে যাবে। কাগজে লিখুন:', 'Upload pending — submit the ebook and photo, then it goes to review. Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
           '<div class="flex flex-wrap gap-3 mt-2 items-end"><label class="text-xs font-bold">' + T('ইবুক ফাইল (EPUB)', 'Ebook file (EPUB)') + '<br><input type="file" accept=".epub" data-lend-draft-file="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
           '<label class="text-xs font-bold">' + T('মালিকানার ছবি', 'Ownership photo') + '<br><input type="file" accept="image/*" data-lend-draft-photo="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
           durOptions('data-lend-draft-dur', 'data-lend-draft-dur-custom', g.id) +
-          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-draft-send="' + esc(g.id) + '">' + T('জমা দিন', 'Submit') + '</button></div></div>';
+          '<button type="button" class="lb-btn accent-bg text-white" data-lend-draft-send="' + esc(g.id) + '">' + T('জমা দিন', 'Submit') + '</button></div></div>';
       }
       if (g.status === 'awaiting_photo') {
         extra = '<div class="mt-2"><p class="text-sm">' + T('কাগজে লিখুন:', 'Write on paper:') + ' <strong>' + esc(g.phrase || '') + '</strong></p>' +
           '<div class="flex flex-wrap gap-3 mt-2 items-end"><label class="text-xs font-bold">' + T('মালিকানার ছবি', 'Ownership photo') + '<br><input type="file" accept="image/*" data-lend-photo-file="' + esc(g.id) + '" class="text-sm mt-1"></label>' +
           durOptions('data-lend-photo-dur', 'data-lend-photo-dur-custom', g.id) +
-          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-photo-send="' + esc(g.id) + '">' + T('ছবি জমা দিন', 'Submit photo') + '</button></div></div>';
+          '<button type="button" class="lb-btn accent-bg text-white" data-lend-photo-send="' + esc(g.id) + '">' + T('ছবি জমা দিন', 'Submit photo') + '</button></div></div>';
       }
       var withdraw = (g.status === 'approved' || g.status === 'pending' || g.status === 'awaiting_photo' || g.status === 'draft')
-        ? '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-withdraw="' + esc(g.id) + '">' + T('ফেরত নিন', 'Withdraw') + '</button>' : '';
-      var removeBtn = '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-red-300 dark:border-red-700 text-red-600 dark:text-red-400" data-lend-remove="' + esc(g.id) + '">' + T('সম্পূর্ণ মুছুন', 'Remove completely') + '</button>';
-      var until = g.available_until ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('দেওয়া আছে: ', 'Given until: ') + esc(fmtDate(g.available_until)) + '</span>' : (g.status === 'approved' ? '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + T('অনির্দিষ্টকাল', 'Indefinite') + '</span>' : '');
-      var borrowed = g.borrowed_until ? '<span class="text-xs font-bold rounded-full px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800">' + T('ধারে আছে · ফেরত: ', 'On loan · back: ') + esc(fmtDate(g.borrowed_until)) + '</span>' : '';
-      var thumb = g.has_cover ? '<img src="' + esc(API.lendCoverUrl(g.id)) + '" alt="" loading="lazy" class="w-10 h-14 rounded object-cover border border-neutral-300 dark:border-neutral-600">' : '';
-      var coverBtn = '<button type="button" class="font-bold rounded-[10px] px-3 py-1.5 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-cover-btn="' + esc(g.id) + '">' + (g.has_cover ? T('কভার বদলান', 'Change cover') : T('কভার বসান', 'Set cover')) + '</button><input type="file" accept=".epub,image/*" class="hidden" data-lend-cover-file="' + esc(g.id) + '">';
+        ? '<button type="button" class="lb-btn-ghost" data-lend-withdraw="' + esc(g.id) + '">' + T('ফেরত নিন', 'Withdraw') + '</button>' : '';
+      var removeBtn = '<button type="button" class="lb-btn-danger" data-lend-remove="' + esc(g.id) + '">' + T('সম্পূর্ণ মুছুন', 'Remove completely') + '</button>';
+      var until = g.available_until ? T('দেওয়া আছে: ', 'Given until: ') + esc(fmtDate(g.available_until)) : (g.status === 'approved' ? T('অনির্দিষ্টকাল দেওয়া', 'Given indefinitely') : '');
+      var borrowed = g.borrowed_until ? '<span class="lb-warn">' + T('ধারে আছে', 'On loan') + '</span> · ' + T('ফেরত: ', 'back: ') + esc(fmtDate(g.borrowed_until)) : '';
+      var thumb = g.has_cover ? '<span class="lb-coverwrap" style="width:48px;height:72px"><img src="' + esc(API.lendCoverUrl(g.id)) + '" alt="" loading="lazy" class="lb-cover"></span>' : '<span class="lb-coverwrap" style="width:48px;height:72px"><span class="lb-cover flex items-center justify-center text-center px-1" style="background:linear-gradient(160deg,#1f3a5f,#16283f);box-shadow:inset 0 0 0 2px #d4af37"><span class="text-white text-[9px] font-bold leading-tight line-clamp-4">' + esc(g.title) + '</span></span></span>';
+      var coverBtn = '<button type="button" class="lb-btn-ghost" data-lend-cover-btn="' + esc(g.id) + '">' + (g.has_cover ? T('কভার বদলান', 'Change cover') : T('কভার বসান', 'Set cover')) + '</button><input type="file" accept=".epub,image/*" class="hidden" data-lend-cover-file="' + esc(g.id) + '">';
       var note = g.note ? '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">' + esc(g.note) + '</p>' : '';
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2">' + thumb + '<span class="font-bold">' + esc(g.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(g.author) + '</span>' + statusChip(g.status) + borrowed + until + withdraw + coverBtn + removeBtn + '</div>' + note + extra + '</div>';
+      var metaLine = [statusChip(g.status), borrowed, until].filter(Boolean).join(' · ');
+      return '<div class="lb-card p-4"><div class="flex gap-3.5">' + thumb +
+        '<div class="min-w-0 flex-1"><p class="font-bold leading-snug">' + esc(g.title) + '</p>' +
+        '<p class="lb-meta mt-0.5">' + esc(g.author) + '</p>' +
+        '<p class="lb-meta mt-1.5">' + metaLine + '</p>' + note +
+        '<div class="flex flex-wrap items-center gap-2 mt-3">' + withdraw + coverBtn + removeBtn + '</div>' +
+        '</div></div>' + extra + '</div>';
     }).join('') : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('এখনো কোনো বই দেননি।', 'You have not given a book yet.') + '</p>';
 
     $('lend-my-given').querySelectorAll('[data-lend-withdraw]').forEach(function (btn) {
@@ -632,13 +693,13 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
 
     $('lend-my-requests').innerHTML = (me.my_requests || []).length ? me.my_requests.map(function (r) {
       var st = { open: T('খোলা', 'Open'), in_progress: T('ইবুক এসেছে, ছবি বাকি', 'Ebook received, photo needed'), fulfilled: T('সম্পন্ন', 'Fulfilled') }[r.status] || r.status;
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(r.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(r.author) + '</span><span class="text-xs font-bold rounded-full px-2.5 py-1 bg-neutral-100 dark:bg-neutral-700 border border-neutral-200 dark:border-neutral-600">' + esc(st) + '</span></div>';
+      return '<div class="lb-card p-4 flex flex-wrap items-center gap-3"><div class="min-w-0 flex-1"><p class="font-bold">' + esc(r.title) + '</p><p class="lb-meta">' + esc(r.author) + '</p></div><span class="lb-meta font-bold">' + esc(st) + '</span></div>';
     }).join('') : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('কোনো অনুরোধ নেই।', 'No requests.') + '</p>';
 
     $('lend-open-requests').innerHTML = (me.open_requests || []).length ? me.open_requests.map(function (r) {
-      return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(r.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(r.author) + ' · ' + esc(r.requester_name || '') + '</span></div>' +
-        '<div class="flex flex-wrap gap-2 mt-2 items-center"><input type="file" accept=".epub" data-lend-fulfill-file="' + esc(r.id) + '" class="text-sm">' +
-        '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-fulfill="' + esc(r.id) + '">' + T('ইবুক জমা দিন (+২০০)', 'Submit ebook (+200)') + '</button></div></div>';
+      return '<div class="lb-card p-4"><p class="font-bold">' + esc(r.title) + '</p><p class="lb-meta mt-0.5">' + esc(r.author) + ' · ' + esc(r.requester_name || '') + '</p>' +
+        '<div class="flex flex-wrap gap-2 mt-3 items-center"><input type="file" accept=".epub" data-lend-fulfill-file="' + esc(r.id) + '" class="text-sm">' +
+        '<button type="button" class="lb-btn accent-bg text-white" data-lend-fulfill="' + esc(r.id) + '">' + T('ইবুক জমা দিন (+২০০)', 'Submit ebook (+200)') + '</button></div></div>';
     }).join('') : '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('খোলা অনুরোধ নেই।', 'No open requests.') + '</p>';
 
     $('lend-open-requests').querySelectorAll('[data-lend-fulfill]').forEach(function (btn) {
@@ -665,11 +726,11 @@ description: "Our Boighar lending library — give a finished book, borrow a cop
       var list = d.pending || [];
       show($('lend-pending-empty'), !list.length);
       $('lend-pending').innerHTML = list.map(function (c) {
-        return '<div class="border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5"><div class="flex flex-wrap items-center gap-2"><span class="font-bold">' + esc(c.title) + '</span><span class="text-sm text-neutral-500 dark:text-neutral-400">' + esc(c.author) + '</span></div>' +
+        return '<div class="lb-card p-4"><p class="font-bold text-[17px]">' + esc(c.title) + '</p><p class="lb-meta mt-0.5">' + esc(c.author) + '</p>' +
           '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1">' + T('দাতা: ', 'Giver: ') + esc(c.owner_name || '') + ' (' + esc(c.owner_email || '') + ')' + (c.creator_name ? ' · ' + T('ইবুক বানিয়েছেন: ', 'Ebook by: ') + esc(c.creator_name) : '') + ' · ' + T('বাক্য: ', 'Phrase: ') + '<strong>' + esc(c.phrase || '') + '</strong></p>' +
           '<img data-lend-admin-photo="' + esc(c.id) + '" alt="" class="mt-2 rounded-xl max-h-72 w-auto border border-neutral-200 dark:border-neutral-700">' +
-          '<div class="flex flex-wrap gap-2 mt-3"><button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm accent-bg text-white" data-lend-approve="' + esc(c.id) + '">' + T('অনুমোদন', 'Approve') + '</button>' +
-          '<button type="button" class="font-bold rounded-[10px] px-4 py-2 text-sm border border-neutral-300 dark:border-neutral-600" data-lend-reject="' + esc(c.id) + '">' + T('বাতিল', 'Reject') + '</button></div></div>';
+          '<div class="flex flex-wrap gap-2 mt-3"><button type="button" class="lb-btn accent-bg text-white" data-lend-approve="' + esc(c.id) + '">' + T('অনুমোদন', 'Approve') + '</button>' +
+          '<button type="button" class="lb-btn-ghost" data-lend-reject="' + esc(c.id) + '">' + T('বাতিল', 'Reject') + '</button></div></div>';
       }).join('');
       $('lend-pending').querySelectorAll('[data-lend-admin-photo]').forEach(function (img) {
         API.lendAdminPhotoUrl(img.getAttribute('data-lend-admin-photo')).then(function (url) { img.src = url; }).catch(function () { img.alt = T('ছবি লোড হয়নি', 'Photo failed to load'); });
