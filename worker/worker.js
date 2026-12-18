@@ -1287,11 +1287,15 @@ async function handleLendCopies(env) {
   const groups = new Map();
   for (const c of rows.results || []) {
     if (!groups.has(c.book_key)) {
-      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null, proof_copy_id: null, max_days: null, available_until: null });
+      groups.set(c.book_key, { book_key: c.book_key, title: c.title, author: c.author, language: c.language || 'bn', copies_total: 0, copies_available: 0, next_free_at: null, waiting: 0, cover_copy_id: null, proof_copy_id: null, proofs: [], max_days: null, available_until: null });
     }
     const g = groups.get(c.book_key);
     if (!g.cover_copy_id && c.cover_key) g.cover_copy_id = c.id;
-    if (!g.proof_copy_id && c.photo_key) g.proof_copy_id = c.id;
+    if (c.photo_key) {
+      if (!g.proof_copy_id) g.proof_copy_id = c.id;
+      const giver = await env.DB.prepare('SELECT name FROM users WHERE id = ?').bind(c.owner_id).first();
+      g.proofs.push({ copy_id: c.id, giver: giver ? giver.name : '' });
+    }
     g.copies_total++;
     if (lendCopyAvailableAt(c, t)) {
       const busy = await env.DB.prepare('SELECT due_at FROM lend_loans WHERE copy_id = ? AND returned_at IS NULL').bind(c.id).first();
