@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-20T05:37:00+06:00",
+      "time": "2026-12-21T05:38:00+06:00",
       "kind": "single",
-      "book_id": "the-search-for-inner-peace",
-      "caption": "The Search for Inner Peace\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Dr Bilal Philips\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-search-for-inner-peace/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-search-for-inner-peace.jpg"
+      "book_id": "fundamentals-of-eemaan",
+      "caption": "Fundamentals of Eemaan\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Shaykh Abdul-Azeez Bin Abdullah Bin Baaz\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/fundamentals-of-eemaan/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-fundamentals-of-eemaan.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-20T12:20:00+06:00",
+      "time": "2026-12-21T12:21:00+06:00",
       "kind": "single",
-      "book_id": "kushongskarachchonno-iman-vol-2",
-      "caption": "কুসংস্কারাচ্ছন্ন ঈমান (২য় খণ্ড)\n\nকুসংস্কারাচ্ছন্ন ঈমান (২য় খণ্ড) — প্রথম খণ্ডের ধারাবাহিকতা; আরও প্রচলিত কুসংস্কার ও ভ্রান্ত ধারণার কুরআন-সুন্নাহভিত্তিক বিশ্লেষণ ও প্রতিবিধান।\n\nলেখক: মাসুদা সুলতানা রুমী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/kushongskarachchonno-iman-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-kushongskarachchonno-iman-vol-2.jpg"
+      "book_id": "belief-and-islam",
+      "caption": "Belief and Islam\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Mawlânâ Diyâ’ Ad-dîn Khâlid Al-Baghdâdî\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/belief-and-islam/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-belief-and-islam.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-20T16:07:00+06:00",
+      "time": "2026-12-21T16:08:00+06:00",
       "kind": "category",
-      "category": "Spirituality",
+      "category": "Fiqh",
       "book_ids": [
-        "kushongskarachchonno-iman-vol-1",
-        "probrittir-onushoron-korben-na",
-        "allahor-priyo-banda-hoben-kivabe"
+        "hajj-umrah-jirarot-guide",
+        "salater-gurutto-o-fozilot",
+        "sotkajer-adesh-o-osot-kaj-hote-nishedh"
       ],
-      "caption": "আধ্যাত্মিকতা — বইয়ের সংগ্রহ\n\nমনকে পরিশুদ্ধ করাই তাযকিয়া। এই বিভাগের বইগুলো অন্তরের রোগ, আল্লাহর সঙ্গে সম্পর্ক আর আত্মশুদ্ধির পথ নিয়ে লেখা। যারা ভেতর থেকে বদলাতে চান, তাঁদের জন্য।\n\nআজকের তিনটি বই:\n\n১। কুসংস্কারাচ্ছন্ন ঈমান (১ম খণ্ড) — মাসুদা সুলতানা রুমী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/kushongskarachchonno-iman-vol-1/\n২। প্রবৃত্তির অনুসরণ করবেন না — মুহাম্মাদ সালেহ আল-মুনাজ্জিদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/probrittir-onushoron-korben-na/\n৩। আল্লাহর প্রিয় বান্দা হবেন কিভাবে? — আবু আহমাদ সাইফুদ্দীন বেলাল\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allahor-priyo-banda-hoben-kivabe/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-kushongskarachchonno-iman-vol-1.jpg"
+      "caption": "ফিকহ — বইয়ের সংগ্রহ\n\nনামাজ, রোজা, যাকাত, হজ — দৈনন্দিন আমলের নিয়ম-কানুন জানতে ফিকহের বই দরকার। এই বিভাগের বইগুলো ফিকহের মাসআলাগুলো সহজ ভাষায় ব্যাখ্যা করে।\n\nআজকের তিনটি বই:\n\n১। হজ্জ, উমরা ও যিয়ারত গাইড — মুহাম্মদ শামসুল হক সিদ্দিক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/hajj-umrah-jirarot-guide/\n২। সালাতের গুরুত্ব ও ফযীলত — শাইখ আব্দুল্লাহ ইবন সা‘দ ইবন ইবরাহীম আল-ফালেহ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/salater-gurutto-o-fozilot/\n৩। সৎকাজের আদেশ ও অসৎ কাজ হতে নিষেধ — ইবন তাইমিয়া\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sotkajer-adesh-o-osot-kaj-hote-nishedh/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hajj-umrah-jirarot-guide.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-20T17:43:00+06:00",
+      "time": "2026-12-21T17:44:00+06:00",
       "kind": "single",
-      "book_id": "ahmad-deedat-rochonaboli",
-      "caption": "আহমদ দীদাত রচনাবলি\n\nআহমদ দীদাত রচনাবলি — তুলনামূলক ধর্মতত্ত্বের কিংবদন্তি আহমদ দীদাতের বিখ্যাত রচনাসমূহের বাংলা সংকলন; খ্রিস্টধর্মের সাথে ইসলামের বিতর্ক ও জবাব।\n\nলেখক: ফজলে রাব্বী ও মুহাম্মদ গোলাম মোস্তাফা\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ahmad-deedat-rochonaboli/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ahmad-deedat-rochonaboli.jpg"
+      "book_id": "ashabe-rasuler-jibonkotha-vol-1",
+      "caption": "আসহাবে রাসূলের জীবনকথা–১ম খণ্ড\n\nআসহাবে রাসূলের জীবনকথা (১ম খণ্ড) — ড. মুহাম্মদ আবদুল মাবুদের গবেষণালব্ধ সাহাবী-জীবনী সিরিজের প্রথম খণ্ড।\n\nলেখক: ড. মুহাম্মদ আবদুল মাবুদ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ashabe-rasuler-jibonkotha-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ashabe-rasuler-jibonkotha-vol-1.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-20T19:03:00+06:00",
+      "time": "2026-12-21T19:04:00+06:00",
       "kind": "tip",
-      "tip": "পড়ার সময় নোট নিন",
-      "caption": "ইবুক পড়ার টিপস: পড়ার সময় নোট নিন\n\nযে লাইনটি ভালো লাগল, সেটি হাইলাইট করুন বা ছোট করে লিখে রাখুন। নিজের ভাষায় এক লাইন লিখে রাখলে বইয়ের কথা অনেক দিন মনে থাকে। Our Reader-এ নোট ও হাইলাইটের সুবিধা আছে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "কঠিন বই ধীরে পড়ুন",
+      "caption": "ইবুক পড়ার টিপস: কঠিন বই ধীরে পড়ুন\n\nসব বই এক গতিতে পড়া যায় না। কঠিন বিষয়ের বই ধীরে পড়ুন, এক অনুচ্ছেদ পড়ে একটু ভাবুন। না বুঝলে আবার পড়ুন। ধীরে পড়লেও বুঝে পড়াই আসল — পাতা গোনা নয়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
