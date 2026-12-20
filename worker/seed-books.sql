@@ -1,4 +1,4 @@
--- Seed books table from search.json (485 books). Re-run after new books are added.
+-- Seed books table from search.json (484 books). Re-run after new books are added.
 -- Regenerated 2026-12-20 from _books front matter (same data the Jekyll build puts in search.json). INSERT OR REPLACE so re-seeding is safe.
 BEGIN TRANSACTION;
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('100-questions-answers', '100 Questions & Answers', 'Imran', 'Dawah, Islamic Q&A', 'en');
@@ -59,7 +59,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('am
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('an-answer-regarding-swearing-by-other-than-allaah', 'An Answer regarding Swearing by other than Allaah & Prayer towards the Graves', 'Shaykhul-Islaam Ibn Taymiyyah', 'Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('answer-to-an-enemy-of-islam', 'Answer to an Enemy of Islam', 'M. Sıddık Gümüş', 'Dawah, Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedah-at-tawhid-100-proshnottor', 'আক্বীদা আত তাওহীদ বিষয়ে ১০০ প্রশ্নোত্তর', 'শাইখ আবদুল আযীয ইবনে মুহাম্মাদ আশ্-শা''লান', 'Aqeedah, Islamic Q&A', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedatut-tawheed', 'আক্বীদাতুত তাওহীদ', 'আব্দুর রহমান নাসির আস-সাদী (রাহিমাহুল্লাহ)', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedatut-tawheed-fawzan', 'আক্বীদাতুত তাওহীদ', 'শাইখ ড. ছুলিহ ইবনে ফাওযান আল ফাওযান', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ar-raheequl-makhtum-bengali', 'আর-রাহীকুল মাখতূম', 'শাইখুল হাদীস আল্লামা সফিউর রহমান মুবারকপুরী (রহঃ)', 'Seerah, Biography', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arab-jatir-itihas', 'আরব জাতির ইতিহাস', 'ফিলিপ কে. হিট্টি', 'History', 'bn');
