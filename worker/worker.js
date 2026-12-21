@@ -65,7 +65,7 @@ function corsHeaders(request, env) {
     // missing here makes the preflight fail — fetch then rejects with
     // "Failed to fetch" and the dashboard reports "Cannot reach the server".
     h['Access-Control-Allow-Headers'] = 'Content-Type, Authorization';
-    h['Access-Control-Allow-Methods'] = 'GET, POST, DELETE, OPTIONS';
+    h['Access-Control-Allow-Methods'] = 'GET, POST, PATCH, DELETE, OPTIONS';
   }
   return h;
 }
@@ -449,17 +449,376 @@ async function handleDeleteAccount(request, env, user) {
   return json({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
 }
 
+
+// ---------- My Library (cloud library) ----------
+// user_library is the reader's saved-book set. Shelves are collections
+// inside that library: adding a book to a shelf also saves it to the
+// library, while removing it from a shelf leaves the library copy alone.
+// reading_progress stores the precise reader position (CFI + chapter);
+// book_status remains the status/points record and is kept in step.
+// The Worker creates these tables lazily (same pattern as loans/comments)
+// so a GitHub deploy is self-migrating; worker/migrations/
+// 2026-12-21-my-library.sql carries the same statements for the D1 console.
+let libraryTablesReady = false;
+async function ensureLibraryTables(env) {
+  if (libraryTablesReady) return;
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS user_library (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), added_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))'
+  ).run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_user_library_user_added ON user_library(user_id, added_at DESC)').run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_user_library_book ON user_library(book_id)').run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS reading_progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), cfi TEXT, href TEXT, chapter TEXT, percent REAL NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))'
+  ).run();
+  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_reading_progress_user_updated ON reading_progress(user_id, updated_at DESC)').run();
+  await env.DB.prepare(
+    'CREATE TABLE IF NOT EXISTS opds_tokens (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, token_hash TEXT NOT NULL UNIQUE, token_prefix TEXT NOT NULL, created_at INTEGER NOT NULL, last_used_at INTEGER)'
+  ).run();
+  // Backfill once per isolate: every book already on a shelf is in the
+  // owner's library, and existing book_status positions seed progress.
+  await env.DB.prepare(
+    'INSERT OR IGNORE INTO user_library (user_id, book_id, added_at, updated_at) SELECT s.user_id, sb.book_id, sb.added_at, sb.added_at FROM shelf_books sb JOIN shelves s ON s.id = sb.shelf_id'
+  ).run();
+  await env.DB.prepare(
+    'INSERT OR IGNORE INTO reading_progress (user_id, book_id, cfi, href, chapter, percent, updated_at) SELECT user_id, book_id, cfi, NULL, NULL, percent, updated_at FROM book_status WHERE percent > 0 OR cfi IS NOT NULL'
+  ).run();
+  libraryTablesReady = true;
+}
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(String(text || '')));
+  return hex(digest);
+}
+function progressPercent(v) {
+  const n = parseFloat(v);
+  if (!Number.isFinite(n)) return 0;
+  return Math.max(0, Math.min(100, Math.round(n * 10) / 10));
+}
+function publicProgress(statusRow, progressRow) {
+  if (!statusRow && !progressRow) return null;
+  const percent = progressPercent(progressRow ? progressRow.percent : statusRow.percent);
+  const status = statusRow?.status || (percent >= 100 ? 'finished' : 'reading');
+  return {
+    book_id: (progressRow || statusRow).book_id,
+    title: (progressRow || statusRow).title || statusRow?.title || null,
+    status,
+    percent,
+    cfi: progressRow?.cfi || statusRow?.cfi || null,
+    href: progressRow?.href || null,
+    chapter: progressRow?.chapter || null,
+    updated_at: Math.max(progressRow?.updated_at || 0, statusRow?.updated_at || 0),
+  };
+}
+async function getProgressMaps(env, userId) {
+  await ensureLibraryTables(env);
+  const statusRows = await env.DB.prepare(
+    'SELECT bs.*, b.title FROM book_status bs JOIN books b ON b.id = bs.book_id WHERE bs.user_id = ?'
+  ).bind(userId).all();
+  const progressRows = await env.DB.prepare(
+    'SELECT rp.*, b.title FROM reading_progress rp JOIN books b ON b.id = rp.book_id WHERE rp.user_id = ?'
+  ).bind(userId).all();
+  const statusByBook = new Map((statusRows.results || []).map(r => [r.book_id, r]));
+  const progressByBook = new Map((progressRows.results || []).map(r => [r.book_id, r]));
+  return { statusByBook, progressByBook };
+}
+async function libraryPayload(env, user, shelfId) {
+  await ensureLibraryTables(env);
+  let shelf = null;
+  if (shelfId) {
+    shelf = await env.DB.prepare('SELECT id, name FROM shelves WHERE id = ? AND user_id = ?').bind(shelfId, user.id).first();
+    if (!shelf) return null;
+  }
+  const shelfRows = await env.DB.prepare(
+    'SELECT s.id, s.name, s.created_at, COUNT(sb.book_id) AS book_count FROM shelves s LEFT JOIN shelf_books sb ON sb.shelf_id = s.id WHERE s.user_id = ? GROUP BY s.id ORDER BY s.created_at ASC'
+  ).bind(user.id).all();
+  const membershipRows = await env.DB.prepare(
+    'SELECT sb.shelf_id, sb.book_id, sb.added_at FROM shelf_books sb JOIN shelves s ON s.id = sb.shelf_id WHERE s.user_id = ? ORDER BY sb.added_at ASC'
+  ).bind(user.id).all();
+  const shelvesByBook = new Map();
+  for (const m of membershipRows.results || []) {
+    if (!shelvesByBook.has(m.book_id)) shelvesByBook.set(m.book_id, []);
+    shelvesByBook.get(m.book_id).push(m.shelf_id);
+  }
+  const bookRows = shelfId
+    ? await env.DB.prepare(
+        'SELECT ul.book_id, ul.added_at, ul.updated_at, b.title, b.writer, b.category, b.language FROM user_library ul JOIN books b ON b.id = ul.book_id JOIN shelf_books sb ON sb.book_id = ul.book_id AND sb.shelf_id = ? WHERE ul.user_id = ? ORDER BY sb.added_at DESC'
+      ).bind(shelfId, user.id).all()
+    : await env.DB.prepare(
+        'SELECT ul.book_id, ul.added_at, ul.updated_at, b.title, b.writer, b.category, b.language FROM user_library ul JOIN books b ON b.id = ul.book_id WHERE ul.user_id = ? ORDER BY ul.added_at DESC'
+      ).bind(user.id).all();
+  const { statusByBook, progressByBook } = await getProgressMaps(env, user.id);
+  const books = (bookRows.results || []).map(r => ({
+    book_id: r.book_id,
+    title: r.title,
+    writer: r.writer,
+    category: r.category,
+    language: r.language,
+    added_at: r.added_at,
+    updated_at: r.updated_at,
+    shelf_ids: shelvesByBook.get(r.book_id) || [],
+    progress: publicProgress(statusByBook.get(r.book_id), progressByBook.get(r.book_id)),
+  }));
+  const libraryIds = new Set(books.map(b => b.book_id));
+  const allProgressIds = new Set([...statusByBook.keys(), ...progressByBook.keys()]);
+  const continueReading = [...allProgressIds]
+    .map(id => publicProgress(statusByBook.get(id), progressByBook.get(id)))
+    .filter(p => p && p.status === 'reading' && p.percent > 0 && p.percent < 100)
+    .sort((a, b) => b.updated_at - a.updated_at)
+    .slice(0, 12)
+    .map(p => ({ ...p, in_library: libraryIds.has(p.book_id) || shelvesByBook.has(p.book_id) }));
+  return {
+    books,
+    shelves: (shelfRows.results || []).map(s => ({ id: s.id, name: s.name, created_at: s.created_at, book_count: s.book_count || 0 })),
+    continue_reading: continueReading,
+    counts: { library: books.length, shelves: (shelfRows.results || []).length, continue_reading: continueReading.length },
+    shelf: shelf ? { id: shelf.id, name: shelf.name } : null,
+  };
+}
+async function handleGetLibrary(request, env, user) {
+  const url = new URL(request.url);
+  const shelfId = url.searchParams.get('shelf_id') || null;
+  const payload = await libraryPayload(env, user, shelfId);
+  if (!payload) return err('Shelf not found.', 404);
+  return json(payload);
+}
+async function addToLibrary(env, user, bookId) {
+  await ensureLibraryTables(env);
+  const t = now();
+  const existing = await env.DB.prepare('SELECT book_id FROM user_library WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
+  await env.DB.prepare(
+    'INSERT INTO user_library (user_id, book_id, added_at, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id, book_id) DO UPDATE SET updated_at = excluded.updated_at'
+  ).bind(user.id, bookId, t, t).run();
+  if (!existing) {
+    await awardPoints(env, user.id, 'shelved', bookId);
+    await logHistory(env, user.id, bookId, 'shelved', 'My Library');
+  }
+  return !existing;
+}
+async function removeFromLibrary(env, user, bookId) {
+  await ensureLibraryTables(env);
+  const existing = await env.DB.prepare('SELECT book_id FROM user_library WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
+  await env.DB.prepare('DELETE FROM user_library WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).run();
+  await env.DB.prepare(
+    'DELETE FROM shelf_books WHERE book_id = ? AND shelf_id IN (SELECT id FROM shelves WHERE user_id = ?)'
+  ).bind(bookId, user.id).run();
+  if (existing) await logHistory(env, user.id, bookId, 'unshelved', 'My Library');
+  return !!existing;
+}
+async function handleAddLibrary(request, env, user) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const bookId = cleanStr(body.book_id, 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  const added = await addToLibrary(env, user, bookId);
+  return json({ ok: true, saved: true, added }, added ? 201 : 200);
+}
+async function handleRemoveLibrary(env, user, bookId) {
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  const removed = await removeFromLibrary(env, user, bookId);
+  return json({ ok: true, saved: false, removed });
+}
+async function handleToggleLibrary(request, env, user) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const bookId = cleanStr(body.book_id, 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  await ensureLibraryTables(env);
+  const existing = await env.DB.prepare('SELECT book_id FROM user_library WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
+  if (existing) {
+    await removeFromLibrary(env, user, bookId);
+    return json({ ok: true, saved: false });
+  }
+  await addToLibrary(env, user, bookId);
+  return json({ ok: true, saved: true }, 201);
+}
+async function handleLibraryState(request, env, user) {
+  const url = new URL(request.url);
+  const bookId = cleanStr(url.searchParams.get('book_id') || '', 120);
+  if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
+  await ensureLibraryTables(env);
+  const saved = await env.DB.prepare('SELECT added_at FROM user_library WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
+  const shelfRows = await env.DB.prepare(
+    'SELECT sb.shelf_id FROM shelf_books sb JOIN shelves s ON s.id = sb.shelf_id WHERE s.user_id = ? AND sb.book_id = ? ORDER BY sb.added_at ASC'
+  ).bind(user.id, bookId).all();
+  const { statusByBook, progressByBook } = await getProgressMaps(env, user.id);
+  return json({
+    book_id: bookId,
+    saved: !!saved,
+    added_at: saved?.added_at || null,
+    shelf_ids: (shelfRows.results || []).map(r => r.shelf_id),
+    progress: publicProgress(statusByBook.get(bookId), progressByBook.get(bookId)),
+  });
+}
+async function handleRenameShelf(request, env, user, shelfId) {
+  const body = await readBody(request);
+  if (!body) return err('Invalid request.');
+  const name = cleanStr(body.name, 40);
+  if (!name) return err('Please name the shelf.');
+  const shelf = await env.DB.prepare('SELECT id, name, created_at FROM shelves WHERE id = ? AND user_id = ?').bind(shelfId, user.id).first();
+  if (!shelf) return err('Shelf not found.', 404);
+  const duplicate = await env.DB.prepare(
+    'SELECT id FROM shelves WHERE user_id = ? AND id != ? AND lower(name) = lower(?)'
+  ).bind(user.id, shelfId, name).first();
+  if (duplicate) return err('You already have a shelf with this name.', 409);
+  await env.DB.prepare('UPDATE shelves SET name = ? WHERE id = ? AND user_id = ?').bind(name, shelfId, user.id).run();
+  return json({ shelf: { id: shelf.id, name, created_at: shelf.created_at } });
+}
+
+// Personal OPDS: one revocable read-only token per user. Only its
+// SHA-256 hash is stored; the token itself is returned once on create.
+function opdsUrls(request, token) {
+  const origin = new URL(request.url).origin;
+  const t = encodeURIComponent(token);
+  return {
+    library_url: origin + '/api/opds/library?token=' + t,
+    shelves_url: origin + '/api/opds/library/shelves?token=' + t,
+    search_url: origin + '/api/opds/library/search?q={searchTerms}&token=' + t,
+  };
+}
+async function handleGetOpdsToken(env, user) {
+  await ensureLibraryTables(env);
+  const row = await env.DB.prepare(
+    'SELECT token_prefix, created_at, last_used_at FROM opds_tokens WHERE user_id = ?'
+  ).bind(user.id).first();
+  return json({ token: row ? { prefix: row.token_prefix, created_at: row.created_at, last_used_at: row.last_used_at } : null });
+}
+async function handleCreateOpdsToken(request, env, user) {
+  await ensureLibraryTables(env);
+  const token = 'oblib_' + randomHex(24);
+  const hash = await sha256Hex(token);
+  const t = now();
+  await env.DB.prepare(
+    'INSERT INTO opds_tokens (user_id, token_hash, token_prefix, created_at, last_used_at) VALUES (?, ?, ?, ?, NULL) ON CONFLICT(user_id) DO UPDATE SET token_hash = excluded.token_hash, token_prefix = excluded.token_prefix, created_at = excluded.created_at, last_used_at = NULL'
+  ).bind(user.id, hash, token.slice(0, 14), t).run();
+  return json({ token, created_at: t, ...opdsUrls(request, token) }, 201);
+}
+async function handleDeleteOpdsToken(env, user) {
+  await ensureLibraryTables(env);
+  await env.DB.prepare('DELETE FROM opds_tokens WHERE user_id = ?').bind(user.id).run();
+  return json({ ok: true, token: null });
+}
+function presentedOpdsToken(request) {
+  const url = new URL(request.url);
+  const q = url.searchParams.get('token');
+  if (q) return q.trim();
+  const auth = request.headers.get('Authorization') || '';
+  const bearer = /^Bearer\s+(oblib_[A-Za-z0-9]+)$/.exec(auth);
+  if (bearer) return bearer[1];
+  const basic = /^Basic\s+([A-Za-z0-9+/=]+)$/.exec(auth);
+  if (basic) {
+    try {
+      const decoded = atob(basic[1]);
+      const i = decoded.indexOf(':');
+      if (i >= 0) return decoded.slice(i + 1).trim();
+    } catch { /* fall through */ }
+  }
+  return '';
+}
+async function authenticateOpdsToken(request, env) {
+  await ensureLibraryTables(env);
+  const token = presentedOpdsToken(request);
+  if (!token || !token.startsWith('oblib_')) return null;
+  const hash = await sha256Hex(token);
+  const row = await env.DB.prepare(
+    'SELECT t.user_id, u.id, u.name, u.email FROM opds_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ?'
+  ).bind(hash).first();
+  if (!row) return null;
+  await env.DB.prepare('UPDATE opds_tokens SET last_used_at = ? WHERE user_id = ?').bind(now(), row.id).run();
+  return { user: row, token };
+}
+function personalOpdsFeed(request, title, selfPath, entriesXml, token) {
+  const url = new URL(request.url);
+  const updated = new Date().toISOString();
+  const selfHref = url.origin + selfPath;
+  const shelvesHref = url.origin + '/api/opds/library/shelves?token=' + encodeURIComponent(token);
+  const searchHref = url.origin + '/api/opds/library/search?q={searchTerms}&token=' + encodeURIComponent(token);
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:opds="http://opds-spec.org/2010/catalog">\n' +
+    '  <id>' + xmlEscape(selfHref) + '</id>\n' +
+    '  <title>' + xmlEscape(title) + '</title>\n' +
+    '  <updated>' + updated + '</updated>\n' +
+    '  <author><name>Our Boighar</name><uri>' + xmlEscape(SITE_URL) + '</uri></author>\n' +
+    '  <link rel="self" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="' + xmlEscape(selfHref) + '"/>\n' +
+    '  <link rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation" title="My Library shelves" href="' + xmlEscape(shelvesHref) + '"/>\n' +
+    '  <link rel="search" type="application/atom+xml" title="Search My Library" href="' + xmlEscape(searchHref) + '"/>\n' +
+    entriesXml +
+    '</feed>\n';
+}
+async function handlePersonalOpds(request, env, mode, shelfId) {
+  const auth = await authenticateOpdsToken(request, env);
+  if (!auth) {
+    return new Response('Personal OPDS token required.', {
+      status: 401,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'WWW-Authenticate': 'Basic realm="Our Boighar My Library"' },
+    });
+  }
+  const { user, token } = auth;
+  const url = new URL(request.url);
+  const updated = new Date().toISOString();
+  const t = encodeURIComponent(token);
+  if (mode === 'shelves') {
+    const shelves = await env.DB.prepare(
+      'SELECT s.id, s.name, COUNT(sb.book_id) AS book_count FROM shelves s LEFT JOIN shelf_books sb ON sb.shelf_id = s.id WHERE s.user_id = ? GROUP BY s.id ORDER BY s.created_at ASC'
+    ).bind(user.id).all();
+    const allCount = await env.DB.prepare('SELECT COUNT(*) AS n FROM user_library WHERE user_id = ?').bind(user.id).first();
+    const entries = [
+      '  <entry>\n    <title>All My Library books</title>\n    <id>' + xmlEscape(url.origin + '/api/opds/library?token=' + t) + '</id>\n    <updated>' + updated + '</updated>\n    <summary type="text">' + (allCount?.n || 0) + ' books</summary>\n    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="' + xmlEscape(url.origin + '/api/opds/library?token=' + t) + '"/>\n  </entry>\n',
+      ...(shelves.results || []).map(s => {
+        const href = url.origin + '/api/opds/library/shelf/' + encodeURIComponent(s.id) + '?token=' + t;
+        return '  <entry>\n    <title>' + xmlEscape(s.name) + '</title>\n    <id>' + xmlEscape(href) + '</id>\n    <updated>' + updated + '</updated>\n    <summary type="text">' + (s.book_count || 0) + ' books</summary>\n    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="' + xmlEscape(href) + '"/>\n  </entry>\n';
+      }),
+    ].join('');
+    return new Response(personalOpdsFeed(request, 'My Library shelves', '/api/opds/library/shelves?token=' + t, entries, token), {
+      headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' },
+    });
+  }
+  let shelf = null;
+  if (mode === 'shelf') {
+    shelf = await env.DB.prepare('SELECT id, name FROM shelves WHERE id = ? AND user_id = ?').bind(shelfId, user.id).first();
+    if (!shelf) return new Response('Shelf not found.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  let rows;
+  if (mode === 'shelf') {
+    const res = await env.DB.prepare(
+      'SELECT b.id, b.title, b.writer, b.category, b.language FROM user_library ul JOIN books b ON b.id = ul.book_id JOIN shelf_books sb ON sb.book_id = ul.book_id AND sb.shelf_id = ? WHERE ul.user_id = ? ORDER BY sb.added_at DESC LIMIT 500'
+    ).bind(shelfId, user.id).all();
+    rows = res.results || [];
+  } else if (mode === 'search') {
+    const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
+    if (!q) rows = [];
+    else {
+      const like = '%' + q.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_') + '%';
+      const res = await env.DB.prepare(
+        "SELECT b.id, b.title, b.writer, b.category, b.language FROM user_library ul JOIN books b ON b.id = ul.book_id WHERE ul.user_id = ? AND (b.title LIKE ? ESCAPE '\\' OR b.writer LIKE ? ESCAPE '\\' OR b.category LIKE ? ESCAPE '\\') ORDER BY b.title ASC LIMIT 100"
+      ).bind(user.id, like, like, like).all();
+      rows = res.results || [];
+    }
+  } else {
+    const res = await env.DB.prepare(
+      'SELECT b.id, b.title, b.writer, b.category, b.language FROM user_library ul JOIN books b ON b.id = ul.book_id WHERE ul.user_id = ? ORDER BY ul.added_at DESC LIMIT 500'
+    ).bind(user.id).all();
+    rows = res.results || [];
+  }
+  const title = mode === 'shelf' ? shelf.name : (mode === 'search' ? 'Search My Library' : 'My Library');
+  const selfPath = mode === 'shelf'
+    ? '/api/opds/library/shelf/' + encodeURIComponent(shelfId) + '?token=' + t
+    : (mode === 'search' ? '/api/opds/library/search?q=' + encodeURIComponent(url.searchParams.get('q') || '') + '&token=' + t : '/api/opds/library?token=' + t);
+  const xml = personalOpdsFeed(request, title, selfPath, rows.map(r => opdsEntry(r, updated)).join(''), token);
+  return new Response(xml, { headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' } });
+}
+
 // ---------- shelves ----------
 async function handleListShelves(env, user) {
+  await ensureLibraryTables(env);
   const shelves = await env.DB.prepare(
     'SELECT id, name, created_at FROM shelves WHERE user_id = ? ORDER BY created_at ASC'
   ).bind(user.id).all();
   const out = [];
   for (const s of shelves.results || []) {
     const books = await env.DB.prepare(
-      'SELECT sb.book_id, b.title FROM shelf_books sb JOIN books b ON b.id = sb.book_id WHERE sb.shelf_id = ? ORDER BY sb.added_at ASC'
+      'SELECT sb.book_id, sb.added_at, b.title FROM shelf_books sb JOIN books b ON b.id = sb.book_id WHERE sb.shelf_id = ? ORDER BY sb.added_at ASC'
     ).bind(s.id).all();
-    out.push({ id: s.id, name: s.name, created_at: s.created_at, books: (books.results || []).map(b => ({ book_id: b.book_id, title: b.title })) });
+    const mapped = (books.results || []).map(b => ({ book_id: b.book_id, title: b.title, added_at: b.added_at }));
+    out.push({ id: s.id, name: s.name, created_at: s.created_at, book_count: mapped.length, books: mapped });
   }
   return json({ shelves: out });
 }
@@ -469,6 +828,10 @@ async function handleCreateShelf(request, env, user) {
   if (!body) return err('Invalid request.');
   const name = cleanStr(body.name, 40);
   if (!name) return err('Please name the shelf.');
+  const duplicate = await env.DB.prepare(
+    'SELECT id FROM shelves WHERE user_id = ? AND lower(name) = lower(?)'
+  ).bind(user.id, name).first();
+  if (duplicate) return err('You already have a shelf with this name.', 409);
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM shelves WHERE user_id = ?').bind(user.id).first();
   if ((count?.n || 0) >= MAX_SHELVES) return err(`You can have at most ${MAX_SHELVES} shelves.`, 400);
   const id = crypto.randomUUID();
@@ -494,7 +857,8 @@ async function handleAddShelfBook(request, env, user, shelfId) {
   const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM shelf_books WHERE shelf_id = ?').bind(shelfId).first();
   if ((count?.n || 0) >= MAX_SHELF_BOOKS) return err(`A shelf holds at most ${MAX_SHELF_BOOKS} books.`, 400);
   const exists = await env.DB.prepare('SELECT 1 FROM shelf_books WHERE shelf_id = ? AND book_id = ?').bind(shelfId, bookId).first();
-  if (exists) return err('This book is already on that shelf.', 409);
+  await addToLibrary(env, user, bookId);
+  if (exists) return json({ ok: true, already: true });
   await env.DB.prepare('INSERT INTO shelf_books (shelf_id, book_id, added_at) VALUES (?, ?, ?)').bind(shelfId, bookId, now()).run();
   await awardPoints(env, user.id, 'shelved', bookId);
   await logHistory(env, user.id, bookId, 'shelved', null);
@@ -515,16 +879,23 @@ async function handleProgress(request, env, user) {
   if (!body) return err('Invalid request.');
   const bookId = cleanStr(body.book_id, 120);
   if (!bookId || !(await bookExists(env, bookId))) return err('Book not found.', 404);
-  const status = body.status;
+  await ensureLibraryTables(env);
+  const percent = progressPercent(body.percent);
+  let status = body.status;
   if (status && !['reading', 'want', 'finished'].includes(status)) return err('Invalid status.', 400);
-  const percent = Math.max(0, Math.min(100, parseInt(body.percent, 10) || 0));
+  if (percent >= 100) status = 'finished';
   const cfi = typeof body.cfi === 'string' ? body.cfi.slice(0, 500) : null;
+  const href = typeof body.href === 'string' ? body.href.slice(0, 500) : null;
+  const chapter = typeof body.chapter === 'string' ? body.chapter.slice(0, 300) : null;
   const t = now();
   const prev = await env.DB.prepare('SELECT status FROM book_status WHERE user_id = ? AND book_id = ?').bind(user.id, bookId).first();
   const newStatus = status || prev?.status || 'reading';
   await env.DB.prepare(
+    'INSERT INTO reading_progress (user_id, book_id, cfi, href, chapter, percent, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, book_id) DO UPDATE SET cfi = COALESCE(excluded.cfi, cfi), href = COALESCE(excluded.href, href), chapter = COALESCE(excluded.chapter, chapter), percent = excluded.percent, updated_at = excluded.updated_at'
+  ).bind(user.id, bookId, cfi, href, chapter, percent, t).run();
+  await env.DB.prepare(
     'INSERT INTO book_status (user_id, book_id, status, percent, cfi, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(user_id, book_id) DO UPDATE SET status = excluded.status, percent = excluded.percent, cfi = COALESCE(excluded.cfi, cfi), updated_at = excluded.updated_at'
-  ).bind(user.id, bookId, newStatus, percent, cfi, t).run();
+  ).bind(user.id, bookId, newStatus, Math.round(percent), cfi, t).run();
   if (!prev) {
     await awardPoints(env, user.id, 'started', bookId);
     await logHistory(env, user.id, bookId, 'started', null);
@@ -533,25 +904,27 @@ async function handleProgress(request, env, user) {
     await awardPoints(env, user.id, 'finished', bookId);
     await logHistory(env, user.id, bookId, 'finished', null);
   } else if (newStatus !== 'finished') {
-    await logHistory(env, user.id, bookId, 'progress', percent + '%');
+    await logHistory(env, user.id, bookId, 'progress', Math.round(percent) + '%');
   }
   await awardPoints(env, user.id, 'streak', null);
-  return json({ ok: true, status: newStatus, percent });
+  const { statusByBook, progressByBook } = await getProgressMaps(env, user.id);
+  return json({ ok: true, status: newStatus, percent, progress: publicProgress(statusByBook.get(bookId), progressByBook.get(bookId)) });
 }
 
 async function handleGetProgress(request, env, user) {
   const url = new URL(request.url);
   const bookId = url.searchParams.get('book_id');
+  const { statusByBook, progressByBook } = await getProgressMaps(env, user.id);
   if (bookId) {
-    const row = await env.DB.prepare(
-      'SELECT bs.*, b.title FROM book_status bs JOIN books b ON b.id = bs.book_id WHERE bs.user_id = ? AND bs.book_id = ?'
-    ).bind(user.id, bookId).first();
-    return json({ progress: row || null });
+    return json({ progress: publicProgress(statusByBook.get(bookId), progressByBook.get(bookId)) });
   }
-  const rows = await env.DB.prepare(
-    'SELECT bs.*, b.title FROM book_status bs JOIN books b ON b.id = bs.book_id WHERE bs.user_id = ? ORDER BY bs.updated_at DESC LIMIT 200'
-  ).bind(user.id).all();
-  return json({ progress: rows.results || [] });
+  const ids = new Set([...statusByBook.keys(), ...progressByBook.keys()]);
+  const rows = [...ids]
+    .map(id => publicProgress(statusByBook.get(id), progressByBook.get(id)))
+    .filter(Boolean)
+    .sort((a, b) => b.updated_at - a.updated_at)
+    .slice(0, 200);
+  return json({ progress: rows });
 }
 
 // ---------- loans (Libby-style borrow + due dates) ----------
@@ -1876,6 +2249,15 @@ export default {
       // --- public OPDS search (no sign-in; Our Reader's search box calls this) ---
       if (parts[0] === 'opds' && parts[1] === 'search' && method === 'GET') return finish(await handleOpdsSearch(request, env));
 
+      // --- personal OPDS (revocable per-user token; KOReader / Our Reader) ---
+      if (parts[0] === 'opds' && parts[1] === 'library' && method === 'GET') {
+        if (parts.length === 2) return finish(await handlePersonalOpds(request, env, 'all', null));
+        if (parts.length === 3 && parts[2] === 'shelves') return finish(await handlePersonalOpds(request, env, 'shelves', null));
+        if (parts.length === 3 && parts[2] === 'search') return finish(await handlePersonalOpds(request, env, 'search', null));
+        if (parts.length === 4 && parts[2] === 'shelf') return finish(await handlePersonalOpds(request, env, 'shelf', decodeURIComponent(parts[3])));
+        return finish(err('Not found.', 404));
+      }
+
       // --- public book comments + likes (works signed out; liked=false then) ---
       if (parts[0] === 'books' && parts[2] === 'comments' && parts.length === 3 && method === 'GET') {
         const bookId = decodeURIComponent(parts[1] || '');
@@ -1903,9 +2285,21 @@ export default {
       if (parts[0] === 'shelves') {
         if (parts.length === 1 && method === 'GET') return finish(await handleListShelves(env, user));
         if (parts.length === 1 && method === 'POST') return finish(await handleCreateShelf(request, env, user));
+        if (parts.length === 2 && method === 'PATCH') return finish(await handleRenameShelf(request, env, user, parts[1]));
         if (parts.length === 2 && method === 'DELETE') return finish(await handleDeleteShelf(env, user, parts[1]));
         if (parts.length === 3 && parts[2] === 'books' && method === 'POST') return finish(await handleAddShelfBook(request, env, user, parts[1]));
         if (parts.length === 4 && parts[2] === 'books' && method === 'DELETE') return finish(await handleRemoveShelfBook(env, user, parts[1], decodeURIComponent(parts[3])));
+        return finish(err('Not found.', 404));
+      }
+      if (parts[0] === 'library') {
+        if (parts.length === 1 && method === 'GET') return finish(await handleGetLibrary(request, env, user));
+        if (parts.length === 1 && method === 'POST') return finish(await handleAddLibrary(request, env, user));
+        if (parts.length === 2 && parts[1] === 'toggle' && method === 'POST') return finish(await handleToggleLibrary(request, env, user));
+        if (parts.length === 2 && parts[1] === 'state' && method === 'GET') return finish(await handleLibraryState(request, env, user));
+        if (parts.length === 2 && parts[1] === 'opds-token' && method === 'GET') return finish(await handleGetOpdsToken(env, user));
+        if (parts.length === 2 && parts[1] === 'opds-token' && method === 'POST') return finish(await handleCreateOpdsToken(request, env, user));
+        if (parts.length === 2 && parts[1] === 'opds-token' && method === 'DELETE') return finish(await handleDeleteOpdsToken(env, user));
+        if (parts.length === 2 && method === 'DELETE') return finish(await handleRemoveLibrary(env, user, decodeURIComponent(parts[1])));
         return finish(err('Not found.', 404));
       }
       if (parts[0] === 'progress') {

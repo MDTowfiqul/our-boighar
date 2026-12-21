@@ -119,7 +119,7 @@
 
   // Sync one reader progress entry to the server (debounced per book).
   var syncTimers = {};
-  function syncProgress(file, pct, cfi) {
+  function syncProgress(file, pct, cfi, chapter, href) {
     var bookId = bookIdFromFile(file);
     if (!bookId) return;
     if (syncTimers[bookId]) clearTimeout(syncTimers[bookId]);
@@ -127,7 +127,7 @@
       getMe().then(function (user) {
         if (!user) return;
         var status = pct >= 100 ? 'finished' : 'reading';
-        api('/api/progress', { method: 'POST', body: { book_id: bookId, status: status, percent: pct, cfi: cfi || null } }).catch(function () {});
+        api('/api/progress', { method: 'POST', body: { book_id: bookId, status: status, percent: pct, cfi: cfi || null, chapter: chapter || null, href: href || null } }).catch(function () {});
       }).catch(function () {});
     }, 1500);
   }
@@ -139,7 +139,7 @@
     try { all = JSON.parse(localStorage.getItem('ob-reader-progress') || '{}'); } catch (e) {}
     var entries = Object.keys(all).map(function (file) {
       var p = all[file] || {};
-      return { book_id: bookIdFromFile(file), percent: typeof p.pct === 'number' ? p.pct : 0, cfi: p.cfi || null };
+      return { book_id: bookIdFromFile(file), percent: typeof p.pct === 'number' ? p.pct : 0, cfi: p.cfi || null, chapter: p.chapter || null, href: p.href || null };
     }).filter(function (e) { return e.book_id && (e.percent > 0 || e.cfi); });
     if (!entries.length) return Promise.resolve({ synced: 0, total: 0 });
     var done = 0;
@@ -147,11 +147,49 @@
     entries.forEach(function (e) {
       chain = chain.then(function () {
         var status = e.percent >= 100 ? 'finished' : 'reading';
-        return api('/api/progress', { method: 'POST', body: { book_id: e.book_id, status: status, percent: e.percent, cfi: e.cfi } })
+        return api('/api/progress', { method: 'POST', body: { book_id: e.book_id, status: status, percent: e.percent, cfi: e.cfi, chapter: e.chapter, href: e.href } })
           .then(function () { done++; }).catch(function () {});
       });
     });
     return chain.then(function () { return { synced: done, total: entries.length }; });
+  }
+
+
+  // ---------- My Library (cloud library) ----------
+  function getLibrary(shelfId) {
+    return api('/api/library' + (shelfId ? '?shelf_id=' + encodeURIComponent(shelfId) : ''));
+  }
+  function getLibraryState(bookId) {
+    return api('/api/library/state?book_id=' + encodeURIComponent(bookId));
+  }
+  function addToLibrary(bookId) {
+    return api('/api/library', { method: 'POST', body: { book_id: bookId } });
+  }
+  function removeFromLibrary(bookId) {
+    return api('/api/library/' + encodeURIComponent(bookId), { method: 'DELETE' });
+  }
+  function toggleLibrary(bookId) {
+    return api('/api/library/toggle', { method: 'POST', body: { book_id: bookId } });
+  }
+  function renameShelf(shelfId, name) {
+    return api('/api/shelves/' + encodeURIComponent(shelfId), { method: 'PATCH', body: { name: name } });
+  }
+  function getProgress(bookId) {
+    return api('/api/progress' + (bookId ? '?book_id=' + encodeURIComponent(bookId) : ''));
+  }
+  function getOpdsToken() { return api('/api/library/opds-token'); }
+  function createOpdsToken() { return api('/api/library/opds-token', { method: 'POST', body: {} }); }
+  function deleteOpdsToken() { return api('/api/library/opds-token', { method: 'DELETE' }); }
+  function opdsUrls(token) {
+    var t = encodeURIComponent(token || '');
+    return {
+      library_url: BASE + '/api/opds/library?token=' + t,
+      shelves_url: BASE + '/api/opds/library/shelves?token=' + t,
+      search_url: BASE + '/api/opds/library/search?q={searchTerms}&token=' + t,
+    };
+  }
+  function shelfOpdsUrl(shelfId, token) {
+    return BASE + '/api/opds/library/shelf/' + encodeURIComponent(shelfId) + '?token=' + encodeURIComponent(token || '');
   }
 
   // ---------- loans (borrow + due dates) ----------
@@ -439,6 +477,18 @@
     bookIdFromFile: bookIdFromFile,
     syncProgress: syncProgress,
     syncAllLocalProgress: syncAllLocalProgress,
+    getLibrary: getLibrary,
+    getLibraryState: getLibraryState,
+    addToLibrary: addToLibrary,
+    removeFromLibrary: removeFromLibrary,
+    toggleLibrary: toggleLibrary,
+    renameShelf: renameShelf,
+    getProgress: getProgress,
+    getOpdsToken: getOpdsToken,
+    createOpdsToken: createOpdsToken,
+    deleteOpdsToken: deleteOpdsToken,
+    opdsUrls: opdsUrls,
+    shelfOpdsUrl: shelfOpdsUrl,
     loanDays: LOAN_DAYS,
     getLoans: getLoans,
     getLoanStatus: getLoanStatus,

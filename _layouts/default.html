@@ -221,6 +221,11 @@
   .ob-ic-lg{width:22px;height:22px}
   /* signature: thin gold bookmark tab — featured cover, logo mark, on-shelf state */
   .ob-bookmark-tab{position:absolute;top:0;right:8px;width:14px;height:26px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+  .ob-library-save{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:filter .15s ease,background .15s ease,color .15s ease}
+  .ob-library-save:hover{filter:brightness(1.04)}
+  .ob-library-save.is-saved{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ob-library-save:disabled{opacity:.55;cursor:wait}
+  .ob-library-card-wrap{min-width:0}
   /* ranking: quiet podium numbers, no medal emoji */
   .ob-rank{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;font-size:12px;font-weight:600;flex-shrink:0}
   .ob-rank-1{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
@@ -359,6 +364,7 @@
     <nav class="ob-card divide-y divide-neutral-200 dark:divide-neutral-700">
       <a href="{{ '/' | relative_url }}" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-home"/></svg></span><span data-bn="হোম" data-en="Home">হোম</span></a>
       <a href="{{ '/browse/' | relative_url }}" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg></span><span data-bn="সব বই" data-en="All Books">সব বই</span></a>
+      <a href="{{ '/shelf/' | relative_url }}?tab=shelves" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg></span><span data-bn="আমার লাইব্রেরি" data-en="My Library">আমার লাইব্রেরি</span></a>
       <a href="{{ '/lend/' | relative_url }}" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book-open"/></svg></span><span data-bn="ধার লাইব্রেরি" data-en="Lending Library">ধার লাইব্রেরি</span></a>
       <a href="{{ '/authors/' | relative_url }}" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-edit"/></svg></span><span data-bn="লেখক" data-en="Authors">লেখক</span></a>
       <a href="{{ '/lists/top-100/' | relative_url }}" class="drawer-link flex items-center gap-3 px-4 py-3.5 font-semibold"><span class="ob-chip-ic" style="background:var(--gold-soft)"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-award"/></svg></span><span data-bn="সেরা ১০০" data-en="Top 100">সেরা ১০০</span></a>
@@ -996,6 +1002,14 @@
   if (!read('ob-guide-done')) setTimeout(guideShow, 600);
 })();
 </script>
+<script>
+  window.OB_CONFIG = window.OB_CONFIG || {
+    apiBase: '{{ site.boighar_api_base }}',
+    turnstileSiteKey: '{{ site.boighar_turnstile_site_key }}'
+  };
+</script>
+<script src="{{ '/assets/js/boighar-api.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/my-library-cards.js' | relative_url }}"></script>
 <script data-goatcounter="https://mdtowfiqul.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Offline support (xKAF Phase 2): register the service worker. It only

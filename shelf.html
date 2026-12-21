@@ -2,7 +2,7 @@
 layout: default
 title: "আমার প্রোফাইল"
 permalink: /shelf/
-description: "Your Our Boighar profile — shelves, loans and due dates, reading history, points and rank and notes."
+description: "Your Our Boighar profile — My Library cloud library, shelves, loans and due dates, reading history, points and rank and notes."
 ---
 
 <script>
@@ -93,7 +93,7 @@ var OB_BOOKS = [{% for b in site.books %}{
     <!-- Tile grid: every section visible at once, no horizontal slide -->
     <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 sm:gap-3 mb-5" id="dash-tabs">
       <button data-tab="overview" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold accent-soft-bg accent-text"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg><span class="text-sm leading-tight text-center" data-bn="ইতিহাস" data-en="History">ইতিহাস</span></button>
-      <button data-tab="shelves" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span class="text-sm leading-tight text-center" data-bn="তাক" data-en="Shelf">তাক</span></button>
+      <button data-tab="shelves" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span class="text-sm leading-tight text-center" data-bn="আমার লাইব্রেরি" data-en="My Library">আমার লাইব্রেরি</span></button>
       <button data-tab="loans" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-calendar"/></svg><span class="text-sm leading-tight text-center" data-bn="ধার" data-en="Loans">ধার</span></button>
       <button data-tab="notes" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-file-text"/></svg><span class="text-sm leading-tight text-center" data-bn="নোট" data-en="Notes">নোট</span></button>
       <button data-tab="ranking" class="dash-tab flex flex-col items-center gap-1.5 py-3 px-2 rounded-2xl font-bold bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-award"/></svg><span class="text-sm leading-tight text-center" data-bn="র‍্যাংকিং" data-en="Ranking">র‍্যাংকিং</span></button>
@@ -120,18 +120,52 @@ var OB_BOOKS = [{% for b in site.books %}{
       </div>
     </section>
 
-    <!-- Shelves -->
-    <section id="panel-shelves" class="dash-panel hidden">
+    <!-- My Library -->
+    <section id="panel-shelves" class="dash-panel hidden" data-no-library-save>
       <div class="acct-only">
-        <form id="form-shelf" class="flex gap-2 mb-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+          <h2 class="serif text-xl font-semibold flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg> <span data-bn="আমার লাইব্রেরি" data-en="My Library">আমার লাইব্রেরি</span></h2>
+          <span id="library-count" class="text-sm font-bold text-neutral-500 dark:text-neutral-400"></span>
+        </div>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="আপনার সংরক্ষিত বই, তাক ও পড়ার অগ্রগতি — সব ডিভাইসে সিঙ্ক থাকে।" data-en="Your saved books, shelves and reading progress — synced across devices.">আপনার সংরক্ষিত বই, তাক ও পড়ার অগ্রগতি — সব ডিভাইসে সিঙ্ক থাকে।</p>
+
+        <div id="library-continue-wrap" class="hidden mb-5">
+          <h3 class="font-semibold mb-2" data-bn="পড়া চালিয়ে যান" data-en="Continue reading">পড়া চালিয়ে যান</h3>
+          <div id="library-continue" class="flex gap-3 overflow-x-auto pb-2"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 mb-3">
+          <input id="library-search" type="search" class="flex-1 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-2.5" data-bn-ph="লাইব্রেরিতে খুঁজুন" data-en-ph="Search your library" placeholder="লাইব্রেরিতে খুঁজুন">
+          <select id="library-sort" class="border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-3 py-2.5 font-bold text-sm">
+            <option value="added" data-bn="সদ্য যোগ করা" data-en="Recently added">সদ্য যোগ করা</option>
+            <option value="title" data-bn="নাম অনুযায়ী" data-en="Title">নাম অনুযায়ী</option>
+            <option value="progress" data-bn="অগ্রগতি অনুযায়ী" data-en="Reading progress">অগ্রগতি অনুযায়ী</option>
+          </select>
+        </div>
+        <div id="library-filters" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-7"></div>
+
+        <h3 class="font-semibold mb-3" data-bn="আমার তাকসমূহ" data-en="My shelves">আমার তাকসমূহ</h3>
+        <form id="form-shelf" class="flex gap-2 mb-4">
           <input id="shelf-name" type="text" required maxlength="40" aria-label="New shelf name / নতুন তাকের নাম" placeholder="New shelf name / নতুন তাকের নাম" class="flex-1 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-xl px-4 py-3">
           <button class="accent-bg text-white font-bold rounded-xl px-5" data-bn="তৈরি করুন" data-en="Create">তৈরি করুন</button>
         </form>
         <p id="shelf-err" class="hidden text-red-600 dark:text-red-400 text-sm mb-4"></p>
-        <h2 class="font-semibold mb-3" data-bn="আমার তাক" data-en="My shelves">আমার তাক</h2>
-        <div id="shelf-list" class="grid sm:grid-cols-2 gap-3"></div>
+        <div id="shelf-list" class="grid sm:grid-cols-2 gap-3 mb-7"></div>
+
+        <div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 shadow-sm">
+          <h3 class="font-semibold flex items-center gap-2"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-rss"/></svg> <span data-bn="আমার OPDS লিংক" data-en="My OPDS links">আমার OPDS লিংক</span></h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1.5" data-bn="KOReader বা Our Reader-এ এই ব্যক্তিগত লিংক যোগ করলে আপনার লাইব্রেরি ও তাক সেখানে দেখা যাবে। লিংকটি পাসওয়ার্ডের মতো গোপন রাখুন — দরকার হলে বাতিল করে নতুন তৈরি করা যায়।" data-en="Add this personal link to KOReader or Our Reader to see your library and shelves there. Treat the link like a password — you can revoke it and make a new one anytime.">KOReader বা Our Reader-এ এই ব্যক্তিগত লিংক যোগ করলে আপনার লাইব্রেরি ও তাক সেখানে দেখা যাবে। লিংকটি পাসওয়ার্ডের মতো গোপন রাখুন — দরকার হলে বাতিল করে নতুন তৈরি করা যায়।</p>
+          <p id="opds-status" class="text-sm font-bold mt-3"></p>
+          <div id="opds-links" class="mt-3 space-y-2"></div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button id="opds-create" type="button" class="accent-bg text-white font-bold rounded-xl px-4 py-2.5 text-sm" data-bn="OPDS লিংক তৈরি করুন" data-en="Create OPDS link">OPDS লিংক তৈরি করুন</button>
+            <button id="opds-revoke" type="button" class="hidden font-bold rounded-xl px-4 py-2.5 text-sm text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60" data-bn="লিংক বাতিল করুন" data-en="Revoke link">লিংক বাতিল করুন</button>
+          </div>
+          <p id="opds-err" class="hidden text-red-600 dark:text-red-400 text-sm mt-3"></p>
+        </div>
       </div>
-      <p class="signed-out-only text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="অ্যাকাউন্টের তাক সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।" data-en="Account shelves sync across devices — sign in above.">অ্যাকাউন্টের তাক সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।</p>
+      <p class="signed-out-only text-sm text-neutral-500 dark:text-neutral-400 mb-4" data-bn="অ্যাকাউন্টের লাইব্রেরি সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।" data-en="Your account library syncs across devices — sign in above.">অ্যাকাউন্টের লাইব্রেরি সব ডিভাইসে সিঙ্ক হয় — উপরে সাইন ইন করুন।</p>
     </section>
 
     <!-- Loans -->
@@ -384,6 +418,7 @@ var OB_BOOKS = [{% for b in site.books %}{
         }).catch(function () {});
       }
       bindAccountForms();
+      bindLibraryControls();
       renderLocal();
       showInitialTab();
     }).catch(function () {
@@ -741,8 +776,20 @@ var OB_BOOKS = [{% for b in site.books %}{
       });
     } else {
       list.innerHTML = shown.map(function (p) {
+        var b = byId[p.book_id] || {};
         var loan = _loanByBook[p.book_id];
-        return '<div class="flex justify-between gap-2 border-b border-neutral-100 dark:border-neutral-700 pb-2"><span><a class="font-bold hover:underline" href="' + bookUrl(p.book_id) + '">' + esc(p.title) + '</a>' + (loan ? ' <span class="ml-2">' + loanDueBadge(loan) + '</span>' : '') + '</span><span class="text-sm whitespace-nowrap">' + window.__obDigits(p.percent || 0) + '%</span></div>';
+        var pct = Math.max(0, Math.min(100, Math.round(p.percent || 0)));
+        var cover = b.cover ? '<img src="' + esc(b.cover) + '" alt="" class="w-14 h-[84px] object-cover rounded-md shadow shrink-0">' : '<span class="w-14 h-[84px] rounded-md bg-neutral-100 dark:bg-neutral-700 flex items-center justify-center shrink-0"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg></span>';
+        return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3.5 flex gap-4 items-center shadow-sm">' +
+          '<a href="' + bookUrl(p.book_id) + '" class="shrink-0">' + cover + '</a>' +
+          '<div class="flex-1 min-w-0">' +
+            '<a href="' + bookUrl(p.book_id) + '" class="font-semibold leading-snug line-clamp-2 hover:text-emerald-700 dark:hover:text-emerald-400">' + esc(b.id ? bookTitle(b) : (p.title || p.book_id)) + '</a>' +
+            (loan ? '<p class="mt-1">' + loanDueBadge(loan) + '</p>' : '') +
+            (p.chapter ? '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">' + esc(p.chapter) + '</p>' : '') +
+            '<div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-700 mt-2 overflow-hidden"><div class="h-full accent-bg rounded-full" style="width:' + pct + '%"></div></div>' +
+            '<p class="text-xs font-bold text-neutral-400 mt-1">' + window.__obDigits(pct) + T('% পড়া হয়েছে', '% read') + '</p>' +
+            '<a href="' + readerHref(p.book_id, p) + '" class="inline-flex items-center gap-1 accent-bg text-white font-bold rounded-[10px] px-4 py-2 text-sm mt-2.5"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-book-open"/></svg>' + T('পড়া চালিয়ে যান', 'Continue Reading') + '</a>' +
+          '</div></div>';
       }).join('');
     }
     show($('continue-more'), _contAll.length > _contShown);
@@ -866,42 +913,267 @@ var OB_BOOKS = [{% for b in site.books %}{
       if (_deepLinkHistory) scrollToHistoryHeading();
     }).catch(function () {});
   }
-  var _expandedShelves = {};
+  /* ---------- My Library ---------- */
+  var _library = { books: [], shelves: [], continue_reading: [] };
+  var _libraryFilter = 'all';
+  var _librarySort = 'added';
+  var _libraryQuery = '';
+  var _opdsTokenMeta = null;
+  function libraryBook(id) {
+    var b = byId[id] || {};
+    var row = null;
+    (_library.books || []).forEach(function (x) { if (x.book_id === id) row = x; });
+    return { meta: b, row: row || {} };
+  }
+  function readerHref(bookId, progress) {
+    var b = byId[bookId] || {};
+    if (!b.file) return bookUrl(bookId);
+    var href = READER + '?file=' + encodeURIComponent(b.file) + '&title=' + encodeURIComponent(b.title || '');
+    if (progress && progress.cfi) href += '&cfi=' + encodeURIComponent(progress.cfi);
+    return href;
+  }
+  function progressBar(progress) {
+    if (!progress || !(progress.percent > 0)) return '';
+    var pct = Math.max(0, Math.min(100, Math.round(progress.percent)));
+    return '<div class="h-2 rounded-full bg-neutral-200 dark:bg-neutral-700 mt-2 overflow-hidden"><div class="h-full accent-bg rounded-full" style="width:' + pct + '%"></div></div>' +
+      '<p class="text-xs font-bold text-neutral-400 mt-1">' + window.__obDigits(pct) + T('% পড়া হয়েছে', '% read') + (progress.chapter ? ' · ' + esc(progress.chapter) : '') + '</p>';
+  }
   function loadShelves() {
-    API.api('/api/shelves').then(function (d) {
-      var shelves = d.shelves || [];
-      if (!shelves.length) { $('shelf-list').innerHTML = '<p class="text-neutral-500 dark:text-neutral-400">' + T('কোনো তাক নেই।', 'No shelves yet.') + '</p>'; return; }
-      $('shelf-list').innerHTML = shelves.map(function (sh) {
-        var books = sh.books || [];
-        var first = (books.length && byId[books[0].book_id]) ? byId[books[0].book_id] : null;
-        var cover = (first && first.cover)
-          ? '<img src="' + esc(first.cover) + '" alt="" class="w-12 h-[72px] object-cover rounded-md shadow shrink-0">'
-          : '<span class="w-12 h-[72px] rounded-md bg-neutral-100 dark:bg-neutral-700 flex items-center justify-center shrink-0"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg></span>';
-        var open = !!_expandedShelves[sh.id];
-        var rows = books.map(function (bk) {
-          return '<div class="flex justify-between items-center gap-2 border-b border-neutral-100 dark:border-neutral-700 py-2">' +
-            '<a class="font-bold hover:underline" href="' + bookUrl(bk.book_id) + '">' + esc(bk.title) + '</a>' +
-            '<button class="text-red-600 dark:text-red-400 text-sm font-bold" data-shelf="' + esc(sh.id) + '" data-book="' + esc(bk.book_id) + '" onclick="OBDashRemove(this)"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-x"/></svg></button></div>';
-        }).join('') || '<p class="text-sm text-neutral-500 dark:text-neutral-400 py-2">' + T('এই তাকে এখনো কোনো বই নেই।', 'No books on this shelf yet.') + '</p>';
-        return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl shadow-sm overflow-hidden">' +
-          '<button type="button" class="w-full text-left p-3.5 flex items-center gap-3" data-shelf-toggle="' + esc(sh.id) + '">' + cover +
-          '<span class="flex-1 min-w-0"><span class="block font-semibold text-[15px] truncate">' + esc(sh.name) + '</span>' +
-          '<span class="block text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">' + window.__obDigits(books.length) + ' ' + T('টি বই', 'books') + '</span></span>' +
-          '<svg class="ob-ic ob-ic-sm shelf-chev shrink-0" style="' + (open ? 'transform:rotate(180deg)' : '') + '" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg></button>' +
-          '<div class="px-4 pb-3 border-t border-neutral-100 dark:border-neutral-700 ' + (open ? '' : 'hidden') + '" data-shelf-books="' + esc(sh.id) + '">' + rows +
-          '<button class="text-red-600 dark:text-red-400 text-sm font-bold mt-2" data-shelf-del="' + esc(sh.id) + '" onclick="OBDashDeleteShelf(this)">' + T('তাক মুছুন', 'Delete shelf') + '</button></div></div>';
-      }).join('');
-      $('shelf-list').querySelectorAll('[data-shelf-toggle]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-shelf-toggle');
-          _expandedShelves[id] = !_expandedShelves[id];
-          var body = $('shelf-list').querySelector('[data-shelf-books="' + id + '"]');
-          if (body) body.classList.toggle('hidden', !_expandedShelves[id]);
-          var chev = btn.querySelector('.shelf-chev');
-          if (chev) chev.style.transform = _expandedShelves[id] ? 'rotate(180deg)' : '';
-        });
+    API.getLibrary().then(function (d) {
+      _library = d || { books: [], shelves: [], continue_reading: [] };
+      renderLibrary();
+      renderShelfManager();
+      loadOpdsTokenStatus();
+    }).catch(function (e) { showErr($('shelf-err'), e.message); });
+  }
+  function renderLibraryFilters() {
+    var wrap = $('library-filters');
+    if (!wrap) return;
+    var chips = [{ id: 'all', name: T('সব বই', 'All books'), n: (_library.books || []).length }]
+      .concat((_library.shelves || []).map(function (sh) { return { id: sh.id, name: sh.name, n: sh.book_count || 0 }; }));
+    wrap.innerHTML = chips.map(function (c) {
+      var on = _libraryFilter === c.id;
+      return '<button type="button" data-library-filter="' + esc(c.id) + '" class="rounded-lg px-3.5 py-1.5 font-bold text-xs sm:text-sm border ' + (on ? 'accent-bg text-white border-transparent' : 'bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700') + '">' + esc(c.name) + ' (' + window.__obDigits(c.n) + ')</button>';
+    }).join('');
+    wrap.querySelectorAll('[data-library-filter]').forEach(function (btn) {
+      btn.onclick = function () { _libraryFilter = btn.getAttribute('data-library-filter'); renderLibrary(); };
+    });
+  }
+  function renderLibraryContinue() {
+    var wrap = $('library-continue-wrap'), list = $('library-continue');
+    if (!wrap || !list) return;
+    var items = _library.continue_reading || [];
+    show(wrap, items.length > 0);
+    list.innerHTML = items.map(function (p) {
+      var b = byId[p.book_id] || {};
+      var cover = b.cover ? '<img src="' + esc(b.cover) + '" alt="" class="w-12 h-[72px] object-cover rounded-md shadow shrink-0">' : '<span class="w-12 h-[72px] rounded-md bg-neutral-100 dark:bg-neutral-700 flex items-center justify-center shrink-0"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg></span>';
+      return '<div class="shrink-0 w-[270px] bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-3 flex gap-3 shadow-sm">' + cover +
+        '<div class="flex-1 min-w-0"><a href="' + bookUrl(p.book_id) + '" class="font-semibold leading-snug line-clamp-2 hover:underline">' + esc(b.id ? bookTitle(b) : (p.title || p.book_id)) + '</a>' +
+        progressBar(p) +
+        '<a href="' + readerHref(p.book_id, p) + '" class="inline-flex items-center gap-1 mt-2 accent-bg text-white font-bold rounded-[10px] px-3 py-1.5 text-xs"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-book-open"/></svg>' + T('পড়া চালিয়ে যান', 'Continue') + '</a></div></div>';
+    }).join('');
+  }
+  function renderLibrary() {
+    renderLibraryFilters();
+    renderLibraryContinue();
+    var count = $('library-count');
+    if (count) count.textContent = window.__obDigits((_library.books || []).length) + ' ' + T('টি বই', 'books');
+    var grid = $('library-grid');
+    if (!grid) return;
+    var books = (_library.books || []).slice();
+    if (_libraryFilter !== 'all') books = books.filter(function (b) { return (b.shelf_ids || []).indexOf(_libraryFilter) >= 0; });
+    if (_libraryQuery) {
+      var q = _libraryQuery.toLowerCase();
+      books = books.filter(function (b) {
+        var m = byId[b.book_id] || {};
+        return ((b.title || '') + ' ' + (m.title_en || '') + ' ' + (b.writer || '') + ' ' + (b.category || '')).toLowerCase().indexOf(q) >= 0;
       });
+    }
+    books.sort(function (a, b) {
+      if (_librarySort === 'title') return String(a.title || '').localeCompare(String(b.title || ''));
+      if (_librarySort === 'progress') return ((b.progress && b.progress.percent) || 0) - ((a.progress && a.progress.percent) || 0);
+      return (b.added_at || 0) - (a.added_at || 0);
+    });
+    if (!books.length) {
+      grid.innerHTML = '<div class="col-span-full border border-dashed border-neutral-300 dark:border-neutral-600 rounded-2xl p-5 text-sm text-neutral-500 dark:text-neutral-400">' +
+        T('এখানে এখনো কোনো বই নেই। যেকোনো বইয়ের কার্ড বা পৃষ্ঠা থেকে “লাইব্রেরিতে রাখুন” চাপলেই বইটি এখানে আসবে।', 'No books here yet. Tap “Save to My Library” on any book card or book page and it will appear here.') +
+        ' <a class="accent-text font-bold hover:underline" href="{{ "/browse/" | relative_url }}">' + T('বই খুঁজুন →', 'Browse books →') + '</a></div>';
+      return;
+    }
+    var shelfName = {};
+    (_library.shelves || []).forEach(function (sh) { shelfName[sh.id] = sh.name; });
+    grid.innerHTML = books.map(function (row) {
+      var b = byId[row.book_id] || {};
+      var cover = b.cover ? '<img src="' + esc(b.cover) + '" alt="" class="w-full h-full object-cover">' : '<span class="w-full h-full flex items-center justify-center"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book"/></svg></span>';
+      var chips = (row.shelf_ids || []).map(function (id) { return '<span class="text-[11px] font-bold rounded-full px-2 py-0.5 accent-soft-bg accent-text">' + esc(shelfName[id] || '') + '</span>'; }).join(' ');
+      var shelfChecks = (_library.shelves || []).map(function (sh) {
+        var on = (row.shelf_ids || []).indexOf(sh.id) >= 0;
+        return '<label class="flex items-center gap-2 py-1.5 text-sm font-bold"><input type="checkbox" class="ob-check" data-library-shelf="' + esc(sh.id) + '" data-library-book="' + esc(row.book_id) + '"' + (on ? ' checked' : '') + '> ' + esc(sh.name) + '</label>';
+      }).join('') || '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('কোনো তাক নেই — নিচে তৈরি করুন।', 'No shelves yet — create one below.') + '</p>';
+      return '<article class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl overflow-hidden shadow-sm flex flex-col">' +
+        '<a href="' + bookUrl(row.book_id) + '" class="block"><div class="relative aspect-[2/3] bg-neutral-100 dark:bg-neutral-700">' + cover + '</div></a>' +
+        '<div class="p-3 flex flex-col flex-1">' +
+        '<a href="' + bookUrl(row.book_id) + '" class="font-semibold leading-snug line-clamp-2 hover:underline">' + esc(b.id ? bookTitle(b) : row.title) + '</a>' +
+        '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">' + esc(row.writer || b.author || '') + '</p>' +
+        progressBar(row.progress) +
+        (chips ? '<p class="flex flex-wrap gap-1 mt-2">' + chips + '</p>' : '') +
+        '<div class="flex flex-wrap gap-1.5 mt-3">' +
+        '<a href="' + readerHref(row.book_id, row.progress) + '" class="accent-bg text-white font-bold rounded-[10px] px-3 py-2 text-xs">' + T(row.progress && row.progress.percent > 0 ? 'পড়া চালিয়ে যান' : 'পড়ুন', row.progress && row.progress.percent > 0 ? 'Continue' : 'Read') + '</a>' +
+        '<button type="button" class="font-bold rounded-[10px] px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-600" data-library-shelves-toggle="' + esc(row.book_id) + '">' + T('তাক', 'Shelves') + '</button>' +
+        '<button type="button" class="font-bold rounded-[10px] px-3 py-2 text-xs text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60" data-library-remove="' + esc(row.book_id) + '">' + T('সরান', 'Remove') + '</button>' +
+        '</div>' +
+        '<div class="hidden mt-2 border-t border-neutral-100 dark:border-neutral-700 pt-1" data-library-shelf-box="' + esc(row.book_id) + '">' + shelfChecks + '</div>' +
+        '</div></article>';
+    }).join('');
+    grid.querySelectorAll('[data-library-shelves-toggle]').forEach(function (btn) {
+      btn.onclick = function () {
+        var box = grid.querySelector('[data-library-shelf-box="' + btn.getAttribute('data-library-shelves-toggle') + '"]');
+        if (box) box.classList.toggle('hidden');
+      };
+    });
+    grid.querySelectorAll('[data-library-remove]').forEach(function (btn) {
+      btn.onclick = function () {
+        var id = btn.getAttribute('data-library-remove');
+        if (!confirm(T('বইটি আপনার লাইব্রেরি থেকে সরিয়ে ফেলা হবে। পড়ার অগ্রগতি থেকে যাবে।', 'This book will be removed from your library. Reading progress stays.'))) return;
+        btn.disabled = true;
+        API.removeFromLibrary(id).then(function () { loadShelves(); }).catch(function (e) { btn.disabled = false; showErr($('shelf-err'), e.message); });
+      };
+    });
+    grid.querySelectorAll('[data-library-shelf]').forEach(function (box) {
+      box.onchange = function () {
+        var shelfId = box.getAttribute('data-library-shelf'), bookId = box.getAttribute('data-library-book');
+        box.disabled = true;
+        var call = box.checked
+          ? API.api('/api/shelves/' + encodeURIComponent(shelfId) + '/books', { method: 'POST', body: { book_id: bookId } })
+          : API.api('/api/shelves/' + encodeURIComponent(shelfId) + '/books/' + encodeURIComponent(bookId), { method: 'DELETE' });
+        call.then(function () { loadShelves(); }).catch(function (e) { box.checked = !box.checked; box.disabled = false; showErr($('shelf-err'), e.message); });
+      };
+    });
+  }
+  function renderShelfManager() {
+    var list = $('shelf-list');
+    if (!list) return;
+    var shelves = _library.shelves || [];
+    if (!shelves.length) { list.innerHTML = '<p class="text-neutral-500 dark:text-neutral-400">' + T('কোনো তাক নেই।', 'No shelves yet.') + '</p>'; return; }
+    var token = storedOpdsToken();
+    list.innerHTML = shelves.map(function (sh) {
+      return '<div class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl shadow-sm p-4">' +
+        '<div class="flex items-start justify-between gap-3"><div class="min-w-0"><p class="font-semibold truncate">' + esc(sh.name) + '</p>' +
+        '<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">' + window.__obDigits(sh.book_count || 0) + ' ' + T('টি বই', 'books') + '</p></div>' +
+        '<button type="button" class="text-sm font-bold accent-text" data-shelf-filter-jump="' + esc(sh.id) + '">' + T('দেখুন', 'View') + '</button></div>' +
+        '<form class="hidden mt-3 flex gap-1.5" data-shelf-rename-form="' + esc(sh.id) + '"><input type="text" maxlength="40" value="' + esc(sh.name) + '" class="flex-1 min-w-0 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-lg px-3 py-2 text-sm"><button class="accent-bg text-white font-bold rounded-lg px-3 py-2 text-sm">' + T('সংরক্ষণ', 'Save') + '</button></form>' +
+        '<div class="flex flex-wrap gap-2 mt-3">' +
+        '<button type="button" class="font-bold rounded-[10px] px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-600" data-shelf-rename="' + esc(sh.id) + '">' + T('নাম বদলান', 'Rename') + '</button>' +
+        (token ? '<button type="button" class="font-bold rounded-[10px] px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-600" data-shelf-opds-copy="' + esc(sh.id) + '">' + T('OPDS লিংক কপি', 'Copy OPDS link') + '</button>' : '') +
+        '<button type="button" class="font-bold rounded-[10px] px-3 py-2 text-xs text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/60" data-shelf-del="' + esc(sh.id) + '">' + T('তাক মুছুন', 'Delete shelf') + '</button>' +
+        '</div></div>';
+    }).join('');
+    list.querySelectorAll('[data-shelf-filter-jump]').forEach(function (btn) {
+      btn.onclick = function () { _libraryFilter = btn.getAttribute('data-shelf-filter-jump'); renderLibrary(); $('library-grid').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    });
+    list.querySelectorAll('[data-shelf-rename]').forEach(function (btn) {
+      btn.onclick = function () {
+        var form = list.querySelector('[data-shelf-rename-form="' + btn.getAttribute('data-shelf-rename') + '"]');
+        if (form) { form.classList.toggle('hidden'); form.classList.toggle('flex'); var input = form.querySelector('input'); if (input) input.focus(); }
+      };
+    });
+    list.querySelectorAll('[data-shelf-rename-form]').forEach(function (form) {
+      form.onsubmit = function (ev) {
+        ev.preventDefault();
+        var id = form.getAttribute('data-shelf-rename-form');
+        var name = form.querySelector('input').value.trim();
+        if (!name) return;
+        API.renameShelf(id, name).then(function () { loadShelves(); }).catch(function (e) { showErr($('shelf-err'), e.message); });
+      };
+    });
+    list.querySelectorAll('[data-shelf-del]').forEach(function (btn) {
+      btn.onclick = function () {
+        if (!confirm(T('এই তাকটি মুছে যাবে। বইগুলো আপনার লাইব্রেরিতে থেকে যাবে।', 'This shelf will be deleted. Its books stay in your library.'))) return;
+        API.api('/api/shelves/' + encodeURIComponent(btn.getAttribute('data-shelf-del')), { method: 'DELETE' })
+          .then(function () { if (_libraryFilter === btn.getAttribute('data-shelf-del')) _libraryFilter = 'all'; loadShelves(); })
+          .catch(function (e) { showErr($('shelf-err'), e.message); });
+      };
+    });
+    list.querySelectorAll('[data-shelf-opds-copy]').forEach(function (btn) {
+      btn.onclick = function () { copyText(API.shelfOpdsUrl(btn.getAttribute('data-shelf-opds-copy'), storedOpdsToken()), btn); };
+    });
+  }
+  function storedOpdsToken() {
+    try { return localStorage.getItem('ob_opds_token') || ''; } catch (e) { return ''; }
+  }
+  function copyText(text, btn) {
+    function done(ok) {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = ok ? T('কপি হয়েছে', 'Copied') : T('কপি হয়নি', 'Copy failed');
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  }
+  function renderOpdsLinks() {
+    var wrap = $('opds-links'), status = $('opds-status'), revoke = $('opds-revoke'), create = $('opds-create');
+    if (!wrap || !status) return;
+    var token = storedOpdsToken();
+    if (_opdsTokenMeta) {
+      status.textContent = T('সক্রিয় লিংক: ', 'Active link: ') + (_opdsTokenMeta.prefix || '') + '… · ' + T('তৈরি: ', 'Created: ') + fmtDate(_opdsTokenMeta.created_at);
+      if (revoke) revoke.classList.remove('hidden');
+      if (create) create.textContent = T('নতুন লিংক তৈরি করুন (পুরনো বাতিল হবে)', 'Create new link (old one stops working)');
+    } else {
+      status.textContent = T('এখনো কোনো OPDS লিংক তৈরি হয়নি।', 'No OPDS link created yet.');
+      if (revoke) revoke.classList.add('hidden');
+      if (create) create.textContent = T('OPDS লিংক তৈরি করুন', 'Create OPDS link');
+    }
+    if (_opdsTokenMeta && !token) {
+      wrap.innerHTML = '<p class="text-sm text-neutral-500 dark:text-neutral-400">' + T('লিংকটি অন্য ডিভাইসে তৈরি হয়েছিল। এই ডিভাইসে লিংক পেতে নতুন লিংক তৈরি করুন — পুরনোটি বাতিল হয়ে যাবে।', 'The link was created on another device. Create a new link here to get it on this device — the old one will stop working.') + '</p>';
+      return;
+    }
+    if (!token) { wrap.innerHTML = ''; return; }
+    var urls = API.opdsUrls(token);
+    function row(label, url, openHref) {
+      return '<div class="flex flex-col sm:flex-row sm:items-center gap-1.5 border border-neutral-200 dark:border-neutral-700 rounded-xl px-3 py-2.5">' +
+        '<span class="font-bold text-sm sm:w-40 shrink-0">' + esc(label) + '</span>' +
+        '<code class="flex-1 min-w-0 truncate text-xs text-neutral-500 dark:text-neutral-400">' + esc(url) + '</code>' +
+        '<span class="flex gap-1.5 shrink-0"><button type="button" class="font-bold rounded-lg px-3 py-1.5 text-xs border border-neutral-300 dark:border-neutral-600" data-opds-copy="' + esc(url) + '">' + T('কপি', 'Copy') + '</button>' +
+        (openHref ? '<a href="' + esc(openHref) + '" target="_blank" rel="noopener" class="font-bold rounded-lg px-3 py-1.5 text-xs accent-bg text-white">' + T('Our Reader-এ খুলুন', 'Open in Our Reader') + '</a>' : '') + '</span></div>';
+    }
+    wrap.innerHTML = row(T('আমার লাইব্রেরি', 'My Library'), urls.library_url, 'https://our-reader.vercel.app/opds?url=' + encodeURIComponent(urls.library_url)) +
+      row(T('সব তাক', 'All shelves'), urls.shelves_url, null);
+    wrap.querySelectorAll('[data-opds-copy]').forEach(function (btn) {
+      btn.onclick = function () { copyText(btn.getAttribute('data-opds-copy'), btn); };
+    });
+  }
+  function loadOpdsTokenStatus() {
+    if (!user) return;
+    API.getOpdsToken().then(function (d) {
+      _opdsTokenMeta = d.token || null;
+      renderOpdsLinks();
+      renderShelfManager();
     }).catch(function () {});
+  }
+  function bindLibraryControls() {
+    var search = $('library-search'), sort = $('library-sort'), create = $('opds-create'), revoke = $('opds-revoke');
+    if (search) search.addEventListener('input', function () { _libraryQuery = search.value.trim(); renderLibrary(); });
+    if (sort) sort.addEventListener('change', function () { _librarySort = sort.value; renderLibrary(); });
+    if (create) create.onclick = function () {
+      if (_opdsTokenMeta && !confirm(T('নতুন লিংক তৈরি হলে পুরনো লিংক আর কাজ করবে না। এগিয়ে যাবেন?', 'Creating a new link will stop the old link from working. Continue?'))) return;
+      showErr($('opds-err'), '');
+      API.createOpdsToken().then(function (d) {
+        try { localStorage.setItem('ob_opds_token', d.token); } catch (e) {}
+        _opdsTokenMeta = { prefix: String(d.token).slice(0, 14), created_at: d.created_at, last_used_at: null };
+        renderOpdsLinks();
+        renderShelfManager();
+      }).catch(function (e) { showErr($('opds-err'), e.message); });
+    };
+    if (revoke) revoke.onclick = function () {
+      if (!confirm(T('OPDS লিংকটি বাতিল হয়ে যাবে। KOReader/Our Reader-এ যোগ করা লিংক আর কাজ করবে না।', 'The OPDS link will be revoked. Links added to KOReader/Our Reader will stop working.'))) return;
+      API.deleteOpdsToken().then(function () {
+        try { localStorage.removeItem('ob_opds_token'); } catch (e) {}
+        _opdsTokenMeta = null;
+        renderOpdsLinks();
+        renderShelfManager();
+      }).catch(function (e) { showErr($('opds-err'), e.message); });
+    };
   }
   window.OBDashRemove = function (btn) {
     var shelfId = btn.getAttribute('data-shelf'), bookId = btn.getAttribute('data-book');
