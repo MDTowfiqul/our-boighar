@@ -303,13 +303,13 @@ layout: null
 
   function saveProgress(){
     if(!cur.cfi) return;
-    progress[storeKey] = { t:title, f:storeKey, cfi:cur.cfi, chapter:cur.chapter, pct:cur.pct, ts:Date.now() };
+    progress[storeKey] = { t:title, f:storeKey, cfi:cur.cfi, href:cur.href, chapter:cur.chapter, pct:cur.pct, ts:Date.now() };
     var keys = Object.keys(progress).sort(function(a,b){ return (progress[b].ts||0) - (progress[a].ts||0); });
     keys.slice(30).forEach(function(k){ delete progress[k]; });
     lsSet(PROGKEY, progress);
     /* Phase 4: sync progress to the account when signed in (debounced, EPUBs only) */
     if (window.OBApi && lendLoanId) OBApi.lendProgress(lendLoanId, cur.pct || 0, cur.cfi);
-    else if (window.OBApi && /\.epub$/i.test(srcUrl)) OBApi.syncProgress(storeKey, cur.pct || 0, cur.cfi);
+    else if (window.OBApi && /\.epub$/i.test(srcUrl)) OBApi.syncProgress(storeKey, cur.pct || 0, cur.cfi, cur.chapter, cur.href);
   }
 
   /* ---------- epub.js ---------- */
@@ -591,11 +591,37 @@ layout: null
   document.getElementById('fs-minus').onclick = function(){ if(S.size > 13){ S.size -= 1; saveSettings(); applyLook(); } };
   document.getElementById('fs-plus').onclick = function(){ if(S.size < 30){ S.size += 1; saveSettings(); applyLook(); } };
 
-  /* start: resume where the reader left off */
+  /* start: resume where the reader left off. Signed-in readers resume
+     from the account position when it is newer than this device's, so
+     reading continues across devices. */
   var saved = progress[storeKey];
   var jumpCfi = q.get('cfi');
-  buildRendition(jumpCfi || (saved && saved.cfi ? saved.cfi : null));
-  if(!jumpCfi && saved && saved.cfi) setTimeout(function(){ toast('আগের জায়গা থেকে শুরু হচ্ছে'); }, 600);
+  function startReading(startCfi, resumed){
+    buildRendition(startCfi || null);
+    if(resumed) setTimeout(function(){ toast('আগের জায়গা থেকে শুরু হচ্ছে'); }, 600);
+  }
+  if (jumpCfi) {
+    startReading(jumpCfi, false);
+  } else if (window.OBApi && !lendLoanId && /\.epub$/i.test(srcUrl)) {
+    var localCfi = saved && saved.cfi ? saved.cfi : null;
+    var localTs = saved && saved.ts ? saved.ts : 0;
+    var serverPromise = OBApi.getMe().then(function(u){
+      if (!u) return null;
+      return OBApi.getProgress(OBApi.bookIdFromFile(storeKey)).then(function(d){ return d && d.progress; });
+    }).catch(function(){ return null; });
+    var timeoutPromise = new Promise(function(resolve){ setTimeout(function(){ resolve(null); }, 2500); });
+    Promise.race([serverPromise, timeoutPromise]).then(function(sp){
+      if (sp && sp.cfi && (sp.updated_at || 0) > localTs) {
+        progress[storeKey] = { t:title, f:storeKey, cfi:sp.cfi, href:sp.href || null, chapter:sp.chapter || '', pct:Math.round(sp.percent || 0), ts:sp.updated_at || Date.now() };
+        lsSet(PROGKEY, progress);
+        startReading(sp.cfi, true);
+      } else {
+        startReading(localCfi, !!localCfi);
+      }
+    }).catch(function(){ startReading(localCfi, !!localCfi); });
+  } else {
+    startReading(saved && saved.cfi ? saved.cfi : null, !!(saved && saved.cfi));
+  }
   renderBookmarks();
   renderNotes();
   keepAwake();

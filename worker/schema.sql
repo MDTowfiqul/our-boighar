@@ -235,3 +235,35 @@ CREATE TABLE IF NOT EXISTS lend_awards (
   created_at INTEGER NOT NULL,
   PRIMARY KEY (user_id, reason, ref_id)
 );
+
+-- My Library (cloud library). Migration: worker/migrations/2026-12-21-my-library.sql.
+-- The Worker also creates these lazily on first use.
+CREATE TABLE IF NOT EXISTS user_library (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_id TEXT NOT NULL REFERENCES books(id),
+  added_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, book_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_library_user_added ON user_library(user_id, added_at DESC);
+CREATE INDEX IF NOT EXISTS idx_user_library_book ON user_library(book_id);
+
+CREATE TABLE IF NOT EXISTS reading_progress (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_id TEXT NOT NULL REFERENCES books(id),
+  cfi TEXT,
+  href TEXT,
+  chapter TEXT,
+  percent REAL NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, book_id)
+);
+CREATE INDEX IF NOT EXISTS idx_reading_progress_user_updated ON reading_progress(user_id, updated_at DESC);
+
+CREATE TABLE IF NOT EXISTS opds_tokens (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL UNIQUE,
+  token_prefix TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_used_at INTEGER
+);

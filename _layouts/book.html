@@ -64,7 +64,10 @@ layout: default
           <a href="{{ page.gumroad }}" target="_blank" rel="noopener" class="accent-bg col-span-2 flex items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-cart"/></svg> Gumroad থেকে নিন{% if page.price %} · {{ page.price }}{% endif %}</a>
           {% endif %}
           <div class="relative {% unless page.file %}col-span-2 {% endunless %}">
-            <button id="bm-btn" type="button" class="w-full ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg> <span>তাকে রাখুন</span> <svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg></button>
+            <div class="flex gap-1.5">
+              <button id="bm-btn" type="button" class="flex-1 ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600" aria-pressed="false"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg> <span>লাইব্রেরিতে রাখুন</span></button>
+              <button id="bm-shelves-btn" type="button" class="ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600 px-3" aria-haspopup="true" aria-expanded="false" title="Shelves / তাক"><svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg></button>
+            </div>
             <div id="bm-menu" class="hidden absolute z-20 inset-x-0 top-full mt-1 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-600 rounded-xl shadow-lg overflow-hidden"></div>
           </div>
           <button id="share-btn" type="button" class="col-span-2 ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-upload"/></svg> <span data-bn="শেয়ার" data-en="Share">শেয়ার</span></button>
@@ -79,7 +82,7 @@ layout: default
             <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-2.5" data-bn="ধার নেওয়া ঐচ্ছিক — পড়া ও ডাউনলোড সবসময় ফ্রি থাকবে। সাইন ইন থাকলে ধার সব ডিভাইসে সিঙ্ক হবে; না থাকলে এই ডিভাইসেই থাকবে।" data-en="Borrowing is optional — reading and downloads always stay free. Signed-in loans sync across devices; guest loans stay on this device.">ধার নেওয়া ঐচ্ছিক — পড়া ও ডাউনলোড সবসময় ফ্রি থাকবে। সাইন ইন থাকলে ধার সব ডিভাইসে সিঙ্ক হবে; না থাকলে এই ডিভাইসেই থাকবে।</p>
           </div>
           {% endif %}
-          <p id="ob-server-shelf-login" class="col-span-2 hidden text-[13px] text-neutral-500 dark:text-neutral-400 text-center"><a class="accent-text font-bold hover:underline" href="{{ '/shelf/' | relative_url }}" data-bn="সাইন ইন করুন" data-en="Sign in">সাইন ইন করুন</a> <span data-bn="— বইটি আপনার অ্যাকাউন্টের তাকে সংরক্ষণ করতে।" data-en="to save this book to your account shelves.">— বইটি আপনার অ্যাকাউন্টের তাকে সংরক্ষণ করতে।</span></p>
+          <p id="ob-server-shelf-login" class="col-span-2 hidden text-[13px] text-neutral-500 dark:text-neutral-400 text-center"><a class="accent-text font-bold hover:underline" href="{{ '/shelf/' | relative_url }}" data-bn="সাইন ইন করুন" data-en="Sign in">সাইন ইন করুন</a> <span data-bn="— বইটি আপনার ক্লাউড লাইব্রেরিতে সংরক্ষণ করতে।" data-en="to save this book to your cloud library.">— বইটি আপনার ক্লাউড লাইব্রেরিতে সংরক্ষণ করতে।</span></p>
         </div>
       </div>
     </div>
@@ -242,109 +245,152 @@ layout: default
   function set(l){ try{ localStorage.setItem(KEY, JSON.stringify(l)); }catch(e){} }
   function en(){ return localStorage.getItem('ob-lang') === 'en'; }
   var btn = document.getElementById('bm-btn');
+  var shelvesBtn = document.getElementById('bm-shelves-btn');
   var menu = document.getElementById('bm-menu');
-  /* serverShelfId: the account shelf (if any) that already holds this book —
-     found from GET /api/shelves, whose shelves carry their books arrays. */
-  var serverShelfId = null;
-  var firstShelfId = null;
+  /* My Library state: savedLibrary is the one-tap save state; shelfIds is
+     the set of account shelves holding this book. Signed-out saves use the
+     device bookmark list only. */
+  var savedLibrary = false;
+  var shelfIds = {};
   var myShelves = [];
   var meUser = null;
+  var libraryBusy = false;
   function savedLocal(){ return get().indexOf(BID) >= 0; }
-  function isSaved(){ return savedLocal() || !!serverShelfId; }
-  function paint(){ var on = isSaved(); btn.innerHTML = '<svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span>' + (on ? (en() ? 'On Shelf' : 'তাকে আছে') : (en() ? 'Add to Shelf' : 'তাকে রাখুন')) + '</span> <svg class="ob-ic ob-ic-sm" aria-hidden="true"><use href="#ob-ic-chevron-down"/></svg>'; btn.classList.toggle('ring-2', on); }
-  function closeMenu(){ if (menu) menu.classList.add('hidden'); }
+  function isSaved(){ return meUser ? savedLibrary : savedLocal(); }
+  function setLocalSaved(on){
+    var l = get(), i = l.indexOf(BID);
+    if (on && i < 0) l.push(BID);
+    if (!on && i >= 0) l.splice(i, 1);
+    set(l);
+  }
+  function paint(){
+    var on = isSaved();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = '<svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-bookmark"/></svg><span>' + (on ? (en() ? 'In My Library' : 'লাইব্রেরিতে আছে') : (en() ? 'Save to My Library' : 'লাইব্রেরিতে রাখুন')) + '</span>';
+    btn.classList.toggle('ring-2', on);
+  }
+  function closeMenu(){
+    if (menu) menu.classList.add('hidden');
+    if (shelvesBtn) shelvesBtn.setAttribute('aria-expanded', 'false');
+  }
+  function escHtml(x){ return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function renderMenu(){
     if (!menu) return;
-    if (!meUser) { menu.innerHTML = ''; return; }
-    if (!myShelves.length) {
-      menu.innerHTML = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400">' + (en() ? 'No shelves yet — create one from your profile.' : 'এখনো কোনো তাক নেই — প্রোফাইল থেকে তৈরি করুন।') + '</p>';
+    if (!meUser) {
+      menu.innerHTML = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400">' + (en() ? 'Sign in to use shelves. This device save still works.' : 'তাক ব্যবহার করতে সাইন ইন করুন। এই ডিভাইসে সংরক্ষণ তবু চলবে।') + '</p>';
       return;
     }
-    menu.innerHTML = myShelves.map(function(s){
-      var on = s.id === serverShelfId;
-      return '<button type="button" data-shelf-pick="' + s.id + '" class="w-full text-left px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-700 border-b border-neutral-100 dark:border-neutral-700 last:border-b-0 flex items-center justify-between gap-2">' +
-        '<span class="font-bold text-[15px]">' + s.name.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>' +
-        (on ? '<span class="accent-text font-bold text-sm">' + (en() ? 'Saved ✓' : 'রাখা আছে ✓') + '</span>' : '') + '</button>';
+    var rows = myShelves.map(function(s){
+      var on = !!shelfIds[s.id];
+      return '<button type="button" data-shelf-toggle="' + escHtml(s.id) + '" class="w-full text-left px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-700 border-b border-neutral-100 dark:border-neutral-700 flex items-center justify-between gap-2">' +
+        '<span class="font-bold text-[15px]">' + escHtml(s.name) + '</span>' +
+        '<span class="' + (on ? 'accent-text font-bold text-sm' : 'text-neutral-400 text-sm') + '">' + (on ? (en() ? 'Added ✓' : 'রাখা আছে ✓') : (en() ? 'Add' : 'রাখুন')) + '</span></button>';
     }).join('');
-    Array.prototype.forEach.call(menu.querySelectorAll('[data-shelf-pick]'), function(el){
-      el.onclick = function(){ saveToShelf(el.getAttribute('data-shelf-pick')); };
+    if (!rows) rows = '<p class="px-4 py-3 text-sm text-neutral-500 dark:text-neutral-400 border-b border-neutral-100 dark:border-neutral-700">' + (en() ? 'No shelves yet.' : 'এখনো কোনো তাক নেই।') + '</p>';
+    menu.innerHTML = '<p class="px-4 pt-3 pb-1 text-xs font-bold text-neutral-500 dark:text-neutral-400">' + (en() ? 'Add to shelves' : 'তাকে রাখুন') + '</p>' + rows +
+      '<form id="bm-new-shelf" class="flex gap-1.5 p-2.5">' +
+      '<input id="bm-new-shelf-name" type="text" maxlength="40" class="flex-1 min-w-0 border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-900 rounded-lg px-3 py-2 text-sm" placeholder="' + (en() ? 'New shelf name' : 'নতুন তাকের নাম') + '">' +
+      '<button type="submit" class="accent-bg text-white font-bold rounded-lg px-3 py-2 text-sm">' + (en() ? 'Create' : 'তৈরি') + '</button></form>' +
+      '<a href="{{ '/shelf/' | relative_url }}?tab=shelves" class="block px-4 py-2.5 text-sm font-bold accent-text hover:underline border-t border-neutral-100 dark:border-neutral-700">' + (en() ? 'Open My Library →' : 'আমার লাইব্রেরি খুলুন →') + '</a>';
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-shelf-toggle]'), function(el){
+      el.onclick = function(){ toggleShelf(el.getAttribute('data-shelf-toggle')); };
+    });
+    var form = document.getElementById('bm-new-shelf');
+    if (form) form.onsubmit = function(ev){
+      ev.preventDefault();
+      var name = document.getElementById('bm-new-shelf-name').value.trim();
+      if (!name || libraryBusy) return;
+      libraryBusy = true;
+      OBApi.api('/api/shelves', { method: 'POST', body: { name: name } }).then(function(d){
+        myShelves.push({ id: d.shelf.id, name: d.shelf.name, books: [] });
+        libraryBusy = false;
+        toggleShelf(d.shelf.id);
+      }).catch(function(){ libraryBusy = false; });
+    };
+  }
+  function toggleShelf(sid){
+    if (!meUser || libraryBusy) return;
+    libraryBusy = true;
+    var wasOn = !!shelfIds[sid];
+    if (wasOn) delete shelfIds[sid]; else { shelfIds[sid] = true; savedLibrary = true; setLocalSaved(true); }
+    paint(); renderMenu();
+    var call = wasOn
+      ? OBApi.api('/api/shelves/' + encodeURIComponent(sid) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' })
+      : OBApi.api('/api/shelves/' + encodeURIComponent(sid) + '/books', { method: 'POST', body: { book_id: BID } });
+    call.then(function(){ libraryBusy = false; paint(); renderMenu(); }).catch(function(){
+      if (wasOn) shelfIds[sid] = true; else delete shelfIds[sid];
+      libraryBusy = false; paint(); renderMenu();
     });
   }
-  function saveToShelf(sid){
-    closeMenu();
-    if (sid === serverShelfId) {
-      /* tapping the shelf that already holds the book removes it */
-      var l = get(), i = l.indexOf(BID);
-      if (i >= 0) { l.splice(i, 1); set(l); }
-      var old = serverShelfId;
-      serverShelfId = null; paint();
-      if (meUser && old) {
-        OBApi.api('/api/shelves/' + encodeURIComponent(old) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' }).catch(function(){});
-      }
-      return;
-    }
-    var prev = serverShelfId;
-    var l2 = get();
-    if (l2.indexOf(BID) < 0) { l2.push(BID); set(l2); }
-    serverShelfId = sid; paint(); renderMenu();
-    if (!meUser) return;
-    function addTo(){
-      OBApi.api('/api/shelves/' + encodeURIComponent(sid) + '/books', { method: 'POST', body: { book_id: BID } })
-        .then(function(){ serverShelfId = sid; paint(); renderMenu(); })
-        .catch(function(e){ if (e && e.status === 409) { serverShelfId = sid; paint(); renderMenu(); } /* other errors: stays local-only */ });
-    }
-    if (prev) {
-      OBApi.api('/api/shelves/' + encodeURIComponent(prev) + '/books/' + encodeURIComponent(BID), { method: 'DELETE' })
-        .then(addTo).catch(addTo);
-    } else {
-      addTo();
-    }
-  }
-  btn.onclick = function(){
+  function toggleLibrary(){
+    if (libraryBusy) return;
     if (!meUser) {
-      /* signed out: local-only toggle, as before — no menu, no shelves */
-      var l = get(), i = l.indexOf(BID);
-      if (i >= 0) { l.splice(i, 1); set(l); }
-      else { l.push(BID); set(l); }
+      setLocalSaved(!savedLocal());
       paint();
       return;
     }
+    var next = !savedLibrary;
+    savedLibrary = next;
+    if (!next) shelfIds = {};
+    setLocalSaved(next);
+    paint(); renderMenu();
+    libraryBusy = true;
+    btn.disabled = true;
+    OBApi.toggleLibrary(BID).then(function(d){
+      savedLibrary = !!d.saved;
+      if (!savedLibrary) shelfIds = {};
+      setLocalSaved(savedLibrary);
+      libraryBusy = false; btn.disabled = false; paint(); renderMenu();
+    }).catch(function(){
+      savedLibrary = !next;
+      setLocalSaved(savedLibrary);
+      libraryBusy = false; btn.disabled = false; paint(); renderMenu();
+    });
+  }
+  btn.onclick = toggleLibrary;
+  if (shelvesBtn) shelvesBtn.onclick = function(){
     if (!menu) return;
     var opening = menu.classList.contains('hidden');
     if (opening) renderMenu();
     menu.classList.toggle('hidden', !opening);
+    shelvesBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
   };
   document.addEventListener('click', function(ev){
     if (!menu || menu.classList.contains('hidden')) return;
-    if (btn.contains(ev.target) || menu.contains(ev.target)) return;
+    if (btn.contains(ev.target) || (shelvesBtn && shelvesBtn.contains(ev.target)) || menu.contains(ev.target)) return;
     closeMenu();
   });
-  /* Escape closes the shelf dropdown too (like the reader's panels),
-     and returns focus to the shelf button. */
   document.addEventListener('keydown', function(ev){
     if (ev.key === 'Escape' && menu && !menu.classList.contains('hidden')) {
       closeMenu();
-      btn.focus();
+      if (shelvesBtn) shelvesBtn.focus();
     }
   });
   paint();
 
-  /* account shelves: learn the shelves + whether this book is already on
-     one, so the dropdown lists every shelf and marks the one holding it. */
+  /* account library: learn the saved state + shelves for this book. */
   (function(){
     var login = document.getElementById('ob-server-shelf-login');
     if (!login || !window.OBApi) return;
     OBApi.getMe().then(function(u){
       if (!u) { login.classList.remove('hidden'); return; }
       meUser = u;
-      OBApi.api('/api/shelves').then(function(d){
+      Promise.all([
+        OBApi.getLibraryState(BID).catch(function(){ return null; }),
+        OBApi.api('/api/shelves').catch(function(){ return { shelves: [] }; }),
+      ]).then(function(results){
+        var state = results[0], d = results[1];
+        if (state) {
+          savedLibrary = !!state.saved;
+          (state.shelf_ids || []).forEach(function(id){ shelfIds[id] = true; });
+          if (savedLibrary) setLocalSaved(true);
+        }
         myShelves = (d.shelves || []).map(function(s){ return { id: s.id, name: s.name, books: s.books || [] }; });
         myShelves.forEach(function(s){
-          if (!firstShelfId) firstShelfId = s.id;
-          s.books.forEach(function(b){ if (b.book_id === BID) serverShelfId = s.id; });
+          s.books.forEach(function(b){ if (b.book_id === BID) { shelfIds[s.id] = true; savedLibrary = true; } });
         });
         paint(); renderMenu();
-      }).catch(function(){});
+      });
     }).catch(function(){ login.classList.remove('hidden'); });
   })();
 
@@ -502,6 +548,31 @@ layout: default
       var pct = document.getElementById('continue-pct');
       pct.textContent = ' · ' + window.__obDigits(p.pct) + '%';
       pct.classList.remove('hidden');
+    }
+    function paintServerProgress(sp){
+      if (!sp || !(sp.percent > 0)) return;
+      var label = document.getElementById('read-btn-label');
+      if (label) {
+        label.setAttribute('data-bn', 'পড়া চালিয়ে যান');
+        label.setAttribute('data-en', 'Continue Reading');
+        label.textContent = en() ? 'Continue Reading' : 'পড়া চালিয়ে যান';
+      }
+      var pctEl = document.getElementById('continue-pct');
+      if (pctEl) {
+        pctEl.textContent = ' · ' + window.__obDigits(Math.round(sp.percent)) + '%';
+        pctEl.classList.remove('hidden');
+      }
+      if (sp.cfi) {
+        var u = new URL(btn.href, location.href);
+        u.searchParams.set('cfi', sp.cfi);
+        btn.href = u.toString();
+      }
+    }
+    if (window.OBApi) {
+      OBApi.getMe().then(function(u){
+        if (!u) return;
+        return OBApi.getProgress(BID).then(function(d){ paintServerProgress(d && d.progress); });
+      }).catch(function(){});
     }
   })();
 
