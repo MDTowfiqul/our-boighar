@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-21T05:38:00+06:00",
+      "time": "2026-12-22T05:38:00+06:00",
       "kind": "single",
-      "book_id": "fundamentals-of-eemaan",
-      "caption": "Fundamentals of Eemaan\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Shaykh Abdul-Azeez Bin Abdullah Bin Baaz\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/fundamentals-of-eemaan/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-fundamentals-of-eemaan.jpg"
+      "book_id": "mazhab-ki-o-keno",
+      "caption": "মাযহাব কি ও কেন?\n\nমাযহাব কি ও কেন? — মাযহাবের সংজ্ঞা, প্রয়োজনীয়তা ও তাকলীদ নিয়ে মুফতী তাকী উসমানী ও মাওলানা সাঈদ আহমদ পালনপুরীর আলোচনার সংকলন।\n\nলেখক: মাওলানা মুহাম্মাদ তাকী উসমানী · মাওলানা সাঈদ আহমদ পালনপুরী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/mazhab-ki-o-keno/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-mazhab-ki-o-keno.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-21T12:21:00+06:00",
+      "time": "2026-12-22T12:21:00+06:00",
       "kind": "single",
-      "book_id": "belief-and-islam",
-      "caption": "Belief and Islam\n\nইংরেজিতে লেখা এই বইটি আকীদা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Mawlânâ Diyâ’ Ad-dîn Khâlid Al-Baghdâdî\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/belief-and-islam/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-belief-and-islam.jpg"
+      "book_id": "sayeedi-rochonaboli-vol-2",
+      "caption": "মাওলানা সাঈদী রচনাবলী ২\n\nমাওলানা সাঈদী রচনাবলী ২ — মাওলানা দেলাওয়ার হোসাইন সাঈদীর রচনাসমগ্রের দ্বিতীয় খণ্ড; তাঁর নির্বাচিত বই ও লেখার সংকলন (গ্লোবাল পাবলিশিং নেটওয়ার্ক)।\n\nলেখক: মাওলানা দেলাওয়ার হোসাইন সাঈদী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sayeedi-rochonaboli-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sayeedi-rochonaboli-vol-2.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-21T16:08:00+06:00",
+      "time": "2026-12-22T16:08:00+06:00",
       "kind": "category",
-      "category": "Fiqh",
+      "category": "Dawah",
       "book_ids": [
-        "hajj-umrah-jirarot-guide",
-        "salater-gurutto-o-fozilot",
-        "sotkajer-adesh-o-osot-kaj-hote-nishedh"
+        "sayeedi-rochonaboli-vol-3",
+        "100-questions-answers",
+        "jishu-ki-sottiyi-krushbiddho-hoyechilen"
       ],
-      "caption": "ফিকহ — বইয়ের সংগ্রহ\n\nনামাজ, রোজা, যাকাত, হজ — দৈনন্দিন আমলের নিয়ম-কানুন জানতে ফিকহের বই দরকার। এই বিভাগের বইগুলো ফিকহের মাসআলাগুলো সহজ ভাষায় ব্যাখ্যা করে।\n\nআজকের তিনটি বই:\n\n১। হজ্জ, উমরা ও যিয়ারত গাইড — মুহাম্মদ শামসুল হক সিদ্দিক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/hajj-umrah-jirarot-guide/\n২। সালাতের গুরুত্ব ও ফযীলত — শাইখ আব্দুল্লাহ ইবন সা‘দ ইবন ইবরাহীম আল-ফালেহ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/salater-gurutto-o-fozilot/\n৩। সৎকাজের আদেশ ও অসৎ কাজ হতে নিষেধ — ইবন তাইমিয়া\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sotkajer-adesh-o-osot-kaj-hote-nishedh/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-hajj-umrah-jirarot-guide.jpg"
+      "caption": "দাওয়াহ — বইয়ের সংগ্রহ\n\nইসলামের সুন্দর কথা মানুষের কাছে পৌঁছে দেওয়াই দাওয়াহ। এই বিভাগের বইগুলো দাওয়াহ কীভাবে দিতে হয়, কী বলতে হয়, আর অমুসলিমদের প্রশ্নের উত্তর কীভাবে দিতে হয় — তা শেখায়।\n\nআজকের তিনটি বই:\n\n১। মাওলানা সাঈদী রচনাবলী ৩ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sayeedi-rochonaboli-vol-3/\n২। 100 Questions & Answers — Imran\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/100-questions-answers/\n৩। যিশু কি সত্যিই ক্রুশবিদ্ধ হয়েছিলেন — ড. জাকির নায়েক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jishu-ki-sottiyi-krushbiddho-hoyechilen/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sayeedi-rochonaboli-vol-3.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-21T17:44:00+06:00",
+      "time": "2026-12-22T17:44:00+06:00",
       "kind": "single",
-      "book_id": "ashabe-rasuler-jibonkotha-vol-1",
-      "caption": "আসহাবে রাসূলের জীবনকথা–১ম খণ্ড\n\nআসহাবে রাসূলের জীবনকথা (১ম খণ্ড) — ড. মুহাম্মদ আবদুল মাবুদের গবেষণালব্ধ সাহাবী-জীবনী সিরিজের প্রথম খণ্ড।\n\nলেখক: ড. মুহাম্মদ আবদুল মাবুদ\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ashabe-rasuler-jibonkotha-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ashabe-rasuler-jibonkotha-vol-1.jpg"
+      "book_id": "neeldariyar-name",
+      "caption": "নীলদরিয়ার নামে\n\nনীলদরিয়ার নামে — মুহাম্মাদ যাইনুল আবিদীনের শিশু-কিশোর উপযোগী গল্প সংকলন; নৈতিকতা ও ঈমানী চেতনায় ভরা গল্পসমগ্র (প্রথম মুদ্রণ ২০০৩)।\n\nলেখক: মুহাম্মাদ যাইনুল আবিদীন\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/neeldariyar-name/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-neeldariyar-name.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-21T19:04:00+06:00",
+      "time": "2026-12-22T19:04:00+06:00",
       "kind": "tip",
-      "tip": "কঠিন বই ধীরে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: কঠিন বই ধীরে পড়ুন\n\nসব বই এক গতিতে পড়া যায় না। কঠিন বিষয়ের বই ধীরে পড়ুন, এক অনুচ্ছেদ পড়ে একটু ভাবুন। না বুঝলে আবার পড়ুন। ধীরে পড়লেও বুঝে পড়াই আসল — পাতা গোনা নয়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "সিরিজ বা বিষয় ধরে পড়ুন",
+      "caption": "ইবুক পড়ার টিপস: সিরিজ বা বিষয় ধরে পড়ুন\n\nএক বিষয়ের কয়েকটি বই একসঙ্গে পড়লে বিষয়টি ভালোভাবে বোঝা যায়। যেমন সীরাহ নিয়ে জানতে চাইলে সীরাহ বিভাগের বইগুলো একটার পর একটা পড়ুন। বইঘরে বিষয় অনুযায়ী বই সাজানো আছে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
