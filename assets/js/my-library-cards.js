@@ -89,10 +89,15 @@
   }
   function attachAnchor(a) {
     if (a.closest('.book-card') || a.closest('[data-no-library-save]')) return;
+    // Idempotency: the button lives beside the anchor inside our wrap, not
+    // inside the anchor, so mark processed anchors — otherwise every
+    // MutationObserver rescan wraps again and stacks another button.
+    if (a.getAttribute('data-library-attached') || a.closest('.ob-library-card-wrap')) return;
     if (a.querySelector('[data-library-book]')) return;
     if (!a.querySelector('h3')) return;
     var id = idFromHref(a.getAttribute('href'));
     if (!id) return;
+    a.setAttribute('data-library-attached', '1');
     var wrap = document.createElement('div');
     wrap.className = a.className + ' ob-library-card-wrap';
     a.parentNode.insertBefore(wrap, a);
