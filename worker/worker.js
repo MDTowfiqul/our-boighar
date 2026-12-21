@@ -462,26 +462,33 @@ async function handleDeleteAccount(request, env, user) {
 let libraryTablesReady = false;
 async function ensureLibraryTables(env) {
   if (libraryTablesReady) return;
-  await env.DB.prepare(
-    'CREATE TABLE IF NOT EXISTS user_library (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), added_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))'
-  ).run();
-  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_user_library_user_added ON user_library(user_id, added_at DESC)').run();
-  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_user_library_book ON user_library(book_id)').run();
-  await env.DB.prepare(
-    'CREATE TABLE IF NOT EXISTS reading_progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), cfi TEXT, href TEXT, chapter TEXT, percent REAL NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))'
-  ).run();
-  await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_reading_progress_user_updated ON reading_progress(user_id, updated_at DESC)').run();
-  await env.DB.prepare(
-    'CREATE TABLE IF NOT EXISTS opds_tokens (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, token_hash TEXT NOT NULL UNIQUE, token_prefix TEXT NOT NULL, created_at INTEGER NOT NULL, last_used_at INTEGER)'
-  ).run();
+  // Best-effort per statement: the live D1 schema may differ slightly from
+  // schema.sql (e.g. legacy column names), and one failing backfill must
+  // never take down library/OPDS endpoints. Core creates are attempted
+  // individually; backfills are optional.
+  const stmts = [
+    'CREATE TABLE IF NOT EXISTS user_library (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), added_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))',
+    'CREATE INDEX IF NOT EXISTS idx_user_library_user_added ON user_library(user_id, added_at DESC)',
+    'CREATE INDEX IF NOT EXISTS idx_user_library_book ON user_library(book_id)',
+    'CREATE TABLE IF NOT EXISTS reading_progress (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, book_id TEXT NOT NULL REFERENCES books(id), cfi TEXT, href TEXT, chapter TEXT, percent REAL NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, book_id))',
+    'CREATE INDEX IF NOT EXISTS idx_reading_progress_user_updated ON reading_progress(user_id, updated_at DESC)',
+    'CREATE TABLE IF NOT EXISTS opds_tokens (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, token_hash TEXT NOT NULL UNIQUE, token_prefix TEXT NOT NULL, created_at INTEGER NOT NULL, last_used_at INTEGER)',
+  ];
+  for (const sql of stmts) {
+    try { await env.DB.prepare(sql).run(); } catch { /* keep going */ }
+  }
   // Backfill once per isolate: every book already on a shelf is in the
   // owner's library, and existing book_status positions seed progress.
-  await env.DB.prepare(
-    'INSERT OR IGNORE INTO user_library (user_id, book_id, added_at, updated_at) SELECT s.user_id, sb.book_id, sb.added_at, sb.added_at FROM shelf_books sb JOIN shelves s ON s.id = sb.shelf_id'
-  ).run();
-  await env.DB.prepare(
-    'INSERT OR IGNORE INTO reading_progress (user_id, book_id, cfi, href, chapter, percent, updated_at) SELECT user_id, book_id, cfi, NULL, NULL, percent, updated_at FROM book_status WHERE percent > 0 OR cfi IS NOT NULL'
-  ).run();
+  try {
+    await env.DB.prepare(
+      'INSERT OR IGNORE INTO user_library (user_id, book_id, added_at, updated_at) SELECT s.user_id, sb.book_id, sb.added_at, sb.added_at FROM shelf_books sb JOIN shelves s ON s.id = sb.shelf_id'
+    ).run();
+  } catch { /* legacy schema variance — library still works without backfill */ }
+  try {
+    await env.DB.prepare(
+      'INSERT OR IGNORE INTO reading_progress (user_id, book_id, cfi, href, chapter, percent, updated_at) SELECT user_id, book_id, cfi, NULL, NULL, percent, updated_at FROM book_status WHERE percent > 0 OR cfi IS NOT NULL'
+    ).run();
+  } catch { /* best-effort */ }
   libraryTablesReady = true;
 }
 async function sha256Hex(text) {
@@ -714,15 +721,20 @@ function presentedOpdsToken(request) {
   return '';
 }
 async function authenticateOpdsToken(request, env) {
-  await ensureLibraryTables(env);
   const token = presentedOpdsToken(request);
   if (!token || !token.startsWith('oblib_')) return null;
+  await ensureLibraryTables(env);
   const hash = await sha256Hex(token);
-  const row = await env.DB.prepare(
-    'SELECT t.user_id, u.id, u.name, u.email FROM opds_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ?'
-  ).bind(hash).first();
+  let row = null;
+  try {
+    row = await env.DB.prepare(
+      'SELECT t.user_id, u.id, u.name, u.email FROM opds_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ?'
+    ).bind(hash).first();
+  } catch { return null; }
   if (!row) return null;
-  await env.DB.prepare('UPDATE opds_tokens SET last_used_at = ? WHERE user_id = ?').bind(now(), row.id).run();
+  try {
+    await env.DB.prepare('UPDATE opds_tokens SET last_used_at = ? WHERE user_id = ?').bind(now(), row.id).run();
+  } catch { /* last_used_at is informational only */ }
   return { user: row, token };
 }
 function personalOpdsFeed(request, title, selfPath, entriesXml, token) {
