@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-22T05:38:00+06:00",
+      "time": "2026-12-23T05:39:00+06:00",
       "kind": "single",
-      "book_id": "mazhab-ki-o-keno",
-      "caption": "মাযহাব কি ও কেন?\n\nমাযহাব কি ও কেন? — মাযহাবের সংজ্ঞা, প্রয়োজনীয়তা ও তাকলীদ নিয়ে মুফতী তাকী উসমানী ও মাওলানা সাঈদ আহমদ পালনপুরীর আলোচনার সংকলন।\n\nলেখক: মাওলানা মুহাম্মাদ তাকী উসমানী · মাওলানা সাঈদ আহমদ পালনপুরী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/mazhab-ki-o-keno/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-mazhab-ki-o-keno.jpg"
+      "book_id": "islamer-shoktir-utsho",
+      "caption": "ইসলামের শক্তির উৎস\n\nইসলামের শক্তির উৎস — সাইয়েদ আবুল আ’লা মওদুদীর প্রখ্যাত প্রবন্ধ (মূল রচনা ১৯২১, প্রকাশকাল ১৯২৭): ইসলামের প্রকৃত শক্তি কোথায় নিহিত এবং মুসলিম উম্মাহর জাগরণের ভিত্তি কী — তার বিশ্লেষণ। আধুনিক প্রকাশনী প্রকাশিত।\n\nলেখক: সাইয়েদ আবুল আ'লা মওদুদী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/islamer-shoktir-utsho/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islamer-shoktir-utsho.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-22T12:21:00+06:00",
+      "time": "2026-12-23T12:22:00+06:00",
       "kind": "single",
-      "book_id": "sayeedi-rochonaboli-vol-2",
-      "caption": "মাওলানা সাঈদী রচনাবলী ২\n\nমাওলানা সাঈদী রচনাবলী ২ — মাওলানা দেলাওয়ার হোসাইন সাঈদীর রচনাসমগ্রের দ্বিতীয় খণ্ড; তাঁর নির্বাচিত বই ও লেখার সংকলন (গ্লোবাল পাবলিশিং নেটওয়ার্ক)।\n\nলেখক: মাওলানা দেলাওয়ার হোসাইন সাঈদী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sayeedi-rochonaboli-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sayeedi-rochonaboli-vol-2.jpg"
+      "book_id": "islami-rashtro-bebostha",
+      "caption": "ইসলামী রাষ্ট্র ব্যবস্থা\n\nইসলামী রাষ্ট্র ব্যবস্থা — ড. আবদুল করিম জায়দানের রচনা; ইসলামী রাষ্ট্রের কাঠামো, খলিফার নির্বাচন, শূরা ও নাগরিক অধিকারের ফিকহি বিশ্লেষণ।\n\nলেখক: ড. আবদুল করিম জায়দান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/islami-rashtro-bebostha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islami-rashtro-bebostha.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-22T16:08:00+06:00",
+      "time": "2026-12-23T16:09:00+06:00",
       "kind": "category",
-      "category": "Dawah",
+      "category": "Biography",
       "book_ids": [
-        "sayeedi-rochonaboli-vol-3",
-        "100-questions-answers",
-        "jishu-ki-sottiyi-krushbiddho-hoyechilen"
+        "a-short-biography-of-prophet-muhammad",
+        "omar-ra-somporke-150-shikkhaniyo-ghotona",
+        "shahosi-manusher-golpo-vol-4"
       ],
-      "caption": "দাওয়াহ — বইয়ের সংগ্রহ\n\nইসলামের সুন্দর কথা মানুষের কাছে পৌঁছে দেওয়াই দাওয়াহ। এই বিভাগের বইগুলো দাওয়াহ কীভাবে দিতে হয়, কী বলতে হয়, আর অমুসলিমদের প্রশ্নের উত্তর কীভাবে দিতে হয় — তা শেখায়।\n\nআজকের তিনটি বই:\n\n১। মাওলানা সাঈদী রচনাবলী ৩ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sayeedi-rochonaboli-vol-3/\n২। 100 Questions & Answers — Imran\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/100-questions-answers/\n৩। যিশু কি সত্যিই ক্রুশবিদ্ধ হয়েছিলেন — ড. জাকির নায়েক\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/jishu-ki-sottiyi-krushbiddho-hoyechilen/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sayeedi-rochonaboli-vol-3.jpg"
+      "caption": "জীবনী — বইয়ের সংগ্রহ\n\nভালো মানুষের জীবন পড়লে নিজের জীবনেও পথের দিশা মেলে। এই বিভাগে নবী-রাসূল, সাহাবী ও মনীষীদের জীবনীর বই আছে, যা পড়লে তাঁদের ত্যাগ, চরিত্র ও নেতৃত্ব থেকে অনেক কিছু শেখা যায়।\n\nআজকের তিনটি বই:\n\n১। A short Biography of Prophet Muhammad (ﷺ) — Imran\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/a-short-biography-of-prophet-muhammad/\n২। ওমর (রাঃ) সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা — আহমদ আবদুল আলী তাহতাভী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/omar-ra-somporke-150-shikkhaniyo-ghotona/\n৩। সাহসী মানুষের গল্প (৪র্থ খণ্ড) — মোশাররফ হোসেন খান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shahosi-manusher-golpo-vol-4/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-a-short-biography-of-prophet-muhammad.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-22T17:44:00+06:00",
+      "time": "2026-12-23T17:45:00+06:00",
       "kind": "single",
-      "book_id": "neeldariyar-name",
-      "caption": "নীলদরিয়ার নামে\n\nনীলদরিয়ার নামে — মুহাম্মাদ যাইনুল আবিদীনের শিশু-কিশোর উপযোগী গল্প সংকলন; নৈতিকতা ও ঈমানী চেতনায় ভরা গল্পসমগ্র (প্রথম মুদ্রণ ২০০৩)।\n\nলেখক: মুহাম্মাদ যাইনুল আবিদীন\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/neeldariyar-name/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-neeldariyar-name.jpg"
+      "book_id": "songsar-sukher-hoy-purusher-gune",
+      "caption": "সংসার সুখের হয় পুরুষের গুণে\n\nসংসার সুখের হয় পুরুষের গুণে — মাসুদা সুলতানা রুমীর পারিবারিক নির্দেশিকা; সুখী দাম্পত্য ও সংসার গঠনে পুরুষের ভূমিকা ও গুণাবলী নিয়ে আলোচনা।\n\nলেখক: মাসুদা সুলতানা রুমী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/songsar-sukher-hoy-purusher-gune/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-songsar-sukher-hoy-purusher-gune.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-22T19:04:00+06:00",
+      "time": "2026-12-23T19:05:00+06:00",
       "kind": "tip",
-      "tip": "সিরিজ বা বিষয় ধরে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: সিরিজ বা বিষয় ধরে পড়ুন\n\nএক বিষয়ের কয়েকটি বই একসঙ্গে পড়লে বিষয়টি ভালোভাবে বোঝা যায়। যেমন সীরাহ নিয়ে জানতে চাইলে সীরাহ বিভাগের বইগুলো একটার পর একটা পড়ুন। বইঘরে বিষয় অনুযায়ী বই সাজানো আছে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বই ডাউনলোড করে অফলাইনে পড়ুন",
+      "caption": "ইবুক পড়ার টিপস: বই ডাউনলোড করে অফলাইনে পড়ুন\n\nইন্টারনেট না থাকলেও পড়া থামবে না — বইটি একবার ডাউনলোড করে রাখলেই হলো। যাতায়াতের সময় বা নেট না থাকলে ডাউনলোড করা বইগুলো Our Reader-এ অফলাইনে পড়া যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
