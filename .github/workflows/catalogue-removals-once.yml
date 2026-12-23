@@ -1,0 +1,26 @@
+name: Catalogue review removals (one-time)
+
+on:
+  push:
+    branches: [catalogue-review-removals]
+    paths:
+      - '.github/workflows/catalogue-removals-once.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  remove:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete the 306 removal files
+        run: python3 scripts/catalogue-removals-once.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Catalogue review removals: delete 306 files (71 books, 634 -> 563)"
+          git push
