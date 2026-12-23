@@ -230,6 +230,10 @@ limits are raised later).
    together or not at all. A failed validation changes nothing.
 9. **Admin-only.** Uploading a package is an admin action (the site
    owner's email only); validation is not an authorization substitute.
+   The panel itself is served by the Worker only to the owner's session
+   (`GET /api/control/panel`); signed-out visitors and other accounts
+   receive 404, and no admin markup or upload code exists as a public
+   static asset. The static `/admin/` page is a plain sign-in page.
 
 ## 8. Building a package
 
