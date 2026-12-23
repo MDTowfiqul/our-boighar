@@ -73,6 +73,13 @@
     '.obx-banner p{margin:6px 0 0;color:#d7e8dc;font-size:16px}',
     '.obx-pill{display:inline-block;margin-top:16px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:7px 20px;font-size:15px;font-weight:700}',
     '.obx-back{position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.35);color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none}',
+    '.obx-back.obx-back-home{left:auto;right:14px}',
+    '.obx-nav{display:flex;justify-content:space-between;gap:10px;margin:0 0 14px}',
+    '.obx-nav a{display:inline-flex;align-items:center;gap:6px;background:var(--obx-card);border:1.5px solid var(--obx-border);color:var(--obx-green);border-radius:99px;padding:7px 16px;font-size:14.5px;font-weight:800;text-decoration:none}',
+    '.obx.obx-dark .obx-nav a{color:#7fc97f;border-color:#27502f}',
+    '.obx-nav-row{display:flex;gap:10px;margin-top:10px}',
+    '.obx-nav-row a{flex:1;padding:13px 8px;border-radius:14px;border:2px solid var(--obx-green);color:var(--obx-green);font-size:16px;font-weight:800;text-align:center;text-decoration:none;background:var(--obx-card)}',
+    '.obx.obx-dark .obx-nav-row a{color:#7fc97f;border-color:#2fbf71}',
     '.obx-body{padding:18px 0 6px}',
     '.obx-card{border:1px solid var(--obx-border);background:var(--obx-card);border-radius:24px;padding:20px 22px;margin:0 0 18px;font-size:16px;line-height:1.7}',
     '.obx-rule{display:flex;gap:14px;align-items:flex-start;padding:11px 0}',
@@ -180,6 +187,17 @@
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   var extras = null;
   function bookUrl() { return BASEURL + '/books/' + encodeURIComponent(slug) + '/'; }
+  function homeUrl() { return BASEURL + '/'; }
+  function navBar() {
+    return '<nav class="obx-nav" aria-label="নেভিগেশন">' +
+      '<a href="' + esc(bookUrl()) + '">‹ বইয়ে ফিরুন</a>' +
+      '<a href="' + esc(homeUrl()) + '">⌂ হোম</a></nav>';
+  }
+  function navRow() {
+    return '<div class="obx-nav-row">' +
+      '<a href="' + esc(bookUrl()) + '">‹ বইয়ে ফিরুন</a>' +
+      '<a href="' + esc(homeUrl()) + '">⌂ হোমপেজ</a></div>';
+  }
   if (!slug) {
     mount.innerHTML = '<div class="obx-body" style="padding:28px 20px"><p class="obx-err">কোন বইয়ের কুইজ তা দেওয়া হয়নি।</p>' +
       '<a class="obx-next" style="display:block;text-align:center;text-decoration:none" href="' + esc(BASEURL + '/') + '">বইঘরে ফিরুন</a></div>';
@@ -218,6 +236,7 @@
   function banner(sub) {
     var count = quiz && quiz.questions ? quiz.questions.length : (extras && extras.quiz_count);
     return '<div class="obx-banner"><a class="obx-back" href="' + esc(bookUrl()) + '">‹ বইয়ে ফিরুন</a>' +
+      '<a class="obx-back obx-back-home" href="' + esc(homeUrl()) + '">⌂ হোম</a>' +
       '<div class="obx-banner-icon">' + ICON.book + '</div><div class="obx-ornament">✦✦✦</div>' +
       '<h2>' + esc((quiz && quiz.title) || (extras && extras.title) || '') + '</h2>' +
       '<p>' + esc((quiz && quiz.author) || (extras && extras.author) || '') + '</p>' +
@@ -291,7 +310,7 @@
         points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' : '') +
       (c.action ? '<div class="obx-card"><h3>আমল</h3>' + esc(c.action) + '</div>' : '') +
       '<button type="button" class="obx-next" data-obx-back>' +
-      (run && !run.finished ? 'কুইজে ফিরুন' : 'ফিরে যান') + '</button></div>');
+      (run && !run.finished ? 'কুইজে ফিরুন' : 'ফিরে যান') + '</button>' + navRow() + '</div>');
     modal.querySelector('[data-obx-back]').addEventListener('click', function () {
       resumeTimer();
       (backView || homeView)();
@@ -308,7 +327,7 @@
     resumeTimer();
     var total = quiz.questions.length;
     var q = quiz.questions[run.idx];
-    setView('<div class="obx-body obx-rise" style="padding-top:6px">' +
+    setView('<div class="obx-body obx-rise" style="padding-top:6px">' + navBar() +
       '<div class="obx-topbar"><div class="obx-progress" role="progressbar" aria-label="অগ্রগতি: ' + bn(run.idx) + ' / ' + bn(total) + '"><i data-obx-progress style="width:' + Math.round(run.idx / total * 100) + '%"></i></div>' +
       '<span class="obx-stat obx-flame' + (run.streak >= 3 ? ' obx-hot' : '') + '" data-obx-streak>' + ICON.flame + bn(run.streak) + '</span>' +
       '<span class="obx-stat">' + ICON.clock + '<span data-obx-time>' + fmtTime(elapsedSec()) + '</span></span></div>' +
@@ -335,7 +354,7 @@
       pauseTimer();
       var back = function () { questionViewResume(); };
       setView(banner('সূচিপত্র') + '<div class="obx-body">' + chaptersHtml() +
-        '<button type="button" class="obx-next" data-obx-back>কুইজে ফিরুন</button></div>');
+        '<button type="button" class="obx-next" data-obx-back>কুইজে ফিরুন</button>' + navRow() + '</div>');
       bindChapters(back);
       modal.querySelector('[data-obx-back]').addEventListener('click', back);
     });
@@ -412,7 +431,9 @@
     var ratio = total ? run.correct / total : 0;
     var heading = run.correct === total ? 'মাশাআল্লাহ! পূর্ণ নম্বর!' : ratio >= 0.83 ? 'চমৎকার!' : ratio >= 0.67 ? 'খুব ভালো!' : ratio >= 0.5 ? 'ভালো চেষ্টা!' : 'আরেকবার চেষ্টা করুন';
     setView('<div class="obx-body obx-rise" style="padding-top:6px">' +
-      '<div class="obx-banner"><div class="obx-banner-icon obx-pop">' + (run.correct === total ? '<svg viewBox="0 0 24 24" style="fill:#e3c565"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>' : ICON.trophy) + '</div>' +
+      '<div class="obx-banner"><a class="obx-back" href="' + esc(bookUrl()) + '">‹ বইয়ে ফিরুন</a>' +
+      '<a class="obx-back obx-back-home" href="' + esc(homeUrl()) + '">⌂ হোম</a>' +
+      '<div class="obx-banner-icon obx-pop">' + (run.correct === total ? '<svg viewBox="0 0 24 24" style="fill:#e3c565"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>' : ICON.trophy) + '</div>' +
       '<h2 style="font-size:25px">' + heading + '</h2>' +
       '<p class="obx-score" style="color:#fff;margin:8px 0 0">' + bn(run.correct) + '<span style="font-size:22px;opacity:.7"> / ' + bn(total) + '</span></p>' +
       '<div style="display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap">' +
@@ -427,7 +448,7 @@
           '<a class="obx-next" style="display:block;text-align:center;text-decoration:none" href="' +
           esc(API_BASE + '/api/auth/google?next=' + encodeURIComponent(location.pathname + location.search)) + '">Google দিয়ে সাইন ইন করুন</a>') +
       '<div data-obx-submit-result></div>' +
-      '<button type="button" class="obx-ghost" data-obx-again>আবার খেলুন</button>' +
+      '<button type="button" class="obx-ghost" data-obx-again>আবার খেলুন</button>' + navRow() +
       '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড</h3>' +
       '<p class="obx-sec-sub">বেশি স্কোর আগে; সমান স্কোর হলে কম সময়ে শেষ করা খেলোয়াড়ই আগে।</p><div data-obx-lb>' +
       (leaderboard ? leaderboardHtml(leaderboard) : '<p>লোড হচ্ছে…</p>') + '</div></div>');
@@ -492,7 +513,7 @@
       .catch(function (e) {
         setView(banner('কুইজ') + '<div class="obx-body"><p class="obx-err">কুইজ লোড করা যায়নি: ' +
           esc(e.message) + '</p><a class="obx-ghost" style="display:block;text-align:center;text-decoration:none" href="' +
-          esc(bookUrl()) + '">বইয়ে ফিরুন</a></div>');
+          esc(bookUrl()) + '">বইয়ে ফিরুন</a>' + navRow() + '</div>');
       });
   }
   openQuiz();
