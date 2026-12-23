@@ -19,13 +19,6 @@ layout: null
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-মুহাম্মাদ-সালেহ-আল-মুনাজ্জিদ.xml' | absolute_url }}"/>
   </entry>
   <entry>
-    <title>Hüseyn Hilmi Işık (11)</title>
-    <id>{{ '/opds/author-h-seyn-hilmi-i-k.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">11 book(s) by Hüseyn Hilmi Işık.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-h-seyn-hilmi-i-k.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
     <title>এনায়েতুল্লাহ আলতামাশ (11)</title>
     <id>{{ '/opds/author-এনায়েতুল্লাহ-আলতামাশ.xml' | absolute_url }}</id>
     <updated>{{ site.time | date_to_xmlschema }}</updated>
@@ -55,10 +48,10 @@ layout: null
   </entry>
   <entry>
     <title>Salih Al-Munajjid (7)</title>
-    <id>{{ '/opds/author-salih-al-munajjid-2.xml' | absolute_url }}</id>
+    <id>{{ '/opds/author-salih-al-munajjid.xml' | absolute_url }}</id>
     <updated>{{ site.time | date_to_xmlschema }}</updated>
     <content type="text">7 book(s) by Salih Al-Munajjid.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-salih-al-munajjid-2.xml' | absolute_url }}"/>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-salih-al-munajjid.xml' | absolute_url }}"/>
   </entry>
   <entry>
     <title>Ibn Katheer (6)</title>
@@ -68,32 +61,11 @@ layout: null
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-ibn-katheer.xml' | absolute_url }}"/>
   </entry>
   <entry>
-    <title>ইবনে কাসীর আদ-দামেশকী (র) (6)</title>
-    <id>{{ '/opds/author-ইবনে-কাসীর-আদ-দামেশকী-র.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">6 book(s) by ইবনে কাসীর আদ-দামেশকী (র).</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-ইবনে-কাসীর-আদ-দামেশকী-র.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
-    <title>Imran (5)</title>
-    <id>{{ '/opds/author-imran.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">5 book(s) by Imran.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-imran.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
     <title>আবু আহমাদ সাইফুদ্দীন বেলাল (5)</title>
     <id>{{ '/opds/author-আবু-আহমাদ-সাইফুদ্দীন-বেলাল.xml' | absolute_url }}</id>
     <updated>{{ site.time | date_to_xmlschema }}</updated>
     <content type="text">5 book(s) by আবু আহমাদ সাইফুদ্দীন বেলাল.</content>
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-আবু-আহমাদ-সাইফুদ্দীন-বেলাল.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
-    <title>আলী হাসান তৈয়ব (5)</title>
-    <id>{{ '/opds/author-আলী-হাসান-তৈয়ব.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">5 book(s) by আলী হাসান তৈয়ব.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-আলী-হাসান-তৈয়ব.xml' | absolute_url }}"/>
   </entry>
   <entry>
     <title>এনায়েতুল্লাহ (5)</title>
@@ -103,25 +75,11 @@ layout: null
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-এনায়েতুল্লাহ.xml' | absolute_url }}"/>
   </entry>
   <entry>
-    <title>জাকেরুল্লাহ আবুল খায়ের (5)</title>
-    <id>{{ '/opds/author-জাকেরুল্লাহ-আবুল-খায়ের.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">5 book(s) by জাকেরুল্লাহ আবুল খায়ের.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-জাকেরুল্লাহ-আবুল-খায়ের.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
     <title>মোশাররফ হোসেন খান (5)</title>
     <id>{{ '/opds/author-মোশাররফ-হোসেন-খান.xml' | absolute_url }}</id>
     <updated>{{ site.time | date_to_xmlschema }}</updated>
     <content type="text">5 book(s) by মোশাররফ হোসেন খান.</content>
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-মোশাররফ-হোসেন-খান.xml' | absolute_url }}"/>
-  </entry>
-  <entry>
-    <title>M. Sıddık Gümüş (4)</title>
-    <id>{{ '/opds/author-m-s-dd-k-g-m.xml' | absolute_url }}</id>
-    <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">4 book(s) by M. Sıddık Gümüş.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-m-s-dd-k-g-m.xml' | absolute_url }}"/>
   </entry>
   <entry>
     <title>আবুল আসাদ (4)</title>
@@ -145,10 +103,52 @@ layout: null
     <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-আলী-তানতাভী.xml' | absolute_url }}"/>
   </entry>
   <entry>
-    <title>ড. আবু বকর মুহাম্মাদ যাকারিয়া (4)</title>
-    <id>{{ '/opds/author-ড-আবু-বকর-মুহাম্মাদ-যাকারিয়া.xml' | absolute_url }}</id>
+    <title>জাকেরুল্লাহ আবুল খায়ের (4)</title>
+    <id>{{ '/opds/author-জাকেরুল্লাহ-আবুল-খায়ের.xml' | absolute_url }}</id>
     <updated>{{ site.time | date_to_xmlschema }}</updated>
-    <content type="text">4 book(s) by ড. আবু বকর মুহাম্মাদ যাকারিয়া.</content>
-    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-ড-আবু-বকর-মুহাম্মাদ-যাকারিয়া.xml' | absolute_url }}"/>
+    <content type="text">4 book(s) by জাকেরুল্লাহ আবুল খায়ের.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-জাকেরুল্লাহ-আবুল-খায়ের.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>মাসুদা সুলতানা রুমী (4)</title>
+    <id>{{ '/opds/author-মাসুদা-সুলতানা-রুমী.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">4 book(s) by মাসুদা সুলতানা রুমী.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-মাসুদা-সুলতানা-রুমী.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>Dr. Ali Muhammad As-Sallabi (3)</title>
+    <id>{{ '/opds/author-dr-ali-muhammad-as-sallabi.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">3 book(s) by Dr. Ali Muhammad As-Sallabi.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-dr-ali-muhammad-as-sallabi.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>Ibn Rajab Al-Hanbali (3)</title>
+    <id>{{ '/opds/author-ibn-rajab-al-hanbali-2.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">3 book(s) by Ibn Rajab Al-Hanbali.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-ibn-rajab-al-hanbali-2.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>Maulvi Abdul Aziz (3)</title>
+    <id>{{ '/opds/author-maulvi-abdul-aziz.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">3 book(s) by Maulvi Abdul Aziz.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-maulvi-abdul-aziz.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>Sheikh Muhammed Salih Al-Munajjid (3)</title>
+    <id>{{ '/opds/author-sheikh-muhammed-salih-al-munajjid.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">3 book(s) by Sheikh Muhammed Salih Al-Munajjid.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-sheikh-muhammed-salih-al-munajjid.xml' | absolute_url }}"/>
+  </entry>
+  <entry>
+    <title>Yusuf Al Hajj Ahmed (3)</title>
+    <id>{{ '/opds/author-yusuf-al-hajj-ahmed.xml' | absolute_url }}</id>
+    <updated>{{ site.time | date_to_xmlschema }}</updated>
+    <content type="text">3 book(s) by Yusuf Al Hajj Ahmed.</content>
+    <link rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="{{ '/opds/author-yusuf-al-hajj-ahmed.xml' | absolute_url }}"/>
   </entry>
 </feed>
