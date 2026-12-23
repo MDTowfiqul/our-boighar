@@ -1,0 +1,43 @@
+---
+permalink: /quiz/
+title: "কুইজ"
+description: "Our Boighar বইভিত্তিক কুইজ — পড়ুন, ঝালাই করুন, লিডারবোর্ডে উঠুন।"
+robots: "noindex, nofollow"
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#04140b">
+<meta name="robots" content="noindex, nofollow">
+<title>কুইজ — Our Boighar | আমাদের বইঘর</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  /* Same theme choice as the main site: saved ob-theme wins, dark first. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('ob-theme'); } catch (e) {}
+    if (t === 'dark' || t === null) document.documentElement.classList.add('dark');
+  })();
+  window.OB_CONFIG = {
+    apiBase: '{{ site.boighar_api_base }}',
+    baseurl: '{{ site.baseurl }}'
+  };
+</script>
+<style>
+  html,body{margin:0;padding:0}
+  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#fff;color:#1a1a1a;min-height:100dvh}
+  html.dark body{background:#04140b;color:#f2f7f2}
+  #ob-quiz-app{min-height:100dvh}
+</style>
+</head>
+<body>
+<main id="ob-quiz-app" data-quiz-app></main>
+<script src="{{ '/assets/js/boighar-api.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/quiz-page.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
+</body>
+</html>
