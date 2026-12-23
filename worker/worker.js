@@ -2225,6 +2225,12 @@ async function ensureAdminTables(env) {
       action TEXT NOT NULL, slug TEXT, detail TEXT, created_at INTEGER NOT NULL)`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS removed_books (
       slug TEXT PRIMARY KEY, replaced_by TEXT, removed_at INTEGER NOT NULL)`),
+    // Admin edit-information overlay: instant dynamic edits for any book
+    // (static or package-published); static sync folds them into _books/*.md.
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS book_overrides (
+      slug TEXT PRIMARY KEY, title TEXT, title_en TEXT, author TEXT,
+      translator TEXT, category TEXT, categories TEXT, language TEXT,
+      description TEXT, year INTEGER, updated_at INTEGER NOT NULL)`),
   ]);
 }
 function isAdminUser(user) {
@@ -2240,11 +2246,14 @@ function fileUrl(request, slug, kind) {
   return new URL(request.url).origin + '/api/files/' + slug + '/' + kind;
 }
 function extrasPayload(request, row) {
-  let cross = [];
+  let cross = [], cats = [];
   try { cross = JSON.parse(row.cross_links_json || '[]'); } catch (e) {}
+  try { cats = JSON.parse(row.categories || '[]'); } catch (e) {}
+  if (!Array.isArray(cats) || !cats.length) cats = row.category ? [row.category] : [];
   return {
     slug: row.slug, title: row.title, title_en: row.title_en, author: row.author,
     translator: row.translator, creator: row.creator, category: row.category,
+    categories: cats, edited: !!row.edited,
     language: row.language, description: row.description, year: row.year,
     has_summary: !!row.summary_key, has_quiz: row.quiz_count > 0,
     quiz_count: row.quiz_count,
@@ -2301,10 +2310,209 @@ async function checkEpub(file) {
 // get a plain 404 — the panel, its markup and its upload code do not exist
 // as public static assets anywhere on the site.
 const ADMIN_PANEL_HTML = "<!DOCTYPE html><html lang=\"bn\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"><title>অ্যাডমিন — বই আপলোড — Our Boighar</title><style>body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f7faf7}@media(prefers-color-scheme:dark){body{background:#141714}}\n  .ob-admin{--ob-green:#006400;--ob-bg:#fff;--ob-fg:#1a1a1a;--ob-muted:#5b6b5b;--ob-border:#d8e2d8;--ob-soft:#eef5ee;--ob-red:#b00020;max-width:760px;margin:0 auto;padding:20px 14px 48px;color:var(--ob-fg)}\n  html.dark .ob-admin{--ob-bg:#1c1f1c;--ob-fg:#ecefec;--ob-muted:#a9b8a9;--ob-border:#39423a;--ob-soft:#242b24;--ob-red:#ff8a80}\n  .ob-admin .ob-hidden{display:none!important}\n  .ob-admin h1{color:var(--ob-green);font-size:26px;margin:8px 0 4px;line-height:1.4}\n  html.dark .ob-admin h1{color:#7fc97f}\n  .ob-admin .ob-sub{color:var(--ob-muted);margin:0 0 18px;line-height:1.65}\n  .ob-admin .ob-card{border:1px solid var(--ob-border);background:var(--ob-bg);border-radius:16px;padding:18px;margin:0 0 16px}\n  .ob-admin .ob-card h2{font-size:18px;margin:0 0 10px;color:var(--ob-green)}\n  html.dark .ob-admin .ob-card h2{color:#7fc97f}\n  .ob-admin .ob-btn{display:inline-block;width:100%;box-sizing:border-box;text-align:center;padding:14px;border:0;border-radius:12px;background:var(--ob-green);color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}\n  .ob-admin .ob-btn[disabled]{opacity:.45;cursor:not-allowed}\n  .ob-admin .ob-btn-alt{background:var(--ob-bg);color:var(--ob-green);border:2px solid var(--ob-green)}\n  html.dark .ob-admin .ob-btn-alt{color:#7fc97f;border-color:#7fc97f}\n  .ob-admin code{background:var(--ob-soft);padding:1px 6px;border-radius:6px;font-size:14px}\n  .ob-admin ul{margin:6px 0;padding-left:22px;line-height:1.7}\n  .ob-msg{border-radius:12px;padding:12px 16px;margin:0 0 14px;line-height:1.65;border:1px solid var(--ob-border)}\n  .ob-msg-err{border-color:var(--ob-red);color:var(--ob-red)}\n  .ob-msg-warn{background:var(--ob-soft)}\n  .ob-preview-head{display:flex;gap:16px;align-items:flex-start}\n  .ob-preview-head img{width:104px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22)}\n  .ob-preview-head h3{margin:0 0 2px;font-size:21px;line-height:1.45}\n  .ob-preview-head .ob-author{font-weight:700;margin:0}\n  .ob-preview-head .ob-meta{color:var(--ob-muted);font-size:14px;margin:2px 0 0}\n  .ob-preview-desc{line-height:1.75;margin:14px 0 0}\n  .ob-three{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}\n  .ob-three .ob-btn{flex:1 1 150px;width:auto}\n  .ob-progress{height:12px;background:var(--ob-soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}\n  .ob-progress i{display:block;height:100%;width:0;background:var(--ob-green);transition:width .25s}\n  .ob-file-label{display:block;border:2px dashed var(--ob-green);border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer;font-weight:700;line-height:1.7}\n  .ob-file-label input{display:block;margin:10px auto 0;max-width:100%}\n  @media(max-width:520px){.ob-preview-head{flex-direction:column}.ob-preview-head img{width:132px}}\n</style></head><body><main class=\"ob-admin\">\n  <div id=\"ob-admin-loading\" class=\"ob-card\">লোড হচ্ছে…</div>\n\n  <div id=\"ob-admin-signed-out\" class=\"ob-card ob-hidden\">\n    <h2>সাইন ইন করুন</h2>\n    <p>চালিয়ে যেতে Google দিয়ে সাইন ইন করুন।</p>\n    <a id=\"ob-google-login\" class=\"ob-btn\" href=\"#\">Google দিয়ে সাইন ইন করুন</a>\n  </div>\n\n  <div id=\"ob-admin-denied\" class=\"ob-card ob-hidden\">\n    <h2>অ্যাক্সেস নেই</h2>\n    <p>এই অ্যাকাউন্টের জন্য অ্যাক্সেস নেই।</p>\n    <a class=\"ob-btn ob-btn-alt\" href=\"{{ '/' | relative_url }}\">বইঘরে ফিরুন</a>\n  </div>\n\n  <div id=\"ob-admin-main\" class=\"ob-hidden\">\n  <h1>অ্যাডমিন — বই আপলোড</h1>\n  <p class=\"ob-sub\">একটি জিপ ফাইলে পূর্ণ বই, সংক্ষেপ, কুইজ ও কভার দিয়ে প্রকাশ করুন।\n    জিপের মূলে (root) থাকবে: <code>book.json</code>, <code>full.epub</code>, <code>cover.jpg</code> (আবশ্যক);\n    <code>summary.epub</code>, <code>quiz.json</code>, <code>chapters.json</code> (ঐচ্ছিক)।</p>\n\n    <p id=\"ob-admin-who\" class=\"ob-sub\"></p>\n\n    <div class=\"ob-card\">\n      <h2>১. জিপ ফাইল বাছুন</h2>\n      <label class=\"ob-file-label\">\n        বইয়ের জিপ ফাইল বাছুন\n        <input type=\"file\" id=\"ob-zip-input\" accept=\".zip,application/zip\">\n      </label>\n      <p id=\"ob-zip-name\" class=\"ob-sub\" style=\"margin:10px 0 0\"></p>\n    </div>\n\n    <div id=\"ob-admin-messages\"></div>\n\n    <div id=\"ob-admin-preview\" class=\"ob-card ob-hidden\">\n      <h2>২. প্রিভিউ</h2>\n      <div class=\"ob-preview-head\">\n        <img id=\"ob-preview-cover\" alt=\"বইয়ের কভার\">\n        <div>\n          <h3 id=\"ob-preview-title\"></h3>\n          <p id=\"ob-preview-author\" class=\"ob-author\"></p>\n          <p id=\"ob-preview-meta\" class=\"ob-meta\"></p>\n        </div>\n      </div>\n      <p id=\"ob-preview-desc\" class=\"ob-preview-desc\"></p>\n      <div class=\"ob-three\">\n        <button type=\"button\" id=\"ob-btn-full\" class=\"ob-btn\">পূর্ণ বই পড়ুন</button>\n        <button type=\"button\" id=\"ob-btn-summary\" class=\"ob-btn ob-btn-alt\">সংক্ষেপ পড়ুন</button>\n        <button type=\"button\" id=\"ob-btn-quiz\" class=\"ob-btn ob-btn-alt\">কুইজ খেলুন</button>\n      </div>\n      <h2 style=\"margin-top:18px\">ফাইলসমূহ</h2>\n      <ul id=\"ob-preview-files\"></ul>\n      <h2 style=\"margin-top:14px\">প্রকাশের কাজ</h2>\n      <ul id=\"ob-preview-actions\"></ul>\n    </div>\n\n    <div class=\"ob-card\">\n      <h2>৩. প্রকাশ করুন</h2>\n      <button type=\"button\" id=\"ob-publish-btn\" class=\"ob-btn\" disabled>প্রকাশ করুন</button>\n      <div id=\"ob-upload-progress\" class=\"ob-hidden\">\n        <div class=\"ob-progress\"><i id=\"ob-upload-bar\"></i></div>\n        <p id=\"ob-upload-label\" class=\"ob-sub\" style=\"margin:0\">আপলোড হচ্ছে…</p>\n      </div>\n    </div>\n\n    <div id=\"ob-admin-result\" class=\"ob-card ob-hidden\">\n      <h2>ফলাফল</h2>\n      <div id=\"ob-result-body\"></div>\n    </div>\n  </div>\n</main><script>window.OB_CONFIG={apiBase:'https://our-boighar-api.towfiqulislam1010.workers.dev',baseurl:'/our-boighar'};</script><script>/* Our Boighar — admin zip upload (Chunk B frontend).\n   Parses the book zip in the browser (no CDN): central-directory reader +\n   DecompressionStream('deflate-raw'). Validates, previews, then POSTs\n   multipart to /api/admin/publish with the Bearer token (ob_api_token). */\n(function () {\n  'use strict';\n  var API_BASE = (window.OB_CONFIG && window.OB_CONFIG.apiBase) ||\n    'https://our-boighar-api.towfiqulislam1010.workers.dev';\n  var BASEURL = (window.OB_CONFIG && window.OB_CONFIG.baseurl) || '/our-boighar';\n  var ALLOWED = ['book.json', 'full.epub', 'summary.epub', 'quiz.json', 'chapters.json', 'cover.jpg'];\n  var REQUIRED = ['book.json', 'full.epub', 'cover.jpg'];\n  var LIMITS = { zip: 80 * 1024 * 1024, 'full.epub': 60 * 1024 * 1024, 'summary.epub': 60 * 1024 * 1024,\n                 'cover.jpg': 5 * 1024 * 1024, 'book.json': 2 * 1024 * 1024,\n                 'quiz.json': 2 * 1024 * 1024, 'chapters.json': 2 * 1024 * 1024 };\n  var BN = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };\n  function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return BN[d]; }); }\n  function esc(s) {\n    return String(s == null ? '' : s).replace(/[&<>\"]/g, function (c) {\n      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c];\n    });\n  }\n  function $(id) { return document.getElementById(id); }\n  function show(id, on) { var el = $(id); if (el) el.classList.toggle('ob-hidden', !on); }\n  function token() { try { return window.__OB_TOKEN || localStorage.getItem('ob_api_token') || ''; } catch (e) { return window.__OB_TOKEN || ''; } }\n  function fmtSize(n) {\n    if (n < 1024) return bn(n) + ' B';\n    if (n < 1024 * 1024) return bn((n / 1024).toFixed(1)) + ' KB';\n    return bn((n / 1048576).toFixed(2)) + ' MB';\n  }\n\n  /* Capture a token handed back by the Google login redirect, if present\n     (boighar-api.js normally does this; harmless if it already ran). */\n  (function captureToken() {\n    try {\n      var q = new URLSearchParams(location.search);\n      var h = new URLSearchParams(location.hash.replace(/^#/, ''));\n      var t = q.get('token') || q.get('auth_token') || h.get('token') || h.get('auth_token');\n      if (t && t.length > 20) {\n        localStorage.setItem('ob_api_token', t);\n        q.delete('token'); q.delete('auth_token');\n        history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));\n      }\n    } catch (e) {}\n  })();\n\n  /* ---------- minimal zip reader ---------- */\n  var CRC_TABLE = null;\n  function crc32(bytes) {\n    if (!CRC_TABLE) {\n      CRC_TABLE = [];\n      for (var n = 0; n < 256; n++) {\n        var c = n;\n        for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);\n        CRC_TABLE[n] = c >>> 0;\n      }\n    }\n    var crc = 0xFFFFFFFF;\n    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);\n    return (crc ^ 0xFFFFFFFF) >>> 0;\n  }\n\n  function parseZip(buf) {\n    var view = new DataView(buf);\n    var bytes = new Uint8Array(buf);\n    if (buf.byteLength < 22) throw new Error('ফাইলটি জিপ নয় (খুব ছোট)।');\n    var eocd = -1, start = Math.max(0, buf.byteLength - 65557);\n    for (var i = buf.byteLength - 22; i >= start; i--) {\n      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }\n    }\n    if (eocd < 0) throw new Error('জিপের শেষাংশ (EOCD) পাওয়া যায়নি — ফাইলটি নষ্ট বা জিপ নয়।');\n    var count = view.getUint16(eocd + 10, true);\n    var cdOff = view.getUint32(eocd + 16, true);\n    if (count === 0xFFFF || cdOff === 0xFFFFFFFF) throw new Error('ZIP64 এই পেজে সমর্থিত নয়।');\n    var entries = [], p = cdOff, totalUncomp = 0;\n    for (var e = 0; e < count; e++) {\n      if (p + 46 > buf.byteLength || view.getUint32(p, true) !== 0x02014b50)\n        throw new Error('জিপের কেন্দ্রীয় তালিকা নষ্ট।');\n      var method = view.getUint16(p + 10, true);\n      var crc = view.getUint32(p + 16, true);\n      var comp = view.getUint32(p + 20, true);\n      var uncomp = view.getUint32(p + 24, true);\n      var nameLen = view.getUint16(p + 28, true);\n      var extraLen = view.getUint16(p + 30, true);\n      var commentLen = view.getUint16(p + 32, true);\n      var localOff = view.getUint32(p + 42, true);\n      var name = new TextDecoder('utf-8').decode(bytes.subarray(p + 46, p + 46 + nameLen));\n      totalUncomp += uncomp;\n      if (totalUncomp > 200 * 1024 * 1024) throw new Error('জিপ খুললে অস্বাভাবিক বড় হয় — বাতিল করা হলো।');\n      entries.push({ name: name, method: method, crc: crc, comp: comp, uncomp: uncomp, localOff: localOff });\n      p += 46 + nameLen + extraLen + commentLen;\n    }\n    return { view: view, bytes: bytes, entries: entries };\n  }\n\n  function extract(zip, entry) {\n    var view = zip.view, p = entry.localOff;\n    if (p + 30 > zip.bytes.length || view.getUint32(p, true) !== 0x04034b50)\n      return Promise.reject(new Error('“' + entry.name + '” এর লোকাল হেডার নষ্ট।'));\n    var nameLen = view.getUint16(p + 26, true);\n    var extraLen = view.getUint16(p + 28, true);\n    var dataStart = p + 30 + nameLen + extraLen;\n    var raw = zip.bytes.subarray(dataStart, dataStart + entry.comp);\n    var done = function (out) {\n      if (out.length !== entry.uncomp) throw new Error('“' + entry.name + '” এর আকার মিলছে না।');\n      if (entry.crc && crc32(out) !== entry.crc) throw new Error('“' + entry.name + '” এর CRC মিলছে না — ফাইল নষ্ট।');\n      return out;\n    };\n    if (entry.method === 0) return Promise.resolve(done(new Uint8Array(raw)));\n    if (entry.method === 8) {\n      if (typeof DecompressionStream === 'undefined')\n        return Promise.reject(new Error('এই ব্রাউজারে DecompressionStream নেই — হালনাগাদ Chrome/Edge/Firefox ব্যবহার করুন।'));\n      var stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));\n      return new Response(stream).arrayBuffer().then(function (ab) { return done(new Uint8Array(ab)); });\n    }\n    return Promise.reject(new Error('“' + entry.name + '” এর কমপ্রেশন পদ্ধতি (' + entry.method + ') সমর্থিত নয়।'));\n  }\n\n  /* ---------- validation ---------- */\n  var SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;\n  function isStr(v) { return typeof v === 'string' && v.trim().length > 0; }\n  function slugList(v) {\n    if (!v) return [];\n    var arr = Array.isArray(v) ? v : [v];\n    return arr.map(function (x) { return typeof x === 'string' ? x : (x && x.slug) || ''; }).filter(Boolean);\n  }\n\n  function validateBook(book, errors, warnings) {\n    if (!book || typeof book !== 'object' || Array.isArray(book)) { errors.push('book.json একটি অবজেক্ট হতে হবে।'); return; }\n    if (!isStr(book.title)) errors.push('book.json: title (বইয়ের নাম) আবশ্যক।');\n    if (!isStr(book.author)) errors.push('book.json: author (লেখক) আবশ্যক।');\n    var slug = book.slug || book.book_id || book.id || '';\n    if (!slug) warnings.push('book.json: slug নেই — সার্ভার title_en থেকে তৈরি করবে কিনা নিশ্চিত নন; slug দেওয়াই ভালো।');\n    else if (!SLUG_RE.test(slug)) errors.push('book.json: slug শুধু ছোট হাতের ইংরেজি অক্ষর, সংখ্যা ও হাইফেন হতে পারবে: ' + slug);\n    ['title_en', 'category', 'description', 'language', 'creator'].forEach(function (k) {\n      if (book[k] != null && typeof book[k] !== 'string') errors.push('book.json: ' + k + ' লেখা (string) হতে হবে।');\n    });\n    if (book.categories != null && !Array.isArray(book.categories)) errors.push('book.json: categories তালিকা হতে হবে।');\n    slugList((book.actions || {}).replace_slug || book.replace || book.replaces).concat(slugList((book.actions || {}).remove_slugs || book.remove || book.removes)).forEach(function (s) {\n      if (!SLUG_RE.test(s)) errors.push('book.json: replace/remove-এ অবৈধ slug: ' + s);\n    });\n    ((book.actions && Array.isArray(book.actions.cross_links)) ? book.actions.cross_links : (Array.isArray(book.cross_links) ? book.cross_links : [])).forEach(function (c, i) {\n      var s = typeof c === 'string' ? c : c && c.slug;\n      if (!s || !SLUG_RE.test(s)) errors.push('book.json: cross_links[' + bn(i) + ']-এ বৈধ slug নেই।');\n    });\n    if (slug && slugList((book.actions || {}).remove_slugs || book.remove || book.removes).indexOf(slug) >= 0)\n      errors.push('book.json: নিজের slug-ই remove তালিকায় আছে।');\n  }\n\n  function validateQuiz(quiz, errors, warnings) {\n    var qs = Array.isArray(quiz) ? quiz : quiz && quiz.questions;\n    if (!Array.isArray(qs) || !qs.length) { errors.push('quiz.json: questions তালিকা খালি বা নেই।'); return 0; }\n    qs.forEach(function (q, i) {\n      var at = 'quiz.json প্রশ্ন ' + bn(i + 1) + ': ';\n      if (!q || !isStr(q.q || q.question)) errors.push(at + 'প্রশ্নের লেখা (q) নেই।');\n      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 6 ||\n          q.options.some(function (o) { return !isStr(o); }))\n        errors.push(at + 'options-এ ২–৬টি লেখা থাকতে হবে।');\n      var ans = (q.answer != null) ? q.answer : q.correct_index;\n      if (!Number.isInteger(ans) || !Array.isArray(q.options) || ans < 0 || ans >= q.options.length)\n        errors.push(at + 'answer সঠিক অপশনের নম্বর (০ থেকে) হতে হবে।');\n      if (!isStr(q.explain)) warnings.push(at + 'explain (ব্যাখ্যা) নেই।');\n      if (!isStr(q.ref)) warnings.push(at + 'ref (কুরআন/হাদিসের সূত্র) নেই।');\n    });\n    return qs.length;\n  }\n\n  function validateChapters(data, errors) {\n    var chs = Array.isArray(data) ? data : data && data.chapters;\n    if (!Array.isArray(chs) || !chs.length) { errors.push('chapters.json: chapters তালিকা খালি বা নেই।'); return 0; }\n    chs.forEach(function (c, i) {\n      var at = 'chapters.json অধ্যায় ' + bn(i + 1) + ': ';\n      if (!c || !isStr(c.title)) errors.push(at + 'title নেই।');\n      if (!isStr(c.summary)) errors.push(at + 'summary নেই।');\n      if (c.key_points != null && !Array.isArray(c.key_points) && typeof c.key_points !== 'string')\n        errors.push(at + 'key_points তালিকা বা লেখা হতে হবে।');\n    });\n    return chs.length;\n  }\n\n  function checkEpub(name, bytes, errors) {\n    try {\n      var zip = parseZip(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));\n      var mime = null;\n      zip.entries.forEach(function (e) { if (e.name === 'mimetype') mime = e; });\n      if (!mime) { errors.push(name + ': EPUB নয় — ভেতরে mimetype এন্ট্রি নেই।'); return Promise.resolve(); }\n      return extract(zip, mime).then(function (out) {\n        var text = new TextDecoder().decode(out).trim();\n        if (text.indexOf('application/epub+zip') !== 0)\n          errors.push(name + ': mimetype “application/epub+zip” নয় (' + esc(text.slice(0, 40)) + ')।');\n      }).catch(function (e) { errors.push(name + ': ' + e.message); });\n    } catch (e) {\n      errors.push(name + ': EPUB জিপ হিসেবে পড়া যায়নি — ' + e.message);\n      return Promise.resolve();\n    }\n  }\n\n  /* ---------- state + preview ---------- */\n  var state = null; // {files:{name:Uint8Array}, book, quizCount, chapterCount, coverUrl}\n\n  function renderMessages(errors, warnings) {\n    var box = $('ob-admin-messages');\n    var html = '';\n    if (errors.length) html += '<div class=\"ob-msg ob-msg-err\"><strong>সমস্যা (' + bn(errors.length) + 'টি) — ঠিক করে আবার জিপ বাছুন:</strong><ul>' +\n      errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';\n    if (warnings.length) html += '<div class=\"ob-msg ob-msg-warn\"><strong>সতর্কতা:</strong><ul>' +\n      warnings.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';\n    box.innerHTML = html;\n  }\n\n  function actionSummary(book) {\n    var items = [];\n    var rep = slugList((book.actions || {}).replace_slug || book.replace || book.replaces);\n    var rem = slugList((book.actions || {}).remove_slugs || book.remove || book.removes);\n    var cross = ((book.actions && Array.isArray(book.actions.cross_links)) ? book.actions.cross_links : (Array.isArray(book.cross_links) ? book.cross_links : [])).map(function (c) {\n      return typeof c === 'string' ? c : c.slug + (c.label ? ' (' + c.label + ')' : '');\n    });\n    if (rep.length) items.push('প্রতিস্থাপন (replace): ' + rep.join(', '));\n    if (rem.length) items.push('সরানো হবে (remove): ' + rem.join(', '));\n    if (cross.length) items.push('ক্রস-লিংক: ' + cross.join(', '));\n    return items.length ? items : ['কোনো replace/remove/cross-link নেই — নতুন বই হিসেবে যোগ হবে।'];\n  }\n\n  function renderPreview() {\n    var b = state.book;\n    var hasSummary = !!state.files['summary.epub'];\n    var hasQuiz = !!state.files['quiz.json'];\n    $('ob-preview-cover').src = state.coverUrl || '';\n    $('ob-preview-cover').style.display = state.coverUrl ? '' : 'none';\n    $('ob-preview-title').textContent = b.title || '';\n    $('ob-preview-author').textContent = b.author || '';\n    var cat = b.category || (Array.isArray(b.categories) ? b.categories.join(', ') : '');\n    $('ob-preview-meta').textContent = [cat, b.language, (b.slug || b.book_id || b.id || '')].filter(Boolean).join(' • ');\n    $('ob-preview-desc').textContent = b.description || '';\n    $('ob-btn-full').disabled = false;\n    $('ob-btn-summary').disabled = !hasSummary;\n    $('ob-btn-quiz').disabled = !hasQuiz;\n    $('ob-btn-quiz').textContent = hasQuiz ? 'কুইজ খেলুন (' + bn(state.quizCount) + 'টি প্রশ্ন)' : 'কুইজ খেলুন';\n    $('ob-preview-files').innerHTML = ALLOWED.filter(function (n) { return state.files[n]; }).map(function (n) {\n      return '<li>' + esc(n) + ' — ' + fmtSize(state.files[n].length) + '</li>';\n    }).join('') + (state.chapterCount ? '<li>অধ্যায় (সূচিপত্র): ' + bn(state.chapterCount) + 'টি</li>' : '');\n    $('ob-preview-actions').innerHTML = actionSummary(b).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('');\n    show('ob-admin-preview', true);\n    $('ob-publish-btn').disabled = false;\n  }\n\n  function handleZip(file) {\n    state = null;\n    show('ob-admin-preview', false);\n    show('ob-admin-result', false);\n    $('ob-publish-btn').disabled = true;\n    var errors = [], warnings = [];\n    if (!file) return;\n    if (file.size > LIMITS.zip) { renderMessages(['জিপ ফাইল ' + fmtSize(LIMITS.zip) + '-এর বেশি বড়।'], []); return; }\n    $('ob-zip-name').textContent = file.name + ' — ' + fmtSize(file.size);\n    file.arrayBuffer().then(function (buf) {\n      var zip = parseZip(buf);\n      var seen = {};\n      zip.entries.forEach(function (e) {\n        var name = e.name;\n        if (name.endsWith('/')) return; // directory entry\n        if (name.indexOf('__MACOSX/') === 0 || name === '.DS_Store') { warnings.push('অগ্রাহ্য করা হলো: ' + name); return; }\n        if (name.indexOf('..') >= 0 || name.indexOf('/') >= 0 || name.indexOf('\\\\') >= 0 || name.charAt(0) === '.') {\n          errors.push('অনুমোদিত নয় এমন পথ: ' + name + ' — সব ফাইল জিপের মূলেই (root) থাকতে হবে।'); return;\n        }\n        if (ALLOWED.indexOf(name) < 0) { errors.push('অনুমোদিত তালিকার বাইরের ফাইল: ' + name); return; }\n        if (seen[name]) { errors.push('একই ফাইল দুইবার আছে: ' + name); return; }\n        seen[name] = e;\n        if (e.uncomp > LIMITS[name]) errors.push(name + ' খুব বড় (' + fmtSize(e.uncomp) + ' > ' + fmtSize(LIMITS[name]) + ')।');\n        if (e.uncomp === 0) errors.push(name + ' খালি ফাইল।');\n      });\n      REQUIRED.forEach(function (n) { if (!seen[n]) errors.push('আবশ্যক ফাইল নেই: ' + n); });\n      if (errors.length) { renderMessages(errors, warnings); return null; }\n      var names = Object.keys(seen);\n      return Promise.all(names.map(function (n) {\n        return extract(zip, seen[n]).then(function (bytes) { return [n, bytes]; });\n      })).then(function (pairs) {\n        var files = {};\n        pairs.forEach(function (p) { files[p[0]] = p[1]; });\n        var dec = new TextDecoder('utf-8');\n        var book = null, quizCount = 0, chapterCount = 0;\n        try { book = JSON.parse(dec.decode(files['book.json'])); }\n        catch (e) { errors.push('book.json বৈধ JSON নয়: ' + e.message); }\n        if (book) validateBook(book, errors, warnings);\n        if (files['quiz.json']) {\n          try { quizCount = validateQuiz(JSON.parse(dec.decode(files['quiz.json'])), errors, warnings); }\n          catch (e) { errors.push('quiz.json বৈধ JSON নয়: ' + e.message); }\n        }\n        if (files['chapters.json']) {\n          try { chapterCount = validateChapters(JSON.parse(dec.decode(files['chapters.json'])), errors); }\n          catch (e) { errors.push('chapters.json বৈধ JSON নয়: ' + e.message); }\n        }\n        var cover = files['cover.jpg'];\n        if (!(cover[0] === 0xFF && cover[1] === 0xD8)) errors.push('cover.jpg আসল JPEG নয়।');\n        var epubChecks = [checkEpub('full.epub', files['full.epub'], errors)];\n        if (files['summary.epub']) epubChecks.push(checkEpub('summary.epub', files['summary.epub'], errors));\n        return Promise.all(epubChecks).then(function () {\n          renderMessages(errors, warnings);\n          if (errors.length) return;\n          state = { files: files, book: book, quizCount: quizCount, chapterCount: chapterCount,\n                    coverUrl: URL.createObjectURL(new Blob([cover], { type: 'image/jpeg' })) };\n          renderPreview();\n        });\n      });\n    }).catch(function (e) {\n      renderMessages([e.message || String(e)], warnings);\n    });\n  }\n\n  /* ---------- publish ---------- */\n  function publish() {\n    if (!state) return;\n    var btn = $('ob-publish-btn'), bar = $('ob-upload-bar'), wrap = $('ob-upload-progress');\n    btn.disabled = true;\n    show('ob-admin-result', false);\n    wrap.classList.remove('ob-hidden');\n    bar.style.width = '0%';\n    $('ob-upload-label').textContent = 'আপলোড হচ্ছে… ০%';\n    var dec = new TextDecoder('utf-8');\n    var fd = new FormData();\n    fd.append('book_json', dec.decode(state.files['book.json']));\n    fd.append('full', new Blob([state.files['full.epub']], { type: 'application/epub+zip' }), 'full.epub');\n    if (state.files['summary.epub'])\n      fd.append('summary', new Blob([state.files['summary.epub']], { type: 'application/epub+zip' }), 'summary.epub');\n    if (state.files['quiz.json']) fd.append('quiz', dec.decode(state.files['quiz.json']));\n    if (state.files['chapters.json']) fd.append('chapters', dec.decode(state.files['chapters.json']));\n    fd.append('cover', new Blob([state.files['cover.jpg']], { type: 'image/jpeg' }), 'cover.jpg');\n\n    var xhr = new XMLHttpRequest();\n    xhr.open('POST', API_BASE + '/api/admin/publish');\n    xhr.setRequestHeader('Authorization', 'Bearer ' + token());\n    xhr.upload.onprogress = function (ev) {\n      if (ev.lengthComputable) {\n        var pct = Math.round(ev.loaded / ev.total * 100);\n        bar.style.width = pct + '%';\n        $('ob-upload-label').textContent = 'আপলোড হচ্ছে… ' + bn(pct) + '%';\n      }\n    };\n    xhr.onload = function () {\n      btn.disabled = false;\n      var data = null;\n      try { data = JSON.parse(xhr.responseText); } catch (e) {}\n      if (xhr.status >= 200 && xhr.status < 300 && data && data.ok) {\n        bar.style.width = '100%';\n        $('ob-upload-label').textContent = 'সম্পন্ন হয়েছে।';\n        var urls = data.urls || {};\n        var link = function (label, url) {\n          if (!url) return '';\n          var href = /^https?:\\/\\//.test(url) ? url\n            : (url.indexOf('/api/') === 0 ? API_BASE + url : BASEURL + (url.charAt(0) === '/' ? url : '/' + url));\n          return '<li><a href=\"' + esc(href) + '\" target=\"_blank\" rel=\"noopener\">' + esc(label) + '</a></li>';\n        };\n        $('ob-result-body').innerHTML =\n          '<p><strong>প্রকাশিত হয়েছে:</strong> ' + esc(state.book.title || data.slug || '') +\n          (data.slug ? ' (<code>' + esc(data.slug) + '</code>)' : '') + '</p><ul>' +\n          link('বইয়ের পেজ', urls.page) + link('পূর্ণ বই (EPUB)', urls.full) +\n          link('সংক্ষেপ (EPUB)', urls.summary) + link('কভার', urls.cover) + '</ul>' +\n          (data.removed && data.removed.length ? '<p>সরানো হয়েছে: ' + esc(data.removed.join(', ')) + '</p>' : '') +\n          (data.cross_links && data.cross_links.length\n            ? '<p>ক্রস-লিংক: ' + esc(data.cross_links.map(function (c) { return typeof c === 'string' ? c : c.slug; }).join(', ')) + '</p>' : '');\n        show('ob-admin-result', true);\n      } else {\n        wrap.classList.add('ob-hidden');\n        var msg = (data && (data.error || data.message)) || ('সার্ভার ত্রুটি (' + bn(xhr.status) + ')');\n        renderMessages(['প্রকাশ করা যায়নি: ' + msg], []);\n      }\n    };\n    xhr.onerror = function () {\n      btn.disabled = false;\n      wrap.classList.add('ob-hidden');\n      renderMessages(['নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।'], []);\n    };\n    xhr.send(fd);\n  }\n\n  /* ---------- auth gate ---------- */\n  function init() {\n    var login = $('ob-google-login');\n    if (login) login.href = API_BASE + '/api/auth/google?next=' + encodeURIComponent(location.pathname);\n    var input = $('ob-zip-input');\n    if (input) input.addEventListener('change', function () { handleZip(input.files[0]); });\n    var pub = $('ob-publish-btn');\n    if (pub) pub.addEventListener('click', publish);\n    fetch(API_BASE + '/api/admin/me', { headers: token() ? { 'Authorization': 'Bearer ' + token() } : {}, credentials: 'include' })\n      .then(function (r) {\n        show('ob-admin-loading', false);\n        if (r.status === 401) { show('ob-admin-signed-out', true); return null; }\n        if (r.status === 403 || r.status === 404) { show('ob-admin-denied', true); return null; }\n        return r.json().then(function (d) {\n          if (d && d.is_admin) {\n            show('ob-admin-main', true);\n            if (d.user && (d.user.name || d.user.email))\n              $('ob-admin-who').textContent = 'সাইন ইন: ' + (d.user.name || d.user.email);\n          } else show('ob-admin-denied', true);\n        });\n      })\n      .catch(function () {\n        show('ob-admin-loading', false);\n        renderMessages(['সার্ভারে পৌঁছানো যায়নি — ইন্টারনেট সংযোগ দেখে পেজটি আবার লোড করুন।'], []);\n        show('ob-admin-main', false);\n      });\n  }\n\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);\n  else init();\n})();\n</script></body></html>";
+// Book manager (edit information + remove/restore) — injected into the
+// owner-only panel above the upload card; never a public static asset.
+const ADMIN_MANAGER_HTML = `<style>
+.ob-mgr label{display:block;font-weight:700;margin:12px 0 5px}
+.ob-mgr input[type=text],.ob-mgr input[type=search],.ob-mgr input[type=number],.ob-mgr textarea,.ob-mgr select{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--ob-border);border-radius:10px;background:var(--ob-bg);color:var(--ob-fg);font-size:16px;font-family:inherit}
+.ob-mgr textarea{min-height:96px;line-height:1.65}
+.ob-mgr-list{margin:12px 0 0;display:grid;gap:8px}
+.ob-mgr-item{text-align:left;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--ob-border);border-radius:12px;background:var(--ob-bg);color:var(--ob-fg);cursor:pointer;font-family:inherit}
+.ob-mgr-item strong{display:block;font-size:16px;line-height:1.45}
+.ob-mgr-item span{display:block;color:var(--ob-muted);font-size:13px;margin-top:2px;line-height:1.5;word-break:break-all}
+.ob-mgr-badge{display:inline-block!important;padding:1px 8px;border-radius:99px;background:var(--ob-soft);color:var(--ob-red)!important;font-weight:700}
+.ob-btn-danger{background:var(--ob-red)!important;color:#fff!important}
+.ob-mgr-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ob-mgr-row .ob-btn{flex:1 1 150px;width:auto}
+.ob-mgr-note{background:var(--ob-soft);border-radius:12px;padding:12px 14px;line-height:1.7;font-size:14px}
+</style>
+<div class="ob-card ob-mgr" id="ob-mgr">
+  <h2>বই ব্যবস্থাপনা — তথ্য সম্পাদনা ও সরানো</h2>
+  <p class="ob-sub">বই খুঁজে বাছুন, তারপর তথ্য বদলান অথবা বইটি সরান।</p>
+  <div class="ob-mgr-note"><strong>সঙ্গে সঙ্গে কার্যকর:</strong> বইয়ের পেজে নতুন তথ্য / সরানো নোটিশ, কুইজ ও ডাইনামিক ক্যাটালগ।<br>
+  <strong>পরের সিঙ্কে কার্যকর:</strong> স্ট্যাটিক পেজ, সার্চ, OPDS ও ফাইল মুছে ফেলা (sync-dynamic-catalogue)।</div>
+  <label for="ob-mgr-search">বই খুঁজুন (নাম, লেখক বা slug)</label>
+  <input type="search" id="ob-mgr-search" placeholder="যেমন: রিয়াদুস সালেহীন">
+  <p id="ob-mgr-status" class="ob-sub" style="margin:10px 0 0">লোড হচ্ছে…</p>
+  <div id="ob-mgr-list" class="ob-mgr-list"></div>
+
+  <div id="ob-mgr-edit" class="ob-hidden">
+    <h2 style="margin-top:22px">তথ্য সম্পাদনা</h2>
+    <p class="ob-sub">Slug: <code id="ob-mgr-slug"></code> <span id="ob-mgr-removed-badge" class="ob-mgr-badge ob-hidden">সরানো হয়েছে</span></p>
+    <label for="ob-mgr-title">বইয়ের নাম *</label>
+    <input type="text" id="ob-mgr-title">
+    <label for="ob-mgr-title-en">ইংরেজি নাম (title_en)</label>
+    <input type="text" id="ob-mgr-title-en">
+    <label for="ob-mgr-author">লেখক *</label>
+    <input type="text" id="ob-mgr-author">
+    <label for="ob-mgr-translator">অনুবাদক</label>
+    <input type="text" id="ob-mgr-translator">
+    <label for="ob-mgr-category">বিষয় / ক্যাটাগরি *</label>
+    <input type="text" id="ob-mgr-category">
+    <label for="ob-mgr-categories">সব ক্যাটাগরি (কমা দিয়ে আলাদা করুন)</label>
+    <input type="text" id="ob-mgr-categories">
+    <label for="ob-mgr-language">ভাষা</label>
+    <select id="ob-mgr-language"><option value="bn">বাংলা (bn)</option><option value="en">English (en)</option></select>
+    <label for="ob-mgr-year">প্রথম প্রকাশের বছর</label>
+    <input type="number" id="ob-mgr-year" inputmode="numeric" placeholder="যেমন: 2010">
+    <label for="ob-mgr-description">বিবরণ</label>
+    <textarea id="ob-mgr-description"></textarea>
+    <div class="ob-mgr-row">
+      <button type="button" id="ob-mgr-save" class="ob-btn">তথ্য সংরক্ষণ করুন</button>
+      <a id="ob-mgr-page" class="ob-btn ob-btn-alt" href="#" target="_blank" rel="noopener">বইয়ের পেজ</a>
+    </div>
+
+    <h2 style="margin-top:26px;color:var(--ob-red)">বই সরান</h2>
+    <p class="ob-sub">সরালে বইটি সঙ্গে সঙ্গে লুকিয়ে যাবে (পেজে সরানো নোটিশ, কুইজ/ফাইল বন্ধ)। তথ্য মুছে যাবে না — পরে ফিরিয়ে আনা যাবে। নিশ্চিত করতে slug টাইপ করুন: <code id="ob-mgr-confirm-hint"></code></p>
+    <label for="ob-mgr-confirm">নিশ্চিতকরণ slug</label>
+    <input type="text" id="ob-mgr-confirm" autocomplete="off" placeholder="slug টাইপ করুন">
+    <div class="ob-mgr-row">
+      <button type="button" id="ob-mgr-remove" class="ob-btn ob-btn-danger">বইটি সরান</button>
+      <button type="button" id="ob-mgr-restore" class="ob-btn ob-btn-alt ob-hidden">বইটি ফিরিয়ে আনুন</button>
+    </div>
+  </div>
+  <div id="ob-mgr-messages" style="margin-top:14px"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://our-boighar-api.towfiqulislam1010.workers.dev';
+  var BN = {'0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+  function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[d];});}
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function token(){try{return localStorage.getItem('ob_api_token')||'';}catch(e){return '';}}
+  var current = null, timer = null;
+  function msg(text, err){
+    $('ob-mgr-messages').innerHTML = text ? '<div class="ob-msg'+(err?' ob-msg-err':'')+'">'+esc(text)+'</div>' : '';
+  }
+  function api(path, opts){
+    opts = opts || {};
+    var headers = {'Content-Type':'application/json'};
+    if (token()) headers['Authorization'] = 'Bearer ' + token();
+    return fetch(API + path, {method: opts.method || 'GET', headers: headers,
+      credentials: 'include', body: opts.body ? JSON.stringify(opts.body) : undefined})
+      .then(function(r){ return r.json().catch(function(){return null;}).then(function(d){
+        if (!r.ok) throw new Error((d && d.error) || ('HTTP ' + r.status));
+        return d;
+      });});
+  }
+  function render(books, total){
+    $('ob-mgr-status').textContent = bn(total) + 'টি বই পাওয়া গেছে' + (total > books.length ? ' (প্রথম ' + bn(books.length) + 'টি দেখানো হচ্ছে)' : '');
+    $('ob-mgr-list').innerHTML = books.map(function(b){
+      return '<button type="button" class="ob-mgr-item" data-slug="'+esc(b.slug)+'"><strong>'+esc(b.title||b.slug)+
+        (b.removed ? ' <span class="ob-mgr-badge">সরানো</span>' : '')+'</strong><span>'+
+        esc([b.author, b.category, b.slug].filter(Boolean).join(' • '))+'</span></button>';
+    }).join('') || '<p class="ob-sub">কোনো বই পাওয়া যায়নি।</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('.ob-mgr-item'), function(el){
+      el.addEventListener('click', function(){
+        var slug = el.getAttribute('data-slug');
+        var b = books.filter(function(x){return x.slug===slug;})[0];
+        if (b) select(b);
+      });
+    });
+  }
+  function load(q){
+    $('ob-mgr-status').textContent = 'লোড হচ্ছে…';
+    api('/api/admin/books' + (q ? '?q=' + encodeURIComponent(q) : ''))
+      .then(function(d){ render(d.books || [], d.total || 0); })
+      .catch(function(e){
+        $('ob-mgr-status').textContent = '';
+        msg('বইয়ের তালিকা আনা যায়নি: ' + e.message, true);
+      });
+  }
+  function select(b){
+    current = b;
+    $('ob-mgr-edit').classList.remove('ob-hidden');
+    $('ob-mgr-slug').textContent = b.slug;
+    $('ob-mgr-confirm-hint').textContent = b.slug;
+    $('ob-mgr-confirm').value = '';
+    $('ob-mgr-removed-badge').classList.toggle('ob-hidden', !b.removed);
+    $('ob-mgr-restore').classList.toggle('ob-hidden', !b.removed);
+    $('ob-mgr-remove').classList.toggle('ob-hidden', !!b.removed);
+    $('ob-mgr-title').value = b.title || '';
+    $('ob-mgr-title-en').value = b.title_en || '';
+    $('ob-mgr-author').value = b.author || '';
+    $('ob-mgr-translator').value = b.translator || '';
+    $('ob-mgr-category').value = b.category || '';
+    $('ob-mgr-categories').value = (b.categories || []).join(', ');
+    $('ob-mgr-language').value = b.language === 'en' ? 'en' : 'bn';
+    $('ob-mgr-year').value = b.year == null ? '' : b.year;
+    $('ob-mgr-description').value = b.description || '';
+    $('ob-mgr-page').href = b.page_url || '#';
+    msg('');
+    $('ob-mgr-edit').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function init(){
+    if (!$('ob-mgr')) return;
+    $('ob-mgr-search').addEventListener('input', function(){
+      clearTimeout(timer);
+      var q = this.value.trim();
+      timer = setTimeout(function(){ load(q); }, 350);
+    });
+    $('ob-mgr-save').addEventListener('click', function(){
+      if (!current) return;
+      var btn = this; btn.disabled = true;
+      api('/api/admin/book/update', {method:'POST', body:{
+        slug: current.slug,
+        title: $('ob-mgr-title').value, title_en: $('ob-mgr-title-en').value,
+        author: $('ob-mgr-author').value, translator: $('ob-mgr-translator').value,
+        category: $('ob-mgr-category').value,
+        categories: $('ob-mgr-categories').value.split(',').map(function(x){return x.trim();}).filter(Boolean),
+        language: $('ob-mgr-language').value,
+        year: $('ob-mgr-year').value === '' ? null : Number($('ob-mgr-year').value),
+        description: $('ob-mgr-description').value
+      }}).then(function(d){
+        btn.disabled = false;
+        if (d.book) select(d.book);
+        msg('তথ্য সংরক্ষিত হয়েছে। বইয়ের পেজে সঙ্গে সঙ্গে নতুন তথ্য দেখাবে; স্ট্যাটিক সার্চ/OPDS পরের সিঙ্কে হালনাগাদ হবে।');
+        load($('ob-mgr-search').value.trim());
+      }).catch(function(e){ btn.disabled = false; msg('সংরক্ষণ করা যায়নি: ' + e.message, true); });
+    });
+    $('ob-mgr-remove').addEventListener('click', function(){
+      if (!current) return;
+      if ($('ob-mgr-confirm').value.trim() !== current.slug){
+        msg('নিশ্চিত করতে ঠিক slug টাইপ করুন: ' + current.slug, true); return;
+      }
+      var btn = this; btn.disabled = true;
+      api('/api/admin/book/remove', {method:'POST', body:{slug: current.slug, confirm_slug: current.slug}})
+        .then(function(){
+          btn.disabled = false;
+          current.removed = true; select(current);
+          msg('বইটি সরানো হয়েছে। পেজে সরানো নোটিশ দেখাবে, কুইজ/ফাইল বন্ধ। স্ট্যাটিক ফাইল পরের সিঙ্কে মুছবে। ফিরিয়ে আনতে “বইটি ফিরিয়ে আনুন” চাপুন।');
+          load($('ob-mgr-search').value.trim());
+        }).catch(function(e){ btn.disabled = false; msg('সরানো যায়নি: ' + e.message, true); });
+    });
+    $('ob-mgr-restore').addEventListener('click', function(){
+      if (!current) return;
+      var btn = this; btn.disabled = true;
+      api('/api/admin/book/restore', {method:'POST', body:{slug: current.slug}})
+        .then(function(d){
+          btn.disabled = false;
+          if (d.book) select(d.book);
+          msg('বইটি ফিরিয়ে আনা হয়েছে।');
+          load($('ob-mgr-search').value.trim());
+        }).catch(function(e){ btn.disabled = false; msg('ফিরিয়ে আনা যায়নি: ' + e.message, true); });
+    });
+    load('');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+`;
+function adminPanelHtml() {
+  const marker = '<h2>১. জিপ ফাইল বাছুন</h2>';
+  const at = ADMIN_PANEL_HTML.indexOf(marker);
+  if (at < 0) return ADMIN_PANEL_HTML.replace('</main>', ADMIN_MANAGER_HTML + '</main>');
+  const cardStart = ADMIN_PANEL_HTML.lastIndexOf('<div class="ob-card">', at);
+  const insertAt = cardStart >= 0 ? cardStart : at;
+  return ADMIN_PANEL_HTML.slice(0, insertAt) + ADMIN_MANAGER_HTML + ADMIN_PANEL_HTML.slice(insertAt);
+}
 async function handleAdminPanel(request, env) {
   const user = await getSessionUser(request, env);
   if (!isAdminUser(user)) return err('Not found.', 404);
-  return new Response(ADMIN_PANEL_HTML, {
+  return new Response(adminPanelHtml(), {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
@@ -2406,7 +2614,8 @@ async function handleAdminPublish(request, env, user) {
     if (s === slug) continue;
     await env.DB.prepare('INSERT INTO removed_books (slug,replaced_by,removed_at) VALUES (?,?,?) ON CONFLICT(slug) DO UPDATE SET replaced_by=excluded.replaced_by,removed_at=excluded.removed_at')
       .bind(s, slug, ts).run();
-    await env.DB.prepare('DELETE FROM published_books WHERE slug = ?').bind(s).run();
+    // Flag only (not delete): quiz/leaderboard/files stay hidden behind
+    // removed_books and Restore can bring the book back whole.
     removed.push(s);
   }
   await env.DB.prepare('DELETE FROM removed_books WHERE slug = ?').bind(slug).run();
@@ -2416,25 +2625,216 @@ async function handleAdminPublish(request, env, user) {
     summary: summaryKey ? fileUrl(request, slug, 'summary') : null, cover: fileUrl(request, slug, 'cover') },
     removed, cross_links: crossLinks, book: extrasPayload(request, row) });
 }
+
+// ---------- admin book manager: edit information + remove/restore ----------
+// Instant layer: book_overrides + removed_books in D1. Book page overlay
+// (assets/js/book-overlay.js), extras and /api/catalogue/dynamic reflect
+// edits/removals immediately. Static files (_books/*.md, search.json, OPDS,
+// EPUB/cover binaries) are folded in later by scripts/sync-dynamic-catalogue.py.
+// Removal is a flag, not a destroy: published_books, quiz questions and
+// leaderboard rows are kept (hidden) so Restore brings everything back.
+async function getRemoved(env, slug) {
+  await ensureAdminTables(env);
+  return env.DB.prepare('SELECT slug,replaced_by,removed_at FROM removed_books WHERE slug = ?').bind(slug).first();
+}
+async function getOverride(env, slug) {
+  await ensureAdminTables(env);
+  return env.DB.prepare('SELECT * FROM book_overrides WHERE slug = ?').bind(slug).first();
+}
+function applyOverride(row, ov) {
+  if (!ov) return row;
+  const out = Object.assign({}, row || { slug: ov.slug, quiz_count: 0 });
+  for (const k of ['title','title_en','author','translator','category','categories','language','description','year'])
+    if (ov[k] !== null && ov[k] !== undefined && ov[k] !== '') out[k] = ov[k];
+  out.edited = true;
+  out.updated_at = Math.max(out.updated_at || 0, ov.updated_at || 0);
+  return out;
+}
+function managerBook(request, base, ov, removed) {
+  const r = applyOverride(base, ov);
+  let cats = [];
+  try { cats = JSON.parse(r.categories || '[]'); } catch (e) {}
+  if (!Array.isArray(cats) || !cats.length) cats = r.category ? [r.category] : [];
+  return {
+    slug: r.slug, title: r.title || '', title_en: r.title_en || '',
+    author: r.author || '', translator: r.translator || '',
+    creator: r.creator || '', category: r.category || '', categories: cats,
+    language: r.language || 'bn', description: r.description || '',
+    year: (r.year === undefined ? null : r.year),
+    quiz_count: r.quiz_count || 0, has_summary: !!r.summary_key,
+    published: !!base && !!base.full_key, edited: !!ov,
+    removed: !!removed, replaced_by: removed ? removed.replaced_by : null,
+    page_url: SITE_URL + '/books/' + r.slug + '/',
+  };
+}
+async function allManagerBooks(request, env) {
+  await ensureAdminTables(env);
+  const map = new Map();
+  try {
+    const rows = await env.DB.prepare('SELECT id,title,writer,category,language FROM books').all();
+    for (const r of (rows.results || []))
+      map.set(r.id, { slug: r.id, title: r.title, author: r.writer, category: r.category, language: r.language, quiz_count: 0 });
+  } catch (e) { /* books table is seeded separately; published/overrides still work */ }
+  const pub = await env.DB.prepare('SELECT * FROM published_books').all();
+  for (const r of (pub.results || [])) map.set(r.slug, Object.assign({}, map.get(r.slug) || {}, r));
+  const ovs = await env.DB.prepare('SELECT * FROM book_overrides').all();
+  const ovMap = new Map((ovs.results || []).map(o => [o.slug, o]));
+  for (const o of (ovs.results || [])) if (!map.has(o.slug)) map.set(o.slug, { slug: o.slug, quiz_count: 0 });
+  const rem = await env.DB.prepare('SELECT slug,replaced_by,removed_at FROM removed_books').all();
+  const remMap = new Map((rem.results || []).map(r => [r.slug, r]));
+  for (const r of (rem.results || [])) if (!map.has(r.slug)) map.set(r.slug, { slug: r.slug, quiz_count: 0 });
+  return [...map.values()].map(b => managerBook(request, b, ovMap.get(b.slug), remMap.get(b.slug)))
+    .sort((a, b) => String(a.title).localeCompare(String(b.title), 'bn'));
+}
+async function handleAdminBooks(request, env, user) {
+  if (!isAdminUser(user)) return err('Not found.', 404);
+  const url = new URL(request.url);
+  const q = cleanStr(url.searchParams.get('q') || '', 200).toLowerCase();
+  let books = await allManagerBooks(request, env);
+  if (q) books = books.filter(b => [b.slug, b.title, b.title_en, b.author, b.category]
+    .some(v => String(v || '').toLowerCase().includes(q)));
+  const total = books.length;
+  books = books.slice(0, 100);
+  return json({ ok: true, total, books });
+}
+function parseCategories(body, category) {
+  let cats = body.categories;
+  if (typeof cats === 'string') cats = cats.split(',').map(x => x.trim()).filter(Boolean);
+  if (!Array.isArray(cats)) cats = [];
+  cats = cats.map(c => cleanStr(c, 100)).filter(Boolean).slice(0, 10);
+  if (category && !cats.includes(category)) cats.unshift(category);
+  return cats.length ? cats : (category ? [category] : []);
+}
+async function handleAdminBookUpdate(request, env, user) {
+  if (!isAdminUser(user)) return err('Not found.', 404);
+  const body = await readBody(request);
+  if (!body) return err('JSON body is required.');
+  const slug = cleanStr(body.slug, 120);
+  if (!SLUG_RE.test(slug)) return err('slug is invalid.');
+  const title = cleanStr(body.title, 300), author = cleanStr(body.author, 300);
+  const category = cleanStr(body.category, 100);
+  if (!title) return err('title is required.');
+  if (!author) return err('author is required.');
+  if (!category) return err('category is required.');
+  const language = cleanStr(body.language, 10) || 'bn';
+  if (!['bn', 'en'].includes(language)) return err('language must be bn or en.');
+  let year = null;
+  if (body.year !== null && body.year !== undefined && body.year !== '') {
+    year = Number(body.year);
+    if (!Number.isInteger(year) || year < 0 || year > 2200) return err('year is invalid.');
+  }
+  const cats = parseCategories(body, category);
+  const fields = {
+    title, title_en: cleanStr(body.title_en, 300) || null, author,
+    translator: cleanStr(body.translator, 300) || null, category,
+    categories: JSON.stringify(cats), language,
+    description: cleanStr(body.description, 4000) || null, year,
+  };
+  await ensureAdminTables(env);
+  const ts = now();
+  await env.DB.prepare(`INSERT INTO book_overrides
+    (slug,title,title_en,author,translator,category,categories,language,description,year,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(slug) DO UPDATE SET title=excluded.title,title_en=excluded.title_en,
+     author=excluded.author,translator=excluded.translator,category=excluded.category,
+     categories=excluded.categories,language=excluded.language,
+     description=excluded.description,year=excluded.year,updated_at=excluded.updated_at`)
+    .bind(slug, fields.title, fields.title_en, fields.author, fields.translator,
+      fields.category, fields.categories, fields.language, fields.description, fields.year, ts).run();
+  // Keep package-published row + shared books table in sync too.
+  await env.DB.prepare(`UPDATE published_books SET title=?,title_en=?,author=?,translator=?,
+     category=?,categories=?,language=?,description=?,year=?,updated_at=? WHERE slug=?`)
+    .bind(fields.title, fields.title_en, fields.author, fields.translator, fields.category,
+      fields.categories, fields.language, fields.description, fields.year, ts, slug).run();
+  try {
+    await env.DB.prepare('UPDATE books SET title=?,writer=?,category=?,language=? WHERE id=?')
+      .bind(title, author, category, language, slug).run();
+  } catch (e) {}
+  await adminLog(env, user, 'book_update', slug, JSON.stringify(fields));
+  const books = await allManagerBooks(request, env);
+  return json({ ok: true, book: books.find(b => b.slug === slug) || null,
+    instant: 'Book page overlay, extras and dynamic catalogue now show the edit.',
+    sync: 'Static _books/search/OPDS fold in at the next sync-dynamic-catalogue run.' });
+}
+async function handleAdminBookRemove(request, env, user) {
+  if (!isAdminUser(user)) return err('Not found.', 404);
+  const body = await readBody(request);
+  if (!body) return err('JSON body is required.');
+  const slug = cleanStr(body.slug, 120);
+  if (!SLUG_RE.test(slug)) return err('slug is invalid.');
+  if (cleanStr(body.confirm_slug, 120) !== slug)
+    return err('Confirmation slug does not match.');
+  await ensureAdminTables(env);
+  await env.DB.prepare(`INSERT INTO removed_books (slug,replaced_by,removed_at) VALUES (?,NULL,?)
+    ON CONFLICT(slug) DO UPDATE SET replaced_by=NULL,removed_at=excluded.removed_at`)
+    .bind(slug, now()).run();
+  await adminLog(env, user, 'book_remove', slug, 'flagged removed; data kept for restore');
+  return json({ ok: true, slug, removed: true,
+    instant: 'Extras/quiz/files/dynamic catalogue exclude it now; book page shows removed notice and hides read/download actions.',
+    sync: 'Static page/EPUB/cover/search/OPDS are deleted at the next sync-dynamic-catalogue run + PR.' });
+}
+async function handleAdminBookRestore(request, env, user) {
+  if (!isAdminUser(user)) return err('Not found.', 404);
+  const body = await readBody(request);
+  if (!body) return err('JSON body is required.');
+  const slug = cleanStr(body.slug, 120);
+  if (!SLUG_RE.test(slug)) return err('slug is invalid.');
+  await ensureAdminTables(env);
+  await env.DB.prepare('DELETE FROM removed_books WHERE slug = ?').bind(slug).run();
+  await adminLog(env, user, 'book_restore', slug, '');
+  const books = await allManagerBooks(request, env);
+  return json({ ok: true, slug, removed: false, book: books.find(b => b.slug === slug) || null });
+}
+
 async function handleBookExtras(request, env, slug) {
   if (!SLUG_RE.test(slug)) return err('Invalid book slug.', 404);
+  const rem = await getRemoved(env, slug);
+  if (rem) return json({ slug, removed: true, replaced_by: rem.replaced_by, has_summary: false, has_quiz: false });
   const row = await getPublished(env, slug);
+  const ov = await getOverride(env, slug);
+  if (!row && !ov) return err('No published extras for this book.', 404);
   if (!row) {
-    const rem = await env.DB.prepare('SELECT slug,replaced_by FROM removed_books WHERE slug = ?').bind(slug).first();
-    if (rem) return json({ slug, removed: true, replaced_by: rem.replaced_by, has_summary: false, has_quiz: false });
-    return err('No published extras for this book.', 404);
+    const r = applyOverride({ slug, quiz_count: 0 }, ov);
+    return json({ slug, title: r.title, title_en: r.title_en, author: r.author,
+      translator: r.translator, category: r.category,
+      categories: JSON.parse(r.categories || '[]'), language: r.language,
+      description: r.description, year: r.year, edited: true, removed: false,
+      has_summary: false, has_quiz: false, quiz_count: 0, cross_links: [] });
   }
-  return json(extrasPayload(request, row));
+  return json(extrasPayload(request, applyOverride(row, ov)));
 }
 async function handleDynamicCatalogue(request, env) {
   await ensureAdminTables(env);
   const rows = await env.DB.prepare('SELECT * FROM published_books ORDER BY updated_at DESC').all();
   const rem = await env.DB.prepare('SELECT slug FROM removed_books').all();
-  return json({ books: (rows.results || []).map(r => extrasPayload(request, r)),
-    removed_slugs: (rem.results || []).map(r => r.slug) });
+  const removedSlugs = (rem.results || []).map(r => r.slug);
+  const removedSet = new Set(removedSlugs);
+  const ovs = await env.DB.prepare('SELECT * FROM book_overrides').all();
+  const ovMap = new Map((ovs.results || []).map(o => [o.slug, o]));
+  const books = [];
+  const seen = new Set();
+  for (const r of (rows.results || [])) {
+    if (removedSet.has(r.slug)) continue;
+    seen.add(r.slug);
+    books.push(extrasPayload(request, applyOverride(r, ovMap.get(r.slug))));
+  }
+  // Edit-only books (static catalogue books with an admin edit): sync folds
+  // these fields into the existing _books/<slug>.md, preserving file/cover.
+  for (const o of (ovs.results || [])) {
+    if (seen.has(o.slug) || removedSet.has(o.slug)) continue;
+    const r = applyOverride({ slug: o.slug, quiz_count: 0 }, o);
+    books.push({ slug: o.slug, title: r.title, title_en: r.title_en, author: r.author,
+      translator: r.translator, category: r.category,
+      categories: JSON.parse(r.categories || '[]'), language: r.language,
+      description: r.description, year: r.year, edited: true, removed: false,
+      has_summary: false, has_quiz: false, quiz_count: 0,
+      full_url: null, summary_url: null, cover_url: null, cross_links: [] });
+  }
+  return json({ books, removed_slugs: removedSlugs });
 }
 async function handleBookFile(request, env, slug, kind) {
   if (!SLUG_RE.test(slug) || !['full', 'summary', 'cover'].includes(kind)) return err('Not found.', 404);
+  if (await getRemoved(env, slug)) return err('Not found.', 404);
   const row = await getPublished(env, slug);
   if (!row || !env.LEND_R2) return err('Not found.', 404);
   const key = kind === 'full' ? row.full_key : kind === 'summary' ? row.summary_key : row.cover_key;
@@ -2447,6 +2847,7 @@ async function handleBookFile(request, env, slug, kind) {
   return new Response(obj.body, { headers });
 }
 async function handleQuizGet(request, env, slug) {
+  if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   const row = await getPublished(env, slug);
   if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
   const qs = await env.DB.prepare('SELECT idx,q,options_json,ref,ref_type FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
@@ -2458,6 +2859,7 @@ async function handleQuizGet(request, env, slug) {
 async function handleQuizCheck(request, env, slug) {
   const body = await readBody(request);
   if (!body || !Number.isInteger(body.index) || !Number.isInteger(body.answer)) return err('index and answer are required.');
+  if (await getRemoved(env, slug)) return err('Question not found.', 404);
   await ensureAdminTables(env);
   const r = await env.DB.prepare('SELECT answer,explain,ref,ref_type FROM quiz_questions WHERE book_id = ? AND idx = ?').bind(slug, body.index).first();
   if (!r) return err('Question not found.', 404);
@@ -2471,6 +2873,7 @@ async function leaderboardRows(env, slug, userId) {
     total: r.total, time_seconds: r.time_seconds, created_at: r.created_at, is_you: !!userId && r.user_id === userId }));
 }
 async function handleQuizLeaderboard(request, env, slug) {
+  if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   await ensureAdminTables(env);
   const user = await getSessionUser(request, env);
   return json({ slug, leaderboard: await leaderboardRows(env, slug, user && user.id) });
@@ -2479,6 +2882,7 @@ async function handleQuizSubmit(request, env, user, slug) {
   if (await rateLimited(env, request, 'quiz-submit', 10)) return err('Too many submissions. Please wait a minute.', 429);
   const body = await readBody(request);
   if (!body || !Array.isArray(body.answers)) return err('answers array is required.');
+  if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   const row = await getPublished(env, slug);
   if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
   if (body.answers.length !== row.quiz_count) return err('answers must cover every question.');
@@ -2674,6 +3078,10 @@ export default {
         return finish(err('Not found.', 404));
       }
       if (parts[0] === 'admin' && parts[1] === 'publish' && method === 'POST') return finish(await handleAdminPublish(request, env, user));
+      if (parts[0] === 'admin' && parts[1] === 'books' && method === 'GET') return finish(await handleAdminBooks(request, env, user));
+      if (parts[0] === 'admin' && parts[1] === 'book' && parts[2] === 'update' && method === 'POST') return finish(await handleAdminBookUpdate(request, env, user));
+      if (parts[0] === 'admin' && parts[1] === 'book' && parts[2] === 'remove' && method === 'POST') return finish(await handleAdminBookRemove(request, env, user));
+      if (parts[0] === 'admin' && parts[1] === 'book' && parts[2] === 'restore' && method === 'POST') return finish(await handleAdminBookRestore(request, env, user));
       if (parts[0] === 'quiz' && parts[2] === 'submit' && method === 'POST') return finish(await handleQuizSubmit(request, env, user, decodeURIComponent(parts[1] || '')));
       if (parts[0] === 'stats' && method === 'GET') return finish(await handleStats(env, user));
       if (parts[0] === 'fix') {

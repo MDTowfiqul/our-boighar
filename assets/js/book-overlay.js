@@ -1,0 +1,101 @@
+/* Our Boighar — admin edit/remove overlay on book pages.
+   Reads /api/books/<slug>/extras: if the owner edited the book's
+   information in the admin panel, the new title/author/description show
+   here immediately (static page folds in at the next catalogue sync).
+   If the book was removed, a removed notice shows and read/download/
+   borrow/rating actions hide immediately. No-op otherwise. */
+(function () {
+  'use strict';
+  var script = document.currentScript;
+  var API_BASE = (script && script.getAttribute('data-api-base')) ||
+    'https://our-boighar-api.towfiqulislam1010.workers.dev';
+  var mount = document.querySelector('[data-book-extras], #ob-book-extras');
+  var slug = mount && (mount.getAttribute('data-book-slug') || mount.getAttribute('data-slug'));
+  if (!slug) {
+    var m = location.pathname.match(/\/books\/([^\/]+)\/?/);
+    slug = m && decodeURIComponent(m[1]);
+  }
+  if (!slug) return;
+
+  function hide(el) { if (el) el.style.display = 'none'; }
+  function bn(n) {
+    return String(n).replace(/[0-9]/g, function (d) {
+      return '০১২৩৪৫৬৭৮৯'[Number(d)];
+    });
+  }
+
+  fetch(API_BASE + '/api/books/' + encodeURIComponent(slug) + '/extras')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      var main = document.querySelector('main');
+      if (!main) return;
+      if (d.removed) {
+        var notice = document.createElement('section');
+        notice.setAttribute('role', 'alert');
+        notice.style.cssText = 'border:2px solid #b00020;border-radius:16px;padding:20px;margin:16px 0;text-align:center';
+        notice.innerHTML = '<h2 style="color:#b00020;margin:0 0 8px">এই বইটি সরানো হয়েছে</h2>' +
+          '<p style="margin:0;line-height:1.7">বইটি আর Our Boighar-এ পাওয়া যাচ্ছে না। ' +
+          '<a href="../" style="font-weight:700">অন্য বই দেখুন</a></p>';
+        var hero = main.querySelector('section');
+        if (hero && hero.parentNode) hero.parentNode.insertBefore(notice, hero.nextSibling);
+        else main.insertBefore(notice, main.firstChild);
+        // Hide read/download/save/share/borrow/rating actions instantly.
+        if (hero) {
+          hide(hero.querySelector('.grid'));
+          var rating = hero.querySelector('#rate-stars');
+          if (rating && rating.parentNode) hide(rating.parentNode);
+        }
+        hide(document.getElementById('ob-book-extras'));
+        document.title = 'সরানো হয়েছে — Our Boighar';
+        return;
+      }
+      if (!d.edited) return;
+      var heroSec = main.querySelector('section');
+      if (d.title) {
+        var h1 = heroSec && heroSec.querySelector('h1');
+        if (h1) h1.textContent = d.title;
+        document.title = d.title + ' — Our Boighar';
+        var img = heroSec && heroSec.querySelector('img');
+        if (img) img.alt = d.title;
+      }
+      if (heroSec && d.title_en) {
+        var sub = heroSec.querySelector('h1 + p');
+        if (sub) sub.textContent = d.title_en;
+      }
+      if (heroSec && d.author) {
+        var ps = heroSec.querySelectorAll('p');
+        for (var i = 0; i < ps.length; i++) {
+          if (/লেখক|Writer/.test(ps[i].textContent)) {
+            var a = ps[i].querySelector('a');
+            if (a) a.textContent = d.author;
+            break;
+          }
+        }
+      }
+      if (d.description) {
+        var heads = main.querySelectorAll('h2');
+        for (var j = 0; j < heads.length; j++) {
+          if (/বইটি সম্পর্কে|About This Book/.test(heads[j].textContent)) {
+            var box = heads[j].nextElementSibling;
+            if (box) box.textContent = d.description;
+            break;
+          }
+        }
+      }
+      // Info-table rows: language / subject / year, matched by label.
+      var rows = main.querySelectorAll('table tr');
+      rows.forEach(function (tr) {
+        var cells = tr.querySelectorAll('td');
+        if (cells.length < 2) return;
+        var label = cells[0].textContent;
+        if (/ভাষা|Language/.test(label) && d.language)
+          cells[1].textContent = d.language === 'en' ? 'English' : 'বাংলা';
+        else if (/বিষয়|Subject/.test(label) && d.categories && d.categories.length)
+          cells[1].textContent = d.categories.join(', ');
+        else if (/প্রথম প্রকাশ|First Published/.test(label) && d.year)
+          cells[1].textContent = bn(d.year);
+      });
+    })
+    .catch(function () { /* offline/404: static page stays as-is */ });
+})();
