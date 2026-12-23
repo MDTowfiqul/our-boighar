@@ -1,0 +1,123 @@
+---
+layout: default
+title: "অ্যাডমিন — বই আপলোড"
+permalink: /admin/
+description: "Our Boighar admin: upload a book zip (full + summary EPUB, quiz, chapters, cover) and publish."
+---
+
+<script>
+  window.OB_CONFIG = {
+    apiBase: '{{ site.boighar_api_base }}',
+    baseurl: '{{ site.baseurl }}',
+    turnstileSiteKey: '{{ site.boighar_turnstile_site_key }}'
+  };
+</script>
+<script src="{{ '/assets/js/boighar-api.js' | relative_url }}"></script>
+
+<style>
+  .ob-admin{--ob-green:#006400;--ob-bg:#fff;--ob-fg:#1a1a1a;--ob-muted:#5b6b5b;--ob-border:#d8e2d8;--ob-soft:#eef5ee;--ob-red:#b00020;max-width:760px;margin:0 auto;padding:20px 14px 48px;color:var(--ob-fg)}
+  html.dark .ob-admin{--ob-bg:#1c1f1c;--ob-fg:#ecefec;--ob-muted:#a9b8a9;--ob-border:#39423a;--ob-soft:#242b24;--ob-red:#ff8a80}
+  .ob-admin .ob-hidden{display:none!important}
+  .ob-admin h1{color:var(--ob-green);font-size:26px;margin:8px 0 4px;line-height:1.4}
+  html.dark .ob-admin h1{color:#7fc97f}
+  .ob-admin .ob-sub{color:var(--ob-muted);margin:0 0 18px;line-height:1.65}
+  .ob-admin .ob-card{border:1px solid var(--ob-border);background:var(--ob-bg);border-radius:16px;padding:18px;margin:0 0 16px}
+  .ob-admin .ob-card h2{font-size:18px;margin:0 0 10px;color:var(--ob-green)}
+  html.dark .ob-admin .ob-card h2{color:#7fc97f}
+  .ob-admin .ob-btn{display:inline-block;width:100%;box-sizing:border-box;text-align:center;padding:14px;border:0;border-radius:12px;background:var(--ob-green);color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+  .ob-admin .ob-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .ob-admin .ob-btn-alt{background:var(--ob-bg);color:var(--ob-green);border:2px solid var(--ob-green)}
+  html.dark .ob-admin .ob-btn-alt{color:#7fc97f;border-color:#7fc97f}
+  .ob-admin code{background:var(--ob-soft);padding:1px 6px;border-radius:6px;font-size:14px}
+  .ob-admin ul{margin:6px 0;padding-left:22px;line-height:1.7}
+  .ob-msg{border-radius:12px;padding:12px 16px;margin:0 0 14px;line-height:1.65;border:1px solid var(--ob-border)}
+  .ob-msg-err{border-color:var(--ob-red);color:var(--ob-red)}
+  .ob-msg-warn{background:var(--ob-soft)}
+  .ob-preview-head{display:flex;gap:16px;align-items:flex-start}
+  .ob-preview-head img{width:104px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .ob-preview-head h3{margin:0 0 2px;font-size:21px;line-height:1.45}
+  .ob-preview-head .ob-author{font-weight:700;margin:0}
+  .ob-preview-head .ob-meta{color:var(--ob-muted);font-size:14px;margin:2px 0 0}
+  .ob-preview-desc{line-height:1.75;margin:14px 0 0}
+  .ob-three{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+  .ob-three .ob-btn{flex:1 1 150px;width:auto}
+  .ob-progress{height:12px;background:var(--ob-soft);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+  .ob-progress i{display:block;height:100%;width:0;background:var(--ob-green);transition:width .25s}
+  .ob-file-label{display:block;border:2px dashed var(--ob-green);border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer;font-weight:700;line-height:1.7}
+  .ob-file-label input{display:block;margin:10px auto 0;max-width:100%}
+  @media(max-width:520px){.ob-preview-head{flex-direction:column}.ob-preview-head img{width:132px}}
+</style>
+
+<main class="ob-admin">
+  <h1>অ্যাডমিন — বই আপলোড</h1>
+  <p class="ob-sub">একটি জিপ ফাইলে পূর্ণ বই, সংক্ষেপ, কুইজ ও কভার দিয়ে প্রকাশ করুন।
+    জিপের মূলে (root) থাকবে: <code>book.json</code>, <code>full.epub</code>, <code>cover.jpg</code> (আবশ্যক);
+    <code>summary.epub</code>, <code>quiz.json</code>, <code>chapters.json</code> (ঐচ্ছিক)।</p>
+
+  <div id="ob-admin-loading" class="ob-card">লোড হচ্ছে…</div>
+
+  <div id="ob-admin-signed-out" class="ob-card ob-hidden">
+    <h2>সাইন ইন করুন</h2>
+    <p>এই পেজ শুধু অ্যাডমিনের জন্য। Google দিয়ে সাইন ইন করুন।</p>
+    <a id="ob-google-login" class="ob-btn" href="#">Google দিয়ে সাইন ইন করুন</a>
+  </div>
+
+  <div id="ob-admin-denied" class="ob-card ob-hidden">
+    <h2>প্রবেশাধিকার নেই</h2>
+    <p>আপনার অ্যাকাউন্ট অ্যাডমিন নয়, তাই বই আপলোড করা যাবে না।</p>
+    <a class="ob-btn ob-btn-alt" href="{{ '/' | relative_url }}">বইঘরে ফিরুন</a>
+  </div>
+
+  <div id="ob-admin-main" class="ob-hidden">
+    <p id="ob-admin-who" class="ob-sub"></p>
+
+    <div class="ob-card">
+      <h2>১. জিপ ফাইল বাছুন</h2>
+      <label class="ob-file-label">
+        বইয়ের জিপ ফাইল বাছুন
+        <input type="file" id="ob-zip-input" accept=".zip,application/zip">
+      </label>
+      <p id="ob-zip-name" class="ob-sub" style="margin:10px 0 0"></p>
+    </div>
+
+    <div id="ob-admin-messages"></div>
+
+    <div id="ob-admin-preview" class="ob-card ob-hidden">
+      <h2>২. প্রিভিউ</h2>
+      <div class="ob-preview-head">
+        <img id="ob-preview-cover" alt="বইয়ের কভার">
+        <div>
+          <h3 id="ob-preview-title"></h3>
+          <p id="ob-preview-author" class="ob-author"></p>
+          <p id="ob-preview-meta" class="ob-meta"></p>
+        </div>
+      </div>
+      <p id="ob-preview-desc" class="ob-preview-desc"></p>
+      <div class="ob-three">
+        <button type="button" id="ob-btn-full" class="ob-btn">পূর্ণ বই পড়ুন</button>
+        <button type="button" id="ob-btn-summary" class="ob-btn ob-btn-alt">সংক্ষেপ পড়ুন</button>
+        <button type="button" id="ob-btn-quiz" class="ob-btn ob-btn-alt">কুইজ খেলুন</button>
+      </div>
+      <h2 style="margin-top:18px">ফাইলসমূহ</h2>
+      <ul id="ob-preview-files"></ul>
+      <h2 style="margin-top:14px">প্রকাশের কাজ</h2>
+      <ul id="ob-preview-actions"></ul>
+    </div>
+
+    <div class="ob-card">
+      <h2>৩. প্রকাশ করুন</h2>
+      <button type="button" id="ob-publish-btn" class="ob-btn" disabled>প্রকাশ করুন</button>
+      <div id="ob-upload-progress" class="ob-hidden">
+        <div class="ob-progress"><i id="ob-upload-bar"></i></div>
+        <p id="ob-upload-label" class="ob-sub" style="margin:0">আপলোড হচ্ছে…</p>
+      </div>
+    </div>
+
+    <div id="ob-admin-result" class="ob-card ob-hidden">
+      <h2>ফলাফল</h2>
+      <div id="ob-result-body"></div>
+    </div>
+  </div>
+</main>
+
+<script src="{{ '/assets/js/admin-upload.js' | relative_url }}"></script>
