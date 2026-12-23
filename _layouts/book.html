@@ -88,6 +88,11 @@ layout: default
     </div>
   </section>
 
+  <!-- Learning system: summary + quiz buttons (rendered by book-extras.js
+       only when this book has published extras; other pages unchanged) -->
+  <div id="ob-book-extras" data-book-extras data-book-slug="{{ page.book_id }}"></div>
+  <script src="{{ '/assets/js/book-extras.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
+
   <!-- ABOUT -->
   <section class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 sm:p-6 mt-4">
     <h2 class="text-lg font-semibold mb-2" data-bn="বইটি সম্পর্কে" data-en="About This Book">বইটি সম্পর্কে</h2>

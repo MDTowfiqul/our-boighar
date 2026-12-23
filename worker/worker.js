@@ -276,7 +276,11 @@ async function handleGoogleStart(request, env) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     return err('Google sign-in is not set up yet. Use email sign-in for now.', 503);
   }
-  const state = randomHex(16);
+  // Optional return target (?next=/our-boighar/admin/) — allowlisted paths
+  // only, encoded as a suffix on the state so no schema change is needed.
+  const nextParam = new URL(request.url).searchParams.get('next') || '';
+  const nextCode = nextParam.includes('/admin') ? 'a' : nextParam.includes('/shelf') ? 's' : 'd';
+  const state = randomHex(16) + '.' + nextCode;
   await env.DB.prepare('INSERT INTO oauth_states (state, created_at) VALUES (?, ?)').bind(state, now()).run();
   const origin = new URL(request.url).origin;
   const params = new URLSearchParams({
@@ -362,7 +366,7 @@ async function handleGoogleCallback(request, env) {
       // the token from it into localStorage, because the cross-site
       // cookie alone is withheld by browsers that block third-party
       // cookies (the dashboard then authenticates with a Bearer header).
-      Location: SITE_URL + '/dashboard/?login=ok#session=' + token,
+      Location: SITE_URL + (state.endsWith('.a') ? '/admin/' : state.endsWith('.s') ? '/shelf/' : '/dashboard/') + '?login=ok#session=' + token,
       'Set-Cookie': sessionCookie(token),
     },
   });
@@ -2188,6 +2192,294 @@ async function handleLendAdminDecide(request, env, user) {
 }
 
 // ---------- router ----------
+// ---------- admin panel + book packages + quiz (2026-12-23) ----------
+// Admin uploads a book package (see docs/book-package.md) from /admin/;
+// files go to R2 (LEND_R2 bucket, books/ prefix), metadata + quiz +
+// leaderboard to D1. Only OWNER_EMAIL may publish — checked server-side.
+const ADMIN_MAX_EPUB = 50 * 1024 * 1024;
+const ADMIN_MAX_COVER = 5 * 1024 * 1024;
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,119}$/;
+
+async function ensureAdminTables(env) {
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS published_books (
+      slug TEXT PRIMARY KEY, title TEXT NOT NULL, title_en TEXT, author TEXT,
+      translator TEXT, creator TEXT, category TEXT, categories TEXT,
+      language TEXT, description TEXT, year INTEGER,
+      full_key TEXT, summary_key TEXT, cover_key TEXT,
+      full_size INTEGER, summary_size INTEGER, quiz_count INTEGER NOT NULL DEFAULT 0,
+      chapters_json TEXT, cross_links_json TEXT, updated_at INTEGER NOT NULL)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS quiz_questions (
+      book_id TEXT NOT NULL, idx INTEGER NOT NULL, q TEXT NOT NULL,
+      options_json TEXT NOT NULL, answer INTEGER NOT NULL,
+      explain TEXT, ref TEXT, ref_type TEXT,
+      PRIMARY KEY (book_id, idx))`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS quiz_leaderboard (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL,
+      user_id TEXT NOT NULL, display_name TEXT NOT NULL,
+      score INTEGER NOT NULL, total INTEGER NOT NULL,
+      time_seconds INTEGER NOT NULL, created_at INTEGER NOT NULL)`),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_quiz_lb ON quiz_leaderboard(book_id, score DESC, time_seconds ASC)'),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS admin_log (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, admin_email TEXT NOT NULL,
+      action TEXT NOT NULL, slug TEXT, detail TEXT, created_at INTEGER NOT NULL)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS removed_books (
+      slug TEXT PRIMARY KEY, replaced_by TEXT, removed_at INTEGER NOT NULL)`),
+  ]);
+}
+function isAdminUser(user) {
+  return !!user && String(user.email || '').toLowerCase() === OWNER_EMAIL;
+}
+async function adminLog(env, user, action, slug, detail) {
+  try {
+    await env.DB.prepare('INSERT INTO admin_log (admin_email, action, slug, detail, created_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(user.email, action, slug || null, String(detail || '').slice(0, 1000), now()).run();
+  } catch (e) { /* log must never break publish */ }
+}
+function fileUrl(request, slug, kind) {
+  return new URL(request.url).origin + '/api/files/' + slug + '/' + kind;
+}
+function extrasPayload(request, row) {
+  let cross = [];
+  try { cross = JSON.parse(row.cross_links_json || '[]'); } catch (e) {}
+  return {
+    slug: row.slug, title: row.title, title_en: row.title_en, author: row.author,
+    translator: row.translator, creator: row.creator, category: row.category,
+    language: row.language, description: row.description, year: row.year,
+    has_summary: !!row.summary_key, has_quiz: row.quiz_count > 0,
+    quiz_count: row.quiz_count,
+    full_url: row.full_key ? fileUrl(request, row.slug, 'full') : null,
+    summary_url: row.summary_key ? fileUrl(request, row.slug, 'summary') : null,
+    cover_url: row.cover_key ? fileUrl(request, row.slug, 'cover') : null,
+    full_size: row.full_size, summary_size: row.summary_size,
+    cross_links: cross, removed: false, updated_at: row.updated_at,
+  };
+}
+async function getPublished(env, slug) {
+  await ensureAdminTables(env);
+  return env.DB.prepare('SELECT * FROM published_books WHERE slug = ?').bind(slug).first();
+}
+function validateBookJson(b) {
+  if (!b || typeof b !== 'object') return 'book.json is not an object.';
+  if (!SLUG_RE.test(String(b.slug || ''))) return 'book.json: slug must be lowercase letters, digits, hyphens.';
+  if (!cleanStr(b.title, 300)) return 'book.json: title is required.';
+  if (!cleanStr(b.author, 300)) return 'book.json: author is required.';
+  if (!cleanStr(b.category, 100)) return 'book.json: category is required.';
+  const a = b.actions || {};
+  if (a.replace_slug && !SLUG_RE.test(a.replace_slug)) return 'actions.replace_slug is invalid.';
+  for (const s of (a.remove_slugs || [])) if (!SLUG_RE.test(s)) return 'actions.remove_slugs contains an invalid slug.';
+  for (const c of (a.cross_links || [])) if (!c || !SLUG_RE.test(String(c.slug || ''))) return 'actions.cross_links contains an invalid slug.';
+  return null;
+}
+function validateQuiz(qz) {
+  if (!qz || !Array.isArray(qz.questions) || !qz.questions.length) return 'quiz.json: questions array is required.';
+  if (qz.questions.length > 500) return 'quiz.json: too many questions (max 500).';
+  for (let i = 0; i < qz.questions.length; i++) {
+    const q = qz.questions[i];
+    if (!q || !cleanStr(q.q, 1000)) return 'quiz.json question ' + (i + 1) + ': q is required.';
+    if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some(o => !cleanStr(o, 500)))
+      return 'quiz.json question ' + (i + 1) + ': exactly 4 non-empty options required.';
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)
+      return 'quiz.json question ' + (i + 1) + ': answer must be 0-3.';
+  }
+  return null;
+}
+async function checkEpub(file) {
+  if (!file || typeof file.arrayBuffer !== 'function') return 'missing file';
+  if (file.size > ADMIN_MAX_EPUB) return 'file over 50 MB limit';
+  if (file.size < 1000) return 'file too small to be an EPUB';
+  const head = new Uint8Array(await file.slice(0, 512).arrayBuffer());
+  if (!(head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04)) return 'not a zip/EPUB file';
+  const headText = new TextDecoder('latin1').decode(head);
+  if (!headText.includes('mimetype') || !headText.includes('application/epub+zip'))
+    return 'EPUB mimetype entry missing (mimetype must be first, stored)';
+  return null;
+}
+async function handleAdminMe(request, env) {
+  const user = await getSessionUser(request, env);
+  if (!user) return err('Not signed in.', 401);
+  if (!isAdminUser(user)) return json({ user: publicUser(user), is_admin: false }, 403);
+  return json({ user: publicUser(user), is_admin: true });
+}
+async function handleAdminPublish(request, env, user) {
+  if (!isAdminUser(user)) return err('Admin access only.', 403);
+  if (!env.LEND_R2) return err('Storage (R2) is not set up yet.', 503);
+  await ensureAdminTables(env);
+  let form;
+  try { form = await request.formData(); } catch (e) { return err('Expected multipart form upload.'); }
+  let book;
+  try { book = JSON.parse(String(form.get('book_json') || '')); } catch (e) { return err('book_json is not valid JSON.'); }
+  const bookErr = validateBookJson(book);
+  if (bookErr) return err(bookErr);
+  const slug = book.slug;
+  const full = form.get('full'), summary = form.get('summary'), cover = form.get('cover');
+  const fullErr = await checkEpub(full);
+  if (fullErr) return err('full.epub: ' + fullErr);
+  let summarySize = null;
+  if (summary && summary.size) {
+    const sErr = await checkEpub(summary);
+    if (sErr) return err('summary.epub: ' + sErr);
+    summarySize = summary.size;
+  }
+  if (!cover || !cover.size) return err('cover.jpg is required.');
+  if (cover.size > ADMIN_MAX_COVER) return err('cover.jpg over 5 MB limit.');
+  const coverHead = new Uint8Array(await cover.slice(0, 3).arrayBuffer());
+  if (!(coverHead[0] === 0xff && coverHead[1] === 0xd8)) return err('cover.jpg must be a JPEG image.');
+  let quiz = null;
+  const quizRaw = form.get('quiz');
+  if (quizRaw) {
+    try { quiz = JSON.parse(String(quizRaw)); } catch (e) { return err('quiz.json is not valid JSON.'); }
+    const qErr = validateQuiz(quiz);
+    if (qErr) return err(qErr);
+  }
+  let chapters = [];
+  const chaptersRaw = form.get('chapters');
+  if (chaptersRaw) {
+    try { chapters = JSON.parse(String(chaptersRaw)); } catch (e) { return err('chapters.json is not valid JSON.'); }
+    if (!Array.isArray(chapters)) return err('chapters.json must be an array.');
+    chapters = chapters.slice(0, 200).map(c => ({
+      title: cleanStr(c && c.title, 300), summary: cleanStr(c && c.summary, 4000),
+      key_points: Array.isArray(c && c.key_points) ? c.key_points.slice(0, 20).map(k => cleanStr(k, 500)) : [],
+      action: cleanStr(c && c.action, 1000),
+    })).filter(c => c.title);
+  }
+  const ts = now();
+  const fullKey = 'books/' + slug + '/full-' + ts + '.epub';
+  const summaryKey = summarySize ? 'books/' + slug + '/summary-' + ts + '.epub' : null;
+  const coverKey = 'books/' + slug + '/cover-' + ts + '.jpg';
+  await env.LEND_R2.put(fullKey, await full.arrayBuffer(), { httpMetadata: { contentType: 'application/epub+zip' } });
+  if (summaryKey) await env.LEND_R2.put(summaryKey, await summary.arrayBuffer(), { httpMetadata: { contentType: 'application/epub+zip' } });
+  await env.LEND_R2.put(coverKey, await cover.arrayBuffer(), { httpMetadata: { contentType: 'image/jpeg' } });
+  const actions = book.actions || {};
+  const crossLinks = (actions.cross_links || []).map(c => ({ slug: c.slug, label: cleanStr(c.label, 300) || c.slug }));
+  await env.DB.prepare(`INSERT INTO published_books
+    (slug,title,title_en,author,translator,creator,category,categories,language,description,year,
+     full_key,summary_key,cover_key,full_size,summary_size,quiz_count,chapters_json,cross_links_json,updated_at)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(slug) DO UPDATE SET title=excluded.title,title_en=excluded.title_en,author=excluded.author,
+     translator=excluded.translator,creator=excluded.creator,category=excluded.category,categories=excluded.categories,
+     language=excluded.language,description=excluded.description,year=excluded.year,full_key=excluded.full_key,
+     summary_key=excluded.summary_key,cover_key=excluded.cover_key,full_size=excluded.full_size,
+     summary_size=excluded.summary_size,quiz_count=excluded.quiz_count,chapters_json=excluded.chapters_json,
+     cross_links_json=excluded.cross_links_json,updated_at=excluded.updated_at`)
+    .bind(slug, cleanStr(book.title, 300), cleanStr(book.title_en, 300) || null, cleanStr(book.author, 300),
+      cleanStr(book.translator, 300) || null, cleanStr(book.creator, 300) || 'Our Boighar',
+      cleanStr(book.category, 100), JSON.stringify(Array.isArray(book.categories) ? book.categories.slice(0, 10) : [book.category]),
+      cleanStr(book.language, 10) || 'bn', cleanStr(book.description, 4000) || null,
+      Number.isInteger(book.year) ? book.year : null,
+      fullKey, summaryKey, coverKey, full.size, summarySize,
+      quiz ? quiz.questions.length : 0, JSON.stringify(chapters), JSON.stringify(crossLinks), ts).run();
+  // Keep the shared books table (library/shelves/comments FK target) in sync.
+  await env.DB.prepare(`INSERT INTO books (id,title,writer,category,language) VALUES (?,?,?,?,?)
+    ON CONFLICT(id) DO UPDATE SET title=excluded.title,writer=excluded.writer,category=excluded.category,language=excluded.language`)
+    .bind(slug, cleanStr(book.title, 300), cleanStr(book.author, 300), cleanStr(book.category, 100), cleanStr(book.language, 10) || 'bn').run();
+  if (quiz) {
+    const stmts = [env.DB.prepare('DELETE FROM quiz_questions WHERE book_id = ?').bind(slug)];
+    quiz.questions.forEach((q, i) => {
+      stmts.push(env.DB.prepare('INSERT INTO quiz_questions (book_id,idx,q,options_json,answer,explain,ref,ref_type) VALUES (?,?,?,?,?,?,?,?)')
+        .bind(slug, i, cleanStr(q.q, 1000), JSON.stringify(q.options.map(o => cleanStr(o, 500))), q.answer,
+          cleanStr(q.explain, 2000) || null, cleanStr(q.ref, 500) || null, cleanStr(q.refType, 20) || null));
+    });
+    await env.DB.batch(stmts);
+  }
+  const removed = [];
+  for (const s of (actions.remove_slugs || [])) {
+    if (s === slug) continue;
+    await env.DB.prepare('INSERT INTO removed_books (slug,replaced_by,removed_at) VALUES (?,?,?) ON CONFLICT(slug) DO UPDATE SET replaced_by=excluded.replaced_by,removed_at=excluded.removed_at')
+      .bind(s, slug, ts).run();
+    await env.DB.prepare('DELETE FROM published_books WHERE slug = ?').bind(s).run();
+    removed.push(s);
+  }
+  await env.DB.prepare('DELETE FROM removed_books WHERE slug = ?').bind(slug).run();
+  await adminLog(env, user, 'publish', slug, JSON.stringify({ removed, cross_links: crossLinks, quiz: quiz ? quiz.questions.length : 0 }));
+  const row = await getPublished(env, slug);
+  return json({ ok: true, slug, urls: { page: SITE_URL + '/books/' + slug + '/', full: fileUrl(request, slug, 'full'),
+    summary: summaryKey ? fileUrl(request, slug, 'summary') : null, cover: fileUrl(request, slug, 'cover') },
+    removed, cross_links: crossLinks, book: extrasPayload(request, row) });
+}
+async function handleBookExtras(request, env, slug) {
+  if (!SLUG_RE.test(slug)) return err('Invalid book slug.', 404);
+  const row = await getPublished(env, slug);
+  if (!row) {
+    const rem = await env.DB.prepare('SELECT slug,replaced_by FROM removed_books WHERE slug = ?').bind(slug).first();
+    if (rem) return json({ slug, removed: true, replaced_by: rem.replaced_by, has_summary: false, has_quiz: false });
+    return err('No published extras for this book.', 404);
+  }
+  return json(extrasPayload(request, row));
+}
+async function handleDynamicCatalogue(request, env) {
+  await ensureAdminTables(env);
+  const rows = await env.DB.prepare('SELECT * FROM published_books ORDER BY updated_at DESC').all();
+  const rem = await env.DB.prepare('SELECT slug FROM removed_books').all();
+  return json({ books: (rows.results || []).map(r => extrasPayload(request, r)),
+    removed_slugs: (rem.results || []).map(r => r.slug) });
+}
+async function handleBookFile(request, env, slug, kind) {
+  if (!SLUG_RE.test(slug) || !['full', 'summary', 'cover'].includes(kind)) return err('Not found.', 404);
+  const row = await getPublished(env, slug);
+  if (!row || !env.LEND_R2) return err('Not found.', 404);
+  const key = kind === 'full' ? row.full_key : kind === 'summary' ? row.summary_key : row.cover_key;
+  if (!key) return err('Not found.', 404);
+  const obj = await env.LEND_R2.get(key);
+  if (!obj) return err('Not found.', 404);
+  const type = kind === 'cover' ? 'image/jpeg' : 'application/epub+zip';
+  const headers = { 'Content-Type': type, 'Cache-Control': 'public, max-age=3600' };
+  if (kind !== 'cover') headers['Content-Disposition'] = 'attachment; filename="' + slug + (kind === 'summary' ? '-summary' : '') + '.epub"';
+  return new Response(obj.body, { headers });
+}
+async function handleQuizGet(request, env, slug) {
+  const row = await getPublished(env, slug);
+  if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
+  const qs = await env.DB.prepare('SELECT idx,q,options_json,ref,ref_type FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
+  let chapters = [];
+  try { chapters = JSON.parse(row.chapters_json || '[]'); } catch (e) {}
+  return json({ slug, title: row.title, author: row.author, chapters,
+    questions: (qs.results || []).map(r => ({ q: r.q, options: JSON.parse(r.options_json), ref: r.ref, refType: r.ref_type })) });
+}
+async function handleQuizCheck(request, env, slug) {
+  const body = await readBody(request);
+  if (!body || !Number.isInteger(body.index) || !Number.isInteger(body.answer)) return err('index and answer are required.');
+  await ensureAdminTables(env);
+  const r = await env.DB.prepare('SELECT answer,explain,ref,ref_type FROM quiz_questions WHERE book_id = ? AND idx = ?').bind(slug, body.index).first();
+  if (!r) return err('Question not found.', 404);
+  return json({ correct: body.answer === r.answer, correct_index: r.answer, explain: r.explain, ref: r.ref, refType: r.ref_type });
+}
+async function leaderboardRows(env, slug, userId) {
+  const rows = await env.DB.prepare(
+    'SELECT user_id,display_name,score,total,time_seconds,created_at FROM quiz_leaderboard WHERE book_id = ? ORDER BY score DESC, time_seconds ASC, created_at ASC LIMIT 50'
+  ).bind(slug).all();
+  return (rows.results || []).map((r, i) => ({ rank: i + 1, display_name: r.display_name, score: r.score,
+    total: r.total, time_seconds: r.time_seconds, created_at: r.created_at, is_you: !!userId && r.user_id === userId }));
+}
+async function handleQuizLeaderboard(request, env, slug) {
+  await ensureAdminTables(env);
+  const user = await getSessionUser(request, env);
+  return json({ slug, leaderboard: await leaderboardRows(env, slug, user && user.id) });
+}
+async function handleQuizSubmit(request, env, user, slug) {
+  if (await rateLimited(env, request, 'quiz-submit', 10)) return err('Too many submissions. Please wait a minute.', 429);
+  const body = await readBody(request);
+  if (!body || !Array.isArray(body.answers)) return err('answers array is required.');
+  const row = await getPublished(env, slug);
+  if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
+  if (body.answers.length !== row.quiz_count) return err('answers must cover every question.');
+  const time = Number(body.time_seconds);
+  if (!Number.isFinite(time) || time < 5 || time > 86400) return err('time_seconds out of range.');
+  const qs = await env.DB.prepare('SELECT idx,answer FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
+  let score = 0;
+  (qs.results || []).forEach(r => { if (body.answers[r.idx] === r.answer) score++; });
+  const name = cleanStr(body.display_name, 40) || cleanStr(user.name, 40) || 'পাঠক';
+  const t = now();
+  await env.DB.prepare('INSERT INTO quiz_leaderboard (book_id,user_id,display_name,score,total,time_seconds,created_at) VALUES (?,?,?,?,?,?,?)')
+    .bind(slug, user.id, name, score, row.quiz_count, Math.round(time), t).run();
+  const better = await env.DB.prepare(
+    'SELECT COUNT(*) AS c FROM quiz_leaderboard WHERE book_id = ? AND (score > ? OR (score = ? AND time_seconds < ?))'
+  ).bind(slug, score, score, Math.round(time)).first();
+  return json({ score, total: row.quiz_count, time_seconds: Math.round(time), rank: (better ? better.c : 0) + 1,
+    leaderboard: await leaderboardRows(env, slug, user.id) });
+}
+
+
 function route(path) {
   // returns [handler-group, params]
   const parts = path.split('/').filter(Boolean);
@@ -2248,6 +2540,15 @@ export default {
         }
         return finish(err('Not found.', 404));
       }
+
+      // --- admin panel + book packages + quiz (2026-12-23) ---
+      if (parts[0] === 'admin' && parts[1] === 'me' && method === 'GET') return finish(await handleAdminMe(request, env));
+      if (parts[0] === 'books' && parts[2] === 'extras' && parts.length === 3 && method === 'GET') return finish(await handleBookExtras(request, env, decodeURIComponent(parts[1] || '')));
+      if (parts[0] === 'catalogue' && parts[1] === 'dynamic' && method === 'GET') return finish(await handleDynamicCatalogue(request, env));
+      if (parts[0] === 'files' && parts.length === 3 && method === 'GET') return finish(await handleBookFile(request, env, decodeURIComponent(parts[1] || ''), parts[2]));
+      if (parts[0] === 'quiz' && parts.length === 2 && method === 'GET') return finish(await handleQuizGet(request, env, decodeURIComponent(parts[1] || '')));
+      if (parts[0] === 'quiz' && parts[2] === 'check' && method === 'POST') return finish(await handleQuizCheck(request, env, decodeURIComponent(parts[1] || '')));
+      if (parts[0] === 'quiz' && parts[2] === 'leaderboard' && method === 'GET') return finish(await handleQuizLeaderboard(request, env, decodeURIComponent(parts[1] || '')));
 
       // --- public ranking ---
       if (parts[0] === 'ranking' && method === 'GET') return finish(await handleRanking(request, env));
@@ -2351,6 +2652,8 @@ export default {
         if (parts[1] === 'admin' && parts[2] === 'decide' && method === 'POST') return finish(await handleLendAdminDecide(request, env, user));
         return finish(err('Not found.', 404));
       }
+      if (parts[0] === 'admin' && parts[1] === 'publish' && method === 'POST') return finish(await handleAdminPublish(request, env, user));
+      if (parts[0] === 'quiz' && parts[2] === 'submit' && method === 'POST') return finish(await handleQuizSubmit(request, env, user, decodeURIComponent(parts[1] || '')));
       if (parts[0] === 'stats' && method === 'GET') return finish(await handleStats(env, user));
       if (parts[0] === 'fix') {
         if (method === 'POST') return finish(await handleFixReport(request, env, user));
