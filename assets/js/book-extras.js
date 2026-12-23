@@ -57,7 +57,10 @@
     '.obx-btn{flex:1 1 150px;padding:13px 10px;border-radius:12px;border:2px solid var(--obx-green);background:var(--obx-green);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;line-height:1.35}',
     '.obx-btn.obx-alt{background:var(--obx-bg);color:var(--obx-green)}',
     '.obx.obx-dark .obx-btn.obx-alt{color:#7fc97f;border-color:#7fc97f}',
-    '.obx-btn[disabled]{opacity:.42;cursor:not-allowed}',  ].join('\n');
+    '.obx-btn[disabled]{opacity:.42;cursor:not-allowed}',
+    '.obx-downloads{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-6px 2px 16px;font-size:14px;font-weight:700}',
+    '.obx-downloads a{color:var(--obx-green);text-decoration:underline}',
+    '.obx.obx-dark .obx-downloads a{color:#7fc97f}',  ].join('\n');
   var styleEl = document.createElement('style');
   styleEl.textContent = CSS;
   document.head.appendChild(styleEl);
@@ -71,6 +74,35 @@
     return false;
   }
   function paintDark(root) { root.classList.toggle('obx-dark', isDark()); }
+
+
+  /* When a published (new) edition exists, the static hero buttons must
+     not keep serving the OLD file: অনলাইনে পড়ুন -> new full edition in
+     the reader, ডাউনলোড -> new full EPUB download, and the Our Reader
+     OPDS button (static feed = old edition) is hidden until sync. */
+  function repointHeroButtons(d) {
+    if (!d.full_url) return;
+    var cont = document.getElementById('continue-btn');
+    if (cont) {
+      cont.href = readerUrl(d.full_url, d.title);
+      var label = document.getElementById('read-btn-label');
+      if (label) {
+        label.setAttribute('data-bn', 'পূর্ণ বই পড়ুন');
+        label.setAttribute('data-en', 'Read Full Book');
+        label.textContent = 'পূর্ণ বই পড়ুন';
+      }
+      var pct = document.getElementById('continue-pct');
+      if (pct) { pct.textContent = ''; pct.classList.add('hidden'); }
+    }
+    var dl = document.querySelector('a[download][href$=".epub"]');
+    if (dl) dl.href = absUrl(d.full_download_url || (d.full_url + '?download=1'));
+    var opds = document.querySelector('a[href*="our-reader.vercel.app/opds"]');
+    if (opds) {
+      opds.style.display = 'none';
+      var note = opds.nextElementSibling;
+      if (note && note.tagName === 'P') note.style.display = 'none';
+    }
+  }
 
   /* ---------- mount ---------- */
   var mount = document.querySelector('[data-book-extras], #ob-book-extras');
@@ -116,7 +148,14 @@
             : '<button type="button" class="obx-btn obx-alt" disabled>কুইজ খেলুন</button>') +
           '</div>';
       }
+      html += '<div class="obx-downloads">' +
+        '<a href="' + esc(absUrl(d.full_download_url || (d.full_url + '?download=1'))) + '">পূর্ণ বই ডাউনলোড</a>' +
+        (d.has_summary
+          ? '<a href="' + esc(absUrl(d.summary_download_url || (d.summary_url + '?download=1'))) + '">সংক্ষেপ ডাউনলোড</a>'
+          : '') +
+        '</div>';
       mount.innerHTML = html;
+      repointHeroButtons(d);
     })
     .catch(function () { /* 404 / offline: existing page stays exactly as-is */ });
 

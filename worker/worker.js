@@ -66,6 +66,7 @@ function corsHeaders(request, env) {
     // "Failed to fetch" and the dashboard reports "Cannot reach the server".
     h['Access-Control-Allow-Headers'] = 'Content-Type, Authorization';
     h['Access-Control-Allow-Methods'] = 'GET, POST, PATCH, DELETE, OPTIONS';
+    h['Access-Control-Expose-Headers'] = 'Content-Length, Content-Range, Accept-Ranges, Content-Disposition';
   }
   return h;
 }
@@ -2243,7 +2244,11 @@ async function adminLog(env, user, action, slug, detail) {
   } catch (e) { /* log must never break publish */ }
 }
 function fileUrl(request, slug, kind) {
-  return new URL(request.url).origin + '/api/files/' + slug + '/' + kind;
+  // Real extension on purpose: reader.html only boots URLs ending in
+  // .epub/.opf, so extension-less /full and /summary were rejected with
+  // "preview not possible" even though the file itself served fine.
+  const ext = kind === 'cover' ? '.jpg' : '.epub';
+  return new URL(request.url).origin + '/api/files/' + slug + '/' + kind + ext;
 }
 function extrasPayload(request, row) {
   let cross = [], cats = [];
@@ -2260,6 +2265,8 @@ function extrasPayload(request, row) {
     full_url: row.full_key ? fileUrl(request, row.slug, 'full') : null,
     summary_url: row.summary_key ? fileUrl(request, row.slug, 'summary') : null,
     cover_url: row.cover_key ? fileUrl(request, row.slug, 'cover') : null,
+    full_download_url: row.full_key ? fileUrl(request, row.slug, 'full') + '?download=1' : null,
+    summary_download_url: row.summary_key ? fileUrl(request, row.slug, 'summary') + '?download=1' : null,
     full_size: row.full_size, summary_size: row.summary_size,
     cross_links: cross, removed: false, updated_at: row.updated_at,
   };
@@ -2832,19 +2839,48 @@ async function handleDynamicCatalogue(request, env) {
   }
   return json({ books, removed_slugs: removedSlugs });
 }
-async function handleBookFile(request, env, slug, kind) {
+async function handleBookFile(request, env, slug, kindRaw) {
+  // Accept both /full and /full.epub (old links have no extension).
+  const kind = String(kindRaw || '').replace(/\.(epub|jpe?g)$/i, '');
   if (!SLUG_RE.test(slug) || !['full', 'summary', 'cover'].includes(kind)) return err('Not found.', 404);
-  if (await getRemoved(env, slug)) return err('Not found.', 404);
   const row = await getPublished(env, slug);
   if (!row || !env.LEND_R2) return err('Not found.', 404);
   const key = kind === 'full' ? row.full_key : kind === 'summary' ? row.summary_key : row.cover_key;
   if (!key) return err('Not found.', 404);
+  const url = new URL(request.url);
+  const download = url.searchParams.get('download') === '1';
+  const type = kind === 'cover' ? 'image/jpeg' : 'application/epub+zip';
+  const filename = slug + (kind === 'summary' ? '-summary' : kind === 'cover' ? '-cover' : '') + (kind === 'cover' ? '.jpg' : '.epub');
+  const headers = {
+    'Content-Type': type,
+    'Cache-Control': 'public, max-age=3600',
+    'Accept-Ranges': 'bytes',
+    // Inline by default so the in-site reader (epub.js fetch) and cover
+    // <img> can use it; ?download=1 forces a save-as download instead.
+    'Content-Disposition': (download ? 'attachment' : 'inline') + '; filename="' + filename + '"',
+  };
+  // Range support (reader / download managers may ask for a slice).
+  const range = request.headers.get('Range');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (m && (m[1] || m[2])) {
+    const head = await env.LEND_R2.head(key);
+    if (!head) return err('Not found.', 404);
+    const size = head.size;
+    let start = m[1] ? parseInt(m[1], 10) : Math.max(0, size - parseInt(m[2], 10));
+    let end = m[1] && m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+    if (start > end || start >= size) {
+      return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+    }
+    const obj = await env.LEND_R2.get(key, { range: { offset: start, length: end - start + 1 } });
+    if (!obj) return err('Not found.', 404);
+    headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+    headers['Content-Length'] = String(end - start + 1);
+    return new Response(request.method === 'HEAD' ? null : obj.body, { status: 206, headers });
+  }
   const obj = await env.LEND_R2.get(key);
   if (!obj) return err('Not found.', 404);
-  const type = kind === 'cover' ? 'image/jpeg' : 'application/epub+zip';
-  const headers = { 'Content-Type': type, 'Cache-Control': 'public, max-age=3600' };
-  if (kind !== 'cover') headers['Content-Disposition'] = 'attachment; filename="' + slug + (kind === 'summary' ? '-summary' : '') + '.epub"';
-  return new Response(obj.body, { headers });
+  if (obj.size != null) headers['Content-Length'] = String(obj.size);
+  return new Response(request.method === 'HEAD' ? null : obj.body, { headers });
 }
 async function handleQuizGet(request, env, slug) {
   if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
@@ -2970,7 +3006,7 @@ export default {
       if (parts[0] === 'control' && parts[1] === 'panel' && method === 'GET') return finish(await handleAdminPanel(request, env));
       if (parts[0] === 'books' && parts[2] === 'extras' && parts.length === 3 && method === 'GET') return finish(await handleBookExtras(request, env, decodeURIComponent(parts[1] || '')));
       if (parts[0] === 'catalogue' && parts[1] === 'dynamic' && method === 'GET') return finish(await handleDynamicCatalogue(request, env));
-      if (parts[0] === 'files' && parts.length === 3 && method === 'GET') return finish(await handleBookFile(request, env, decodeURIComponent(parts[1] || ''), parts[2]));
+      if (parts[0] === 'files' && parts.length === 3 && (method === 'GET' || method === 'HEAD')) return finish(await handleBookFile(request, env, decodeURIComponent(parts[1] || ''), parts[2]));
       if (parts[0] === 'quiz' && parts.length === 2 && method === 'GET') return finish(await handleQuizGet(request, env, decodeURIComponent(parts[1] || '')));
       if (parts[0] === 'quiz' && parts[2] === 'check' && method === 'POST') return finish(await handleQuizCheck(request, env, decodeURIComponent(parts[1] || '')));
       if (parts[0] === 'quiz' && parts[2] === 'leaderboard' && method === 'GET') return finish(await handleQuizLeaderboard(request, env, decodeURIComponent(parts[1] || '')));
