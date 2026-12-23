@@ -99,6 +99,8 @@
     '.obx-ch-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--obx-soft);color:var(--obx-green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}',
     '.obx.obx-dark .obx-ch-num{color:#7fc97f}',
     '.obx-ch-arrow{margin-left:auto;color:var(--obx-muted);font-weight:700}',
+    '.obx-ch-more{width:100%;padding:13px;border:1.5px dashed var(--obx-green);border-radius:16px;background:var(--obx-soft);color:var(--obx-green);font-size:15.5px;font-weight:800;cursor:pointer;margin:2px 0 9px}',
+    '.obx.obx-dark .obx-ch-more{color:#7fc97f;border-color:#2fbf71}',
     '.obx-lb-row{display:flex;align-items:center;gap:11px;border:1px solid var(--obx-border);background:var(--obx-card);border-radius:16px;padding:12px 15px;margin:0 0 9px;font-size:15.5px}',
     '.obx-lb-rank{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--obx-soft);color:var(--obx-green);font-weight:800;display:flex;align-items:center;justify-content:center}',
     '.obx-lb-row.obx-top1 .obx-lb-rank{background:#f6c453;color:#5c4300}',
@@ -206,6 +208,7 @@
 
   /* ---------- quiz section (full-screen page) ---------- */
   var quiz = null, leaderboard = null;
+  var chaptersExpanded = false; // home সূচিপত্র: first 5 until সব অধ্যায় দেখুন
   var run = null; // {idx, answers, correct, streak, bestStreak, startedAt, pausedMs, pauseStart, timerId, finished}
 
   function elapsedSec() {
@@ -264,18 +267,35 @@
     }).join('');
   }
 
-  function chaptersHtml() {
+  /* Home সূচিপত্র collapses to the first 5 chapters so the leaderboard
+     stays in view; mid-quiz সূচিপত্র (collapsible=false) shows the full
+     list, since the reader opened it specifically to revise. */
+  function chaptersHtml(collapsible) {
     var chs = (quiz && quiz.chapters) || [];
     if (!chs.length) return '';
-    return '<h3 class="obx-sec-title">' + ICON.list + 'সূচিপত্র — অধ্যায় ধরে ঝালাই করুন</h3>' + chs.map(function (c, i) {
+    var LIMIT = 5;
+    var shown = (collapsible && !chaptersExpanded) ? chs.slice(0, LIMIT) : chs;
+    var html = '<h3 class="obx-sec-title">' + ICON.list + 'সূচিপত্র — অধ্যায় ধরে ঝালাই করুন</h3>' + shown.map(function (c, i) {
       return '<button type="button" class="obx-chapter" data-obx-chapter="' + i + '">' +
         '<span class="obx-ch-num">' + bn(i + 1) + '</span><span>' + esc(c.title || '') + '</span>' +
         '<span class="obx-ch-arrow">›</span></button>';
     }).join('');
+    if (collapsible && chs.length > LIMIT) {
+      html += '<button type="button" class="obx-ch-more" data-obx-ch-toggle aria-expanded="' + chaptersExpanded + '">' +
+        (chaptersExpanded ? 'কম দেখুন ▴' : 'সব অধ্যায় দেখুন (' + bn(chs.length) + 'টি) ▾') + '</button>';
+    }
+    return html;
   }
   function bindChapters(backView) {
     modal.querySelectorAll('[data-obx-chapter]').forEach(function (btn) {
       btn.addEventListener('click', function () { chapterView(+btn.getAttribute('data-obx-chapter'), backView); });
+    });
+    var toggle = modal.querySelector('[data-obx-ch-toggle]');
+    if (toggle) toggle.addEventListener('click', function () {
+      chaptersExpanded = !chaptersExpanded;
+      homeView();
+      var sec = modal.querySelector('[data-obx-ch-toggle]');
+      if (sec) sec.scrollIntoView({ block: 'center' });
     });
   }
 
@@ -291,7 +311,7 @@
       '<div class="obx-rule"><span class="obx-rule-ic obx-gold-ic">' + ICON.trophy + '</span>' +
       '<p>লিডারবোর্ডে <b>বেশি স্কোর আগে</b>; সমান স্কোর হলে — বিশেষ করে ' + bn(count) + '/' + bn(count) + ' পেলে — <b>কম সময়ে শেষ করলেই র‍্যাংক এগিয়ে</b>।</p></div></div>' +
       '<button type="button" class="obx-start" data-obx-start>▶ কুইজ শুরু করুন</button>' +
-      chaptersHtml() +
+      chaptersHtml(true) +
       '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড</h3>' +
       '<p class="obx-sec-sub">বেশি স্কোর আগে; সমান স্কোর হলে কম সময়ে শেষ করা খেলোয়াড়ই আগে।</p><div data-obx-lb>' +
       (leaderboard ? leaderboardHtml(leaderboard) : '<p>লোড হচ্ছে…</p>') + '</div></div>');
