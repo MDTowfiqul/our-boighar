@@ -209,23 +209,6 @@ layout: default
   </section>
   {% endif %}
 
-  {% assign related = site.books | where: "category", page.category %}
-  {% if related.size > 1 %}
-  <!-- READERS ALSO READ (same category, excluding this book) -->
-  <section class="mt-8">
-    <h2 class="serif text-xl font-semibold mb-3 flex items-center gap-2"><svg class="ob-ic ob-ic-lg" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span data-bn="পাঠকরা আরও পড়ছেন" data-en="Readers Also Read">পাঠকরা আরও পড়ছেন</span></h2>
-    <div class="flex gap-4 overflow-x-auto no-scrollbar snap-x scroll-pl-3 sm:scroll-pl-0 pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
-      {% assign shown = 0 %}
-      {% for r in related %}{% unless r.url == page.url %}{% assign shown = shown | plus: 1 %}{% if shown > 12 %}{% break %}{% endif %}
-      <a href="{{ r.url | relative_url }}" class="snap-start shrink-0 w-[132px] sm:w-[152px] group">
-        <div class="rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]"><img src="{{ r.cover | relative_url }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105"></div>
-        <span class="block text-[13px] font-bold mt-2 leading-snug line-clamp-2">{{ r.title }}</span>
-        <span class="block text-xs text-neutral-500 dark:text-neutral-400 line-clamp-1">{{ r.author }}</span>
-      </a>
-      {% endunless %}{% endfor %}
-    </div>
-  </section>
-  {% endif %}
 
   <!-- NOTICE -->
   <section class="border border-amber-200 dark:border-neutral-700 bg-amber-50 dark:bg-neutral-800 rounded-2xl p-4 mt-8 text-[13px] text-neutral-600 dark:text-neutral-300">
