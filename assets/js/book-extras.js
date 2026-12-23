@@ -64,35 +64,75 @@
     '.obx.obx-dark .obx-cross a{color:#7fc97f}',
     '.obx-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-end;justify-content:center}',
     '@media(min-width:640px){.obx-overlay{align-items:center;padding:16px}}',
-    '.obx-modal{background:var(--obx-bg);color:var(--obx-fg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;box-shadow:0 12px 40px rgba(0,0,0,.35)}',
+    '.obx-modal{background:var(--obx-bg);color:var(--obx-fg);width:100%;max-width:560px;max-height:94vh;overflow-y:auto;border-radius:22px 22px 0 0;box-shadow:0 16px 48px rgba(0,0,0,.4)}',
     '@media(min-width:640px){.obx-modal{border-radius:18px}}',
-    '.obx-banner{background:var(--obx-green);color:#fff;padding:18px 20px 14px;border-radius:18px 18px 0 0;position:relative}',
-    '.obx-banner h2{margin:0;font-size:21px;line-height:1.4}',
-    '.obx-banner p{margin:4px 0 0;opacity:.88;font-size:14px}',
-    '.obx-close{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.18);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}',
+    '.obx-banner{background:linear-gradient(135deg,#0b6e2f,#006400 55%,#004d00);color:#fff;padding:22px 20px 18px;border-radius:22px 22px 0 0;position:relative;overflow:hidden;text-align:center}',
+    '.obx-banner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.14) 0 34px,transparent 35px),radial-gradient(circle at 88% 12%,rgba(255,255,255,.10) 0 46px,transparent 47px),radial-gradient(circle at 78% 92%,rgba(255,255,255,.12) 0 30px,transparent 31px),radial-gradient(circle at 22% 96%,rgba(255,255,255,.08) 0 52px,transparent 53px)}',
+    '.obx-banner>*{position:relative;z-index:1}',
+    '.obx-banner-icon{width:58px;height:58px;margin:0 auto 10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:16px;display:flex;align-items:center;justify-content:center}',
+    '.obx-banner-icon svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+    '.obx-banner h2{margin:0;font-size:22px;line-height:1.45;font-weight:800}',
+    '.obx-banner p{margin:4px 0 0;opacity:.92;font-size:14.5px}',
+    '.obx-pill{display:inline-block;margin-top:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:4px 14px;font-size:13.5px;font-weight:700}',
+    '.obx-close{position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,.2);border:0;color:#fff;width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer}',
     '.obx-body{padding:16px 20px 22px}',
-    '.obx-card{border:1px solid var(--obx-border);background:var(--obx-soft);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;line-height:1.65}',
+    '.obx-card{border:1px solid var(--obx-border);background:var(--obx-soft);border-radius:16px;padding:14px 16px;margin:0 0 14px;font-size:15px;line-height:1.65;box-shadow:0 2px 10px rgba(0,60,0,.06)}',
+    '.obx-rule{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--obx-border)}',
+    '.obx-rule:last-child{border-bottom:0;padding-bottom:2px}',
+    '.obx-rule:first-child{padding-top:2px}',
+    '.obx-rule-ic{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--obx-green);display:flex;align-items:center;justify-content:center}',
+    '.obx-rule-ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    '.obx-rule b{display:block;font-size:15.5px}',
+    '.obx-rule span{color:var(--obx-muted);font-size:14px;line-height:1.55}',
     '.obx-card h3{margin:0 0 6px;font-size:16px;color:var(--obx-green)}',
     '.obx.obx-dark .obx-card h3{color:#7fc97f}',
-    '.obx-start{width:100%;padding:14px;border:0;border-radius:12px;background:var(--obx-green);color:#fff;font-size:17px;font-weight:700;cursor:pointer}',
-    '.obx-chapter{display:block;width:100%;text-align:left;background:var(--obx-bg);color:var(--obx-fg);border:1px solid var(--obx-border);border-radius:10px;padding:11px 13px;margin:0 0 8px;font-size:15px;cursor:pointer}',
-    '.obx-lb{width:100%;border-collapse:collapse;font-size:15px}',
-    '.obx-lb td,.obx-lb th{padding:7px 6px;border-bottom:1px solid var(--obx-border);text-align:left}',
-    '.obx-lb tr.obx-you{background:var(--obx-soft);font-weight:700}',
-    '.obx-progress{height:9px;background:var(--obx-soft);border-radius:99px;overflow:hidden;margin:0 0 10px}',
-    '.obx-progress i{display:block;height:100%;background:var(--obx-green);transition:width .3s}',
-    '.obx-meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--obx-muted);margin:0 0 10px;flex-wrap:wrap}',
+    '.obx-start{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#0b7a34,#006400);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,100,0,.35)}',
+    '.obx-chapter{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--obx-bg);color:var(--obx-fg);border:1px solid var(--obx-border);border-radius:14px;padding:11px 13px;margin:0 0 8px;font-size:15px;cursor:pointer;box-shadow:0 1px 5px rgba(0,60,0,.05)}',
+    '.obx-ch-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--obx-soft);color:var(--obx-green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}',
+    '.obx.obx-dark .obx-ch-num{color:#7fc97f}',
+    '.obx-ch-arrow{margin-left:auto;color:var(--obx-muted);font-weight:700}',
+    '.obx-lb-row{display:flex;align-items:center;gap:11px;border:1px solid var(--obx-border);background:var(--obx-bg);border-radius:14px;padding:10px 13px;margin:0 0 8px;font-size:15px}',
+    '.obx-lb-rank{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--obx-soft);color:var(--obx-green);font-weight:800;display:flex;align-items:center;justify-content:center}',
+    '.obx-lb-row.obx-top1 .obx-lb-rank{background:#f6c453;color:#5c4300}',
+    '.obx-lb-row.obx-top2 .obx-lb-rank{background:#d9dee3;color:#3d454d}',
+    '.obx-lb-row.obx-top3 .obx-lb-rank{background:#e0aa7e;color:#5c3a17}',
+    '.obx-lb-name{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    '.obx-lb-you-badge{background:var(--obx-green);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:2px}',
+    '.obx-lb-row.obx-you{border-color:var(--obx-green);background:var(--obx-soft);box-shadow:0 0 0 1.5px var(--obx-green)}',
+    '.obx-lb-score{font-weight:800;color:var(--obx-green)}',
+    '.obx.obx-dark .obx-lb-score{color:#7fc97f}',
+    '.obx-lb-time{color:var(--obx-muted);font-size:13.5px}',
+    '.obx-lb-empty{text-align:center;border:1.5px dashed var(--obx-border);border-radius:16px;padding:22px 14px;color:var(--obx-muted)}',
+    '.obx-lb-empty b{display:block;color:var(--obx-fg);font-size:16px;margin-bottom:4px}',
+    '.obx-progress{height:11px;background:var(--obx-soft);border:1px solid var(--obx-border);border-radius:99px;overflow:hidden;margin:0 0 12px}',
+    '.obx-progress i{display:block;height:100%;background:linear-gradient(90deg,#0b7a34,#37b24d);border-radius:99px;transition:width .35s}',
+    '.obx-meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--obx-muted);margin:0 0 14px;flex-wrap:wrap}',
+    '.obx-stat{display:inline-flex;align-items:center;gap:6px;background:var(--obx-soft);border:1px solid var(--obx-border);border-radius:99px;padding:4px 12px;font-weight:700;color:var(--obx-fg)}',
+    '.obx-stat svg{width:15px;height:15px;stroke:var(--obx-green);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
+    '.obx-stat.obx-flame svg{stroke:#e8590c;fill:#ffa94d}',
     '.obx-q{font-size:18px;font-weight:700;line-height:1.6;margin:0 0 14px}',
-    '.obx-opt{display:block;width:100%;text-align:left;background:var(--obx-bg);color:var(--obx-fg);border:1.5px solid var(--obx-border);border-radius:11px;padding:12px 14px;margin:0 0 9px;font-size:16px;cursor:pointer;line-height:1.5}',
-    '.obx-opt.obx-correct{border-color:var(--obx-green);background:var(--obx-soft);font-weight:700}',
+    '.obx-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--obx-bg);color:var(--obx-fg);border:1.5px solid var(--obx-border);border-radius:14px;padding:12px 14px;margin:0 0 9px;font-size:16px;cursor:pointer;line-height:1.5;box-shadow:0 1px 5px rgba(0,60,0,.05)}',
+    '.obx-opt-badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--obx-soft);color:var(--obx-green);font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center}',
+    '.obx.obx-dark .obx-opt-badge{color:#7fc97f}',
+    '.obx-opt.obx-correct{border-color:var(--obx-green);background:var(--obx-soft);font-weight:700;box-shadow:0 0 0 1.5px var(--obx-green)}',
+    '.obx-opt.obx-correct .obx-opt-badge{background:var(--obx-green);color:#fff}',
     '.obx-opt.obx-wrong{border-color:var(--obx-red);color:var(--obx-red);font-weight:700}',
+    '.obx-opt.obx-wrong .obx-opt-badge{background:var(--obx-red);color:#fff}',
     '.obx-opt[disabled]{cursor:default;opacity:.85}',
-    '.obx-feedback{border-radius:11px;padding:12px 14px;margin:4px 0 14px;font-size:15px;line-height:1.65;border:1px solid var(--obx-border);background:var(--obx-soft)}',
+    '.obx-feedback{border-radius:16px;padding:14px 16px;margin:6px 0 14px;font-size:15px;line-height:1.65;border:1.5px solid var(--obx-green);background:var(--obx-soft)}',
+    '.obx-feedback.obx-bad{border-color:var(--obx-red)}',
+    '.obx-feedback h4{margin:0 0 5px;font-size:16.5px;color:var(--obx-green)}',
+    '.obx.obx-dark .obx-feedback h4{color:#7fc97f}',
+    '.obx-feedback.obx-bad h4{color:var(--obx-red)}',
     '.obx-ref{color:#8b0000;font-weight:700}',
+    '.obx-ref.obx-ref-hadith{color:#2e5f8a}',
     '.obx.obx-dark .obx-ref{color:#ff9e9e}',
+    '.obx.obx-dark .obx-ref.obx-ref-hadith{color:#90caf9}',
     '.obx-next{width:100%;padding:13px;border:0;border-radius:12px;background:var(--obx-green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}',
     '.obx-ghost{width:100%;padding:11px;border:1.5px solid var(--obx-border);border-radius:12px;background:transparent;color:var(--obx-fg);font-size:15px;font-weight:700;cursor:pointer;margin-top:9px}',
-    '.obx-score{font-size:34px;font-weight:800;text-align:center;color:var(--obx-green);margin:6px 0}',
+    '.obx-trophy{width:74px;height:74px;margin:4px auto 8px;background:var(--obx-soft);border:1.5px solid var(--obx-border);border-radius:50%;display:flex;align-items:center;justify-content:center}',
+    '.obx-trophy svg{width:38px;height:38px;stroke:#e6a817;fill:#ffe8a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+    '.obx-score{font-size:40px;font-weight:800;text-align:center;color:var(--obx-green);margin:2px 0 8px}',
     '.obx.obx-dark .obx-score{color:#7fc97f}',
     '.obx-input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid var(--obx-border);border-radius:11px;font-size:16px;background:var(--obx-bg);color:var(--obx-fg);margin:0 0 10px}',
     '.obx-err{color:var(--obx-red);font-size:15px;line-height:1.6}',
@@ -197,11 +237,24 @@
   }
   function onKey(e) { if (e.key === 'Escape') closeQuiz(); }
 
+
+  var ICON = {
+    book: '<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg>',
+    flame: '<svg viewBox="0 0 24 24"><path d="M12 22c4.4 0 7-2.8 7-6.8 0-3-1.9-5.4-3.4-7.2C14.2 6.3 13 4.6 13 2c-3 2-4.6 4.4-4.7 7-.9-.6-1.6-1.5-2-2.7C5.2 8 5 10 5 12.2 5 17.6 7.6 22 12 22z"/></svg>',
+    list: '<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>'
+  };
+
   function banner(sub) {
+    var count = quiz && quiz.questions ? quiz.questions.length : (extras && extras.quiz_count);
     return '<div class="obx-banner"><button type="button" class="obx-close" data-obx-close aria-label="বন্ধ করুন">✕</button>' +
+      '<div class="obx-banner-icon">' + ICON.book + '</div>' +
       '<h2>' + esc((quiz && quiz.title) || (extras && extras.title) || '') + '</h2>' +
-      '<p>' + esc((quiz && quiz.author) || (extras && extras.author) || '') +
-      (sub ? ' • ' + esc(sub) : '') + '</p></div>';
+      '<p>' + esc((quiz && quiz.author) || (extras && extras.author) || '') + '</p>' +
+      '<span class="obx-pill">বইভিত্তিক কুইজ' + (count ? ' · ' + bn(count) + 'টি প্রশ্ন' : '') +
+      (sub ? ' · ' + esc(sub) : '') + '</span></div>';
   }
   function setView(html) {
     modal.innerHTML = html;
@@ -212,16 +265,18 @@
   }
 
   function leaderboardHtml(rows) {
-    if (!rows || !rows.length) return '<p>এখনো কেউ কুইজটি খেলেননি — প্রথম হোন!</p>';
+    if (!rows || !rows.length) return '<div class="obx-lb-empty"><b>এখনো কেউ খেলেনি!</b>প্রথম খেলে লিডারবোর্ডের শীর্ষে উঠুন।</div>';
     var sorted = rows.slice().sort(function (a, b) {
       return (b.score - a.score) || ((a.time_seconds || 0) - (b.time_seconds || 0));
     });
-    return '<table class="obx-lb"><tr><th>ক্রম</th><th>নাম</th><th>স্কোর</th><th>সময়</th></tr>' +
-      sorted.map(function (r, i) {
-        return '<tr' + (r.is_you ? ' class="obx-you"' : '') + '><td>' + bn(i + 1) + '</td><td>' +
-          esc(r.display_name || 'অজ্ঞাত') + (r.is_you ? ' (আপনি)' : '') + '</td><td>' +
-          bn(r.score) + '/' + bn(r.total) + '</td><td>' + fmtTime(r.time_seconds || 0) + '</td></tr>';
-      }).join('') + '</table>';
+    return sorted.map(function (r, i) {
+      return '<div class="obx-lb-row' + (i < 3 ? ' obx-top' + (i + 1) : '') + (r.is_you ? ' obx-you' : '') + '">' +
+        '<span class="obx-lb-rank">' + bn(i + 1) + '</span>' +
+        '<span class="obx-lb-name">' + esc(r.display_name || 'অজ্ঞাত') +
+        (r.is_you ? '<span class="obx-lb-you-badge">আপনি</span>' : '') + '</span>' +
+        '<span class="obx-lb-score">' + bn(r.score) + '/' + bn(r.total) + '</span>' +
+        '<span class="obx-lb-time">' + fmtTime(r.time_seconds || 0) + '</span></div>';
+    }).join('');
   }
 
   function chaptersHtml() {
@@ -229,7 +284,8 @@
     if (!chs.length) return '';
     return '<h3 class="obx-sec-title">সূচিপত্র — অধ্যায় ধরে ঝালাই করুন</h3>' + chs.map(function (c, i) {
       return '<button type="button" class="obx-chapter" data-obx-chapter="' + i + '">' +
-        bn(i + 1) + '. ' + esc(c.title || '') + '</button>';
+        '<span class="obx-ch-num">' + bn(i + 1) + '</span><span>' + esc(c.title || '') + '</span>' +
+        '<span class="obx-ch-arrow">›</span></button>';
     }).join('');
   }
   function bindChapters(backView) {
@@ -241,9 +297,14 @@
   function homeView() {
     resumeTimer();
     var count = quiz.questions.length;
-    setView(banner(bn(count) + 'টি প্রশ্ন') + '<div class="obx-body">' +
-      '<div class="obx-card"><h3>নিয়ম</h3>প্রতিটি প্রশ্নে একটি করে উত্তর বাছুন — সঙ্গে সঙ্গে সঠিক উত্তর, ব্যাখ্যা ও কুরআন/হাদিসের সূত্র দেখতে পাবেন। ' +
-      'সময় গণনা চলবে; মাঝপথে সূচিপত্র খুললে সময় থেমে থাকবে। শেষে স্কোর জমা দিলে লিডারবোর্ডে নাম উঠবে।</div>' +
+    setView(banner() + '<div class="obx-body">' +
+      '<div class="obx-card">' +
+      '<div class="obx-rule"><span class="obx-rule-ic">' + ICON.check + '</span><div><b>৪টি অপশন, সূত্রসহ ব্যাখ্যা</b>' +
+      '<span>প্রতিটি উত্তরে সঙ্গে সঙ্গে সঠিক উত্তর, ব্যাখ্যা ও কুরআন/হাদিসের সূত্র।</span></div></div>' +
+      '<div class="obx-rule"><span class="obx-rule-ic">' + ICON.clock + '</span><div><b>সময় গণনা</b>' +
+      '<span>কুইজ চলাকালে সময় গণনা হবে; মাঝপথে সূচিপত্র খুললে সময় থেমে থাকবে।</span></div></div>' +
+      '<div class="obx-rule"><span class="obx-rule-ic">' + ICON.trophy + '</span><div><b>লিডারবোর্ড</b>' +
+      '<span>বেশি স্কোর আগে; পূর্ণ স্কোরে কম সময়ে শেষ করলেই র‍্যাংক এগিয়ে।</span></div></div></div>' +
       '<button type="button" class="obx-start" data-obx-start>▶ কুইজ শুরু করুন</button>' +
       chaptersHtml() +
       '<h3 class="obx-sec-title">লিডারবোর্ড</h3><div data-obx-lb>' +
@@ -282,13 +343,13 @@
     var q = quiz.questions[run.idx];
     setView(banner('প্রশ্ন ' + bn(run.idx + 1) + ' / ' + bn(total)) + '<div class="obx-body">' +
       '<div class="obx-progress"><i style="width:' + Math.round(run.idx / total * 100) + '%"></i></div>' +
-      '<div class="obx-meta"><span>সময়: <strong data-obx-time>' + fmtTime(elapsedSec()) + '</strong></span>' +
-      '<span>সঠিক: ' + bn(run.correct) + '</span>' +
-      '<span>ধারাবাহিক: ' + bn(run.streak) + '</span></div>' +
+      '<div class="obx-meta"><span class="obx-stat">' + ICON.clock + '<span data-obx-time>' + fmtTime(elapsedSec()) + '</span></span>' +
+      '<span class="obx-stat">' + ICON.check + bn(run.correct) + ' সঠিক</span>' +
+      '<span class="obx-stat obx-flame">' + ICON.flame + bn(run.streak) + '</span></div>' +
       '<p class="obx-q">' + esc(q.q || q.question || '') + '</p>' +
       '<div data-obx-opts>' + (q.options || []).map(function (o, i) {
         return '<button type="button" class="obx-opt" data-obx-opt="' + i + '">' +
-          bn(i + 1) + '. ' + esc(o) + '</button>';
+          '<span class="obx-opt-badge">' + bn(i + 1) + '</span><span>' + esc(o) + '</span></button>';
       }).join('') + '</div>' +
       '<div data-obx-feedback></div>' +
       ((quiz.chapters || []).length
@@ -350,10 +411,10 @@
     var refType = r.refType === 'quran' ? 'কুরআন' : r.refType === 'hadith' ? 'হাদিস' : (r.refType || '');
     var fb = modal.querySelector('[data-obx-feedback]');
     var last = run.idx >= quiz.questions.length - 1;
-    fb.innerHTML = '<div class="obx-feedback"><strong>' +
-      (r.correct ? 'সঠিক উত্তর!' : 'ভুল হয়েছে।') + '</strong>' +
-      (r.explain ? '<br>' + esc(r.explain) : '') +
-      (r.ref ? '<br><span class="obx-ref">সূত্র: ' + esc(refType ? refType + ' — ' : '') + esc(r.ref) + '</span>' : '') +
+    fb.innerHTML = '<div class="obx-feedback' + (r.correct ? '' : ' obx-bad') + '"><h4>' +
+      (r.correct ? 'সঠিক উত্তর!' : 'ভুল হয়েছে।') + '</h4>' +
+      (r.explain ? esc(r.explain) : '') +
+      (r.ref ? '<br><span class="obx-ref' + (r.refType === 'hadith' ? ' obx-ref-hadith' : '') + '">সূত্র: ' + esc(refType ? refType + ' — ' : '') + esc(r.ref) + '</span>' : '') +
       '</div><button type="button" class="obx-next" data-obx-next>' +
       (last ? 'ফলাফল দেখুন' : 'পরের প্রশ্ন') + '</button>';
     fb.querySelector('[data-obx-next]').addEventListener('click', function () {
@@ -373,10 +434,12 @@
     try { me = JSON.parse(localStorage.getItem('ob_me') || 'null'); } catch (e) {}
     var signedIn = !!token();
     setView(banner('ফলাফল') + '<div class="obx-body">' +
-      '<p style="text-align:center;margin:0">আপনার স্কোর</p>' +
+      '<div class="obx-trophy">' + ICON.trophy + '</div>' +
+      '<p style="text-align:center;margin:0;color:var(--obx-muted);font-weight:700">আপনার স্কোর</p>' +
       '<p class="obx-score">' + bn(run.correct) + ' / ' + bn(total) + '</p>' +
-      '<div class="obx-meta" style="justify-content:center;gap:18px"><span>সময়: ' + fmtTime(secs) + '</span>' +
-      '<span>সেরা ধারাবাহিক: ' + bn(run.bestStreak) + '</span></div>' +
+      '<div class="obx-meta" style="justify-content:center;gap:10px">' +
+      '<span class="obx-stat">' + ICON.clock + fmtTime(secs) + '</span>' +
+      '<span class="obx-stat obx-flame">' + ICON.flame + 'সেরা ধারাবাহিক ' + bn(run.bestStreak) + '</span></div>' +
       (signedIn
         ? '<label style="display:block;font-weight:700;margin:0 0 6px">লিডারবোর্ডে যে নাম দেখাবে</label>' +
           '<input class="obx-input" data-obx-name maxlength="40" value="' + esc((me && me.name) || '') + '" placeholder="আপনার নাম">' +
