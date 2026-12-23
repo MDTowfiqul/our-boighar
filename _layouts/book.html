@@ -92,6 +92,7 @@ layout: default
        only when this book has published extras; other pages unchanged) -->
   <div id="ob-book-extras" data-book-extras data-book-slug="{{ page.book_id }}"></div>
   <script src="{{ '/assets/js/book-extras.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
+  <script src="{{ '/assets/js/book-overlay.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
 
   <!-- ABOUT -->
   <section class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 sm:p-6 mt-4">
@@ -208,7 +209,6 @@ layout: default
     </div>
   </section>
   {% endif %}
-
 
   <!-- NOTICE -->
   <section class="border border-amber-200 dark:border-neutral-700 bg-amber-50 dark:bg-neutral-800 rounded-2xl p-4 mt-8 text-[13px] text-neutral-600 dark:text-neutral-300">
