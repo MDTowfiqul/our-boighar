@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-23T05:39:00+06:00",
+      "time": "2026-12-24T05:39:00+06:00",
       "kind": "single",
-      "book_id": "islamer-shoktir-utsho",
-      "caption": "ইসলামের শক্তির উৎস\n\nইসলামের শক্তির উৎস — সাইয়েদ আবুল আ’লা মওদুদীর প্রখ্যাত প্রবন্ধ (মূল রচনা ১৯২১, প্রকাশকাল ১৯২৭): ইসলামের প্রকৃত শক্তি কোথায় নিহিত এবং মুসলিম উম্মাহর জাগরণের ভিত্তি কী — তার বিশ্লেষণ। আধুনিক প্রকাশনী প্রকাশিত।\n\nলেখক: সাইয়েদ আবুল আ'লা মওদুদী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/islamer-shoktir-utsho/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islamer-shoktir-utsho.jpg"
+      "book_id": "the-quran-and-modern-science",
+      "caption": "The Quran And Modern Science\n\nইংরেজিতে লেখা এই বইটি দাওয়াহ বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Dr. Maurice Bucaille\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-quran-and-modern-science/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-quran-and-modern-science.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-23T12:22:00+06:00",
+      "time": "2026-12-24T12:22:00+06:00",
       "kind": "single",
-      "book_id": "islami-rashtro-bebostha",
-      "caption": "ইসলামী রাষ্ট্র ব্যবস্থা\n\nইসলামী রাষ্ট্র ব্যবস্থা — ড. আবদুল করিম জায়দানের রচনা; ইসলামী রাষ্ট্রের কাঠামো, খলিফার নির্বাচন, শূরা ও নাগরিক অধিকারের ফিকহি বিশ্লেষণ।\n\nলেখক: ড. আবদুল করিম জায়দান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/islami-rashtro-bebostha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islami-rashtro-bebostha.jpg"
+      "book_id": "shikkha-sahitya-o-songskriti",
+      "caption": "শিক্ষা সাহিত্য ও সংস্কৃতি\n\nশিক্ষা সাহিত্য ও সংস্কৃতি — মাওলানা মুহাম্মাদ আবদুর রহীমের (রহ.) প্রবন্ধগ্রন্থ; ইসলামী দৃষ্টিভঙ্গিতে শিক্ষা, সাহিত্য ও সংস্কৃতির মূল্যায়ন।\n\nলেখক: মওলানা মুহাম্মাদ আবদুর রহীম (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/shikkha-sahitya-o-songskriti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-shikkha-sahitya-o-songskriti.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-23T16:09:00+06:00",
+      "time": "2026-12-24T16:09:00+06:00",
       "kind": "category",
-      "category": "Biography",
+      "category": "Manners & Character",
       "book_ids": [
-        "a-short-biography-of-prophet-muhammad",
-        "omar-ra-somporke-150-shikkhaniyo-ghotona",
-        "shahosi-manusher-golpo-vol-4"
+        "je-sokal-haramke-manush-halka-mone-kore",
+        "haram-kabira-gunah",
+        "bidat-dorpon"
       ],
-      "caption": "জীবনী — বইয়ের সংগ্রহ\n\nভালো মানুষের জীবন পড়লে নিজের জীবনেও পথের দিশা মেলে। এই বিভাগে নবী-রাসূল, সাহাবী ও মনীষীদের জীবনীর বই আছে, যা পড়লে তাঁদের ত্যাগ, চরিত্র ও নেতৃত্ব থেকে অনেক কিছু শেখা যায়।\n\nআজকের তিনটি বই:\n\n১। A short Biography of Prophet Muhammad (ﷺ) — Imran\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/a-short-biography-of-prophet-muhammad/\n২। ওমর (রাঃ) সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা — আহমদ আবদুল আলী তাহতাভী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/omar-ra-somporke-150-shikkhaniyo-ghotona/\n৩। সাহসী মানুষের গল্প (৪র্থ খণ্ড) — মোশাররফ হোসেন খান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shahosi-manusher-golpo-vol-4/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-a-short-biography-of-prophet-muhammad.jpg"
+      "caption": "আখলাক ও চরিত্র — বইয়ের সংগ্রহ\n\nভালো আখলাক ঈমানের অর্ধেক। এই বিভাগের বইগুলো চরিত্র, আচার-ব্যবহার ও মানুষের সঙ্গে ভালো ব্যবহার নিয়ে লেখা। পড়লে নিজের ভেতরটা বদলাতে সাহায্য করবে।\n\nআজকের তিনটি বই:\n\n১। যে সকল হারামকে মানুষ হালকা মনে করে — শাইখ মুহাম্মাদ সালেহ আল-মুনাজ্জিদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/je-sokal-haramke-manush-halka-mone-kore/\n২। হারাম ও কবিরা গুনাহ — মোস্তাফিজুর রহমান বিন আব্দুল আজিজ আল-মাদানী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/haram-kabira-gunah/\n৩। বিদআত দর্পণ — আবদুল হামীদ ফাইযী আল-মাদানী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bidat-dorpon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-je-sokal-haramke-manush-halka-mone-kore.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-23T17:45:00+06:00",
+      "time": "2026-12-24T17:45:00+06:00",
       "kind": "single",
-      "book_id": "songsar-sukher-hoy-purusher-gune",
-      "caption": "সংসার সুখের হয় পুরুষের গুণে\n\nসংসার সুখের হয় পুরুষের গুণে — মাসুদা সুলতানা রুমীর পারিবারিক নির্দেশিকা; সুখী দাম্পত্য ও সংসার গঠনে পুরুষের ভূমিকা ও গুণাবলী নিয়ে আলোচনা।\n\nলেখক: মাসুদা সুলতানা রুমী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/songsar-sukher-hoy-purusher-gune/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-songsar-sukher-hoy-purusher-gune.jpg"
+      "book_id": "al-adab-al-mufrad-with-full-commentary",
+      "caption": "Al-Adab al-Mufrad with Full Commentary\n\nইংরেজিতে লেখা এই বইটি হাদীস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Adil Salahi\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/al-adab-al-mufrad-with-full-commentary/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-adab-al-mufrad-with-full-commentary.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-23T19:05:00+06:00",
+      "time": "2026-12-24T19:05:00+06:00",
       "kind": "tip",
-      "tip": "বই ডাউনলোড করে অফলাইনে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: বই ডাউনলোড করে অফলাইনে পড়ুন\n\nইন্টারনেট না থাকলেও পড়া থামবে না — বইটি একবার ডাউনলোড করে রাখলেই হলো। যাতায়াতের সময় বা নেট না থাকলে ডাউনলোড করা বইগুলো Our Reader-এ অফলাইনে পড়া যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বাচ্চাদের জন্য বই বাছুন",
+      "caption": "ইবুক পড়ার টিপস: বাচ্চাদের জন্য বই বাছুন\n\nবাচ্চাদের ছোট ছোট গল্প আর জীবনীর বই দিয়ে শুরু করান। প্রতিদিন ঘুমের আগে একটু পড়ে শোনালে বইয়ের প্রতি ভালোবাসা গড়ে ওঠে। বইঘরে বাচ্চাদের উপযোগী বইও পাবেন।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
