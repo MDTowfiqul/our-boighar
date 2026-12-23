@@ -2694,7 +2694,7 @@ async function handleAdminBooks(request, env, user) {
   if (q) books = books.filter(b => [b.slug, b.title, b.title_en, b.author, b.category]
     .some(v => String(v || '').toLowerCase().includes(q)));
   const total = books.length;
-  books = books.slice(0, 100);
+  books = books.slice(0, 10);
   return json({ ok: true, total, books });
 }
 function parseCategories(body, category) {
