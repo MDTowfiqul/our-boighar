@@ -1,5 +1,4 @@
-/* Our Boighar — book extras: three buttons (পূর্ণ বই / সংক্ষেপ / কুইজ)
-   and cross-links. কুইজ navigates to the dedicated full-screen quiz
+/* Our Boighar — book extras: three buttons (পূর্ণ বই / সংক্ষেপ / কুইজ). কুইজ navigates to the dedicated full-screen quiz
    page (/quiz/?book=<slug>, assets/js/quiz-page.js) — no popup.
    Loaded on book pages; renders nothing when the book has no extras,
    so existing pages stay unchanged. No external CDN. */
@@ -58,11 +57,7 @@
     '.obx-btn{flex:1 1 150px;padding:13px 10px;border-radius:12px;border:2px solid var(--obx-green);background:var(--obx-green);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-align:center;text-decoration:none;line-height:1.35}',
     '.obx-btn.obx-alt{background:var(--obx-bg);color:var(--obx-green)}',
     '.obx.obx-dark .obx-btn.obx-alt{color:#7fc97f;border-color:#7fc97f}',
-    '.obx-btn[disabled]{opacity:.42;cursor:not-allowed}',
-    '.obx-cross{margin:6px 0 16px;font-size:15px}',
-    '.obx-cross a{color:var(--obx-green);font-weight:700}',
-    '.obx.obx-dark .obx-cross a{color:#7fc97f}',
-  ].join('\n');
+    '.obx-btn[disabled]{opacity:.42;cursor:not-allowed}',  ].join('\n');
   var styleEl = document.createElement('style');
   styleEl.textContent = CSS;
   document.head.appendChild(styleEl);
@@ -107,8 +102,7 @@
       extras = d;
       if (!d || d.removed) return;
       var hasButtons = d.has_summary || d.has_quiz;
-      var cross = Array.isArray(d.cross_links) ? d.cross_links.filter(function (c) { return c && c.slug; }) : [];
-      if (!hasButtons && !cross.length) return;
+      if (!hasButtons) return;
       var html = '';
       if (hasButtons) {
         html += '<div class="obx-buttons">' +
@@ -121,12 +115,6 @@
               (d.quiz_count ? ' (' + bn(d.quiz_count) + 'টি প্রশ্ন)' : '') + '</a>'
             : '<button type="button" class="obx-btn obx-alt" disabled>কুইজ খেলুন</button>') +
           '</div>';
-      }
-      if (cross.length) {
-        html += '<p class="obx-cross">সম্পর্কিত বই: ' + cross.map(function (c) {
-          return '<a href="' + esc(BASEURL + '/books/' + encodeURIComponent(c.slug) + '/') + '">' +
-            esc(c.label || c.slug) + '</a>';
-        }).join(' • ') + '</p>';
       }
       mount.innerHTML = html;
     })
