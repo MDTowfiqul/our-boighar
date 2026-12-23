@@ -1,14 +1,11 @@
 -- Seed books table from search.json (484 books). Re-run after new books are added.
 -- Regenerated 2026-12-20 from _books front matter (same data the Jekyll build puts in search.json). INSERT OR REPLACE so re-seeding is safe.
 BEGIN TRANSACTION;
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('100-questions-answers', '100 Questions & Answers', 'Imran', 'Dawah, Islamic Q&A', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('a-compilation-of-articles-on-paganic-shia-and', 'A Compilation of Articles on Paganic shia and their state', 'Saad ibn Abi Waqqas', 'Aqeedah, Dawah', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('a-short-biography-of-prophet-muhammad', 'A short Biography of Prophet Muhammad (ﷺ)', 'Imran', 'Seerah, Biography', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('abu-bakar-ra-150-shikkhaniyo-ghatona', 'আবু বকর (রা.) সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা', 'আহমদ আবদুল আলী তাহতাভী', 'Biography, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('adab-al-mufrad', 'Adab Al-Mufrad', 'Imam Bukhari', 'Hadith, Manners & Character', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('adab-e-zindagi', 'আদাবে জিন্দেগী', 'ইউসুফ ইসলাহী', 'Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('adhorsh-muslim-poribar', 'আদর্শ মুসলিম পরিবার', 'জাকেরুল্লাহ আবুল খায়ের', 'Family, Manners & Character', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('advice-for-the-muslim', 'Advice for the Muslim', 'Hüseyn Hilmi Işık', 'Spirituality, Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ahlus-sunnah-wal-jamaater-aqeedar-mulniti', 'আহলুস সুন্নাহ ওয়াল জামা''আতের আকীদাহর সংক্ষিপ্ত মূলনীতি', 'ড. নাছের ইবনে আব্দুল করীম আল-আক্বল', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ahmad-deedat-rochonaboli', 'আহমদ দীদাত রচনাবলি', 'ফজলে রাব্বী ও মুহাম্মদ গোলাম মোস্তাফা', 'Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('akabirder-jihadi-jibon', 'আকাবিরদের জিহাদী জীবন', 'মাওলানা শহীদ জিয়াউর রহমান', 'History, Biography', 'bn');
@@ -17,11 +14,8 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-aqss-masjider-itikatha', 'আল-আকসা মসজিদের ইতিকথা', 'এ.এন.এম. সিরাজুল ইসলাম', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bas-wan-nushur', 'আল-বা''স ওয়ান-নুশুর', 'ইমাম আবু বকর আল-বায়হাকী (র.)', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-1', 'আল বিদায়া ওয়ান নিহায়া ১ম খন্ড', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-14', 'আল বিদায়া ওয়ান নিহায়া (১৪শ খণ্ড)', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-2', 'আল বিদায়া ওয়ান নিহায়া ২য় খন্ড', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-3', 'আল বিদায়া ওয়ান নিহায়া ৩য় খন্ড', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-6', 'আল বিদায়া ওয়ান নিহায়া ষষ্ঠ খণ্ড', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-bidayah-wan-nihayah-vol-7', 'আল বিদায়া ওয়ান নিহায়া সপ্তম খণ্ড', 'ইবনে কাসীর আদ-দামেশকী (র)', 'History, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-fiqhul-akbar-bonganubad-o-bekkha', 'আল-ফিকহুল আকবার বঙ্গানুবাদ ও ব্যাক্ষা', 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)', 'Aqeedah, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-fitan', 'কিতাবুল ফিতান', 'ইমাম নুআইম ইবনে হাম্মাদ', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al-quran-bangla-onubad-muhiuddin-khan', 'আল-কুরআন: বাংলা অনুবাদ', 'মুহিউদ্দীন খান', 'Qur''an, Tafsir', 'bn');
@@ -50,18 +44,14 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('al
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('alor-pather-jatri', 'আলোর পথের যাত্রী', 'হাফেজ মাওলানা শাব্বীর আহমাদ শিবলী', 'Biography, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amader-dawat-amader-aqeedah-o-fitnah-hote-muktir-upay', 'আমাদের দাওয়াত, আমাদের আক্বীদা ও ফিতনাহ হতে মুক্তির উপায়', 'শাইখ মুক্ববিল ইবনে হাদী আল ওয়াদি''য়ী', 'Dawah, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amader-jati-shottar-bikash-dhara', 'আমাদের জাতি সত্ত্বার বিকাশ ধারা', 'মোহাম্মদ আব্দুল মান্নান', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amar-fashi-chai', 'আমার ফাঁসি চাই', 'মুক্তিযোদ্ধা মতিয়ুর রহমান', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ambassador', 'এম্বাসাডর', 'আবদুস সালাম জাইফ', 'Biography, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ami-tawba-korte-chai-kintu', 'আমি তাওবা করতে চাই কিন্তু!', 'মুহাম্মদ বিন সালেহ আল-মুনাজ্জিদ · অনুবাদ: মুহাম্মদ শামাউন আলী', 'Dawah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amra-shei-she-jati-part-1', 'আমরা সেই সে জাতি প্রথম খন্ড', 'আবুল আসাদ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amra-shei-she-jati-part-2', 'আমরা সেই সে জাতি দ্বিতীয় খন্ড', 'আবুল আসাদ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('amra-shei-she-jati-part-3', 'আমরা সেই সে জাতি তৃতীয় খন্ড', 'আবুল আসাদ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('an-answer-regarding-swearing-by-other-than-allaah', 'An Answer regarding Swearing by other than Allaah & Prayer towards the Graves', 'Shaykhul-Islaam Ibn Taymiyyah', 'Aqeedah', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('answer-to-an-enemy-of-islam', 'Answer to an Enemy of Islam', 'M. Sıddık Gümüş', 'Dawah, Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedah-at-tawhid-100-proshnottor', 'আক্বীদা আত তাওহীদ বিষয়ে ১০০ প্রশ্নোত্তর', 'শাইখ আবদুল আযীয ইবনে মুহাম্মাদ আশ্-শা''লান', 'Aqeedah, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('aqeedatut-tawheed-fawzan', 'আক্বীদাতুত তাওহীদ', 'শাইখ ড. ছুলিহ ইবনে ফাওযান আল ফাওযান', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ar-raheequl-makhtum-bengali', 'আর-রাহীকুল মাখতূম', 'শাইখুল হাদীস আল্লামা সফিউর রহমান মুবারকপুরী (রহঃ)', 'Seerah, Biography', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arab-jatir-itihas', 'আরব জাতির ইতিহাস', 'ফিলিপ কে. হিট্টি', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arab-konnar-artonad', 'আরব কন্যার আর্তনাদ', 'এনায়েতুল্লাহ আলতামাশ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arober-gotro-o-byaktitto', 'আরবের গোত্র ও ব্যক্তিত্ব', 'আব্দুল্লাহ ইয়াছিন শরীফী', 'Seerah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('arousing-the-intellects-with-an-explanation-of', 'Arousing the Intellects with an explanation of Umdatul-Ahkaam (the book of Janaa''iz)', 'Shaykh Muhammad bin Saleh al-''Uthaymeen', 'Fiqh, Hadith', 'en');
@@ -81,7 +71,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ba
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bavichar-somokamitar-voyaboho-poritoti', 'ব্যভিচার ও সমকামিতার ভয়াবহ পরিণতি', 'মুস্তাফিজুর রহমান ইবনে আব্দুল আজিজ আল-মাদানী', 'Manners & Character, Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('beheshter-sushongbad-pelen-jara', 'বেহেশতের সুসংবাদ পেলেন যারা', 'নাসির হেলাল', 'Biography, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bela-furabar-age-siraji', 'বেলা ফুরাবার আগে', 'আবু বকর সিরাজী', 'Manners & Character, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('belief-and-islam', 'Belief and Islam', 'Mawlânâ Diyâ’ Ad-dîn Khâlid Al-Baghdâdî', 'Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bestotar-e-juge-ilm-onneshon', 'ব্যস্ততার এ যুগে ইলম অন্বেষণ', 'শাইখ মুহাম্মাদ সালেহ আল-মুনাজ্জিদ', 'Spirituality, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bhalobasha-bibhrat', 'ভালোবাসা বিভ্রাট', 'আব্দুল্লাহ (সংকলন ও সম্পাদনা)', 'Family, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bharat-ovhijan-1', 'ভারত অভিযান (১ম খণ্ড)', 'এনায়েতুল্লাহ', 'History', 'bn');
@@ -97,11 +86,8 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bi
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bukhara-samarkander-roktakto-itikatha', 'বুখারা-সমরকন্দের রক্তাক্ত ইতিকথা', 'আযম হাশেমী', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('char-imamer-aqeedah', 'চার ইমামের আকীদাহ', 'একদল অভিজ্ঞ আলেম (সংকলন)', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('chepe-rakha-ityhash', 'চেপে রাখা ইতিহাস', 'আল্লামা গোলাম আহমদ মোর্তজা', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('chotoder-islam', 'ছােটদের ইসলাম', 'এ. জেড. এম. শামসুল আলম', 'Family, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('chotoder-nabi-rasul-vol-1', 'ছোটদের নবী-রসূল (১ম খন্ড) – অধ্যাপক মোহাম্মদ মোজাম্মেল হক', 'অধ্যাপক মোহাম্মদ মোজাম্মেল হক', 'Seerah, Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('collection-of-authentic-invocations-collected-and', 'Collection Of Authentic Invocations: Collected And Compiled From The Works Of Shaykh al-Albani', 'Shaykh Muhammad Ibn Hasan Ali Shaykh', 'Dua, Hadith', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('confessions-of-a-british-spy-and-british-enmity', 'Confessions of a British Spy and British Enmity Against Islam', 'M. Sıddık Gümüş', 'History, Dawah', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('could-not-answer', 'Could Not Answer', 'Is-haq Efendi Of Harput', 'Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('crusade-series-gaji-salah-uddin', 'ক্রুসেড সিরিজ: গাজী সালাহউদ্দিন', 'এনায়েতুল্লাহ আলতামাশ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('darshonik-shah-waliullah-dehlavi', 'দার্শনিক শাহ ওয়ালী উল্লাহ দেহলভী ও তাঁর চিন্তাধারা', 'মাওলানা জুলফিকার আহমদ কিসমতি', 'Biography, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('darul-ifta-q-a-2015', 'দারুল ইফতা প্রশ্নোত্তর ২০১৫', 'হাদীছ ফাউন্ডেশন বাংলাদেশ', 'Islamic Q&A, Fiqh', 'bn');
@@ -112,7 +98,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('de
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('deeds-of-the-heart-ontorer-amol', 'অন্তরের আমল', 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('developing-khushoo-in-salaah', 'Developing Khushoo’ in Salaah', 'Sheikh Muhammed Salih Al-Munajjid', 'Spirituality', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('diseases-of-the-heart-ontorer-rog', 'অন্তরের রোগ', 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ', 'Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('documents-of-the-right-word', 'Documents of the Right Word', 'Abdullah Suwaydî', 'Aqeedah, Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dol-songothon-imarat-o-baiat', 'দল/সংগঠন, ইমারত ও বাইআত সম্পর্কে | বিশিষ্ট উলামায়ে কেরামের বক্তব্য', 'বিশিষ্ট উলামায়ে কেরাম · সংকলন: আব্দুল আলীম ইবনে কাওছার মাদানী', 'Aqeedah, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dont-be-sad', 'Don''t Be Sad', 'Dr. Aaidh ibn Abdullah al-Qarni', 'Spirituality, Manners & Character', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dr-zakir-naik-lecture-somogro', 'ডা. জাকির নায়েক লেকচার সমগ্র', 'ড. জাকির নায়েক', 'Dawah, Islamic Q&A', 'bn');
@@ -125,8 +110,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('en
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('encyclopedia-islamic-jurisprudence-women-v2', 'Encyclopedia of Islamic Jurisprudence Concerning Muslim Women (Volume II)', 'Yusuf Al Hajj Ahmed', 'Fiqh, Women', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('encyclopedia-islamic-jurisprudence-women-v3', 'Encyclopedia of Islamic Jurisprudence Concerning Muslim Women (Volume III)', 'Yusuf Al Hajj Ahmed', 'Fiqh, Women', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('english-translation-of-the-quran', 'English Translation of the Qur''an', 'Dr Muhammad Muhsin Khan', 'Qur''an', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('esho-jani-nobir-bani', 'এসো জানি নবীর বানী', 'মাওলানা আব্দুস শহীদ নাসিম', 'Hadith', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ethics-of-islam', 'Ethics of Islam', 'Muhammed Hâdimî', 'Manners & Character, Spirituality', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('explanation-of-surah-an-nasr', 'Explanation of Surah An Nasr', 'Ibn Rajab Al-Hanbali', 'Tafsir, Qur''an', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('fatawa-arkanul-islam', 'ফাতাওয়া আরকানুল ইসলাম', 'শাইখ মুহাম্মাদ ইবনে সালেহ আল-উসাইমীন (রহ.)', 'Fiqh, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('forbidden', 'Forbidden', 'Salih Al-Munajjid', 'Fiqh', 'en');
@@ -137,7 +120,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('fu
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('futlo-golap-iran-deshe', 'ফুটলো গোলাপ ইরান দেশে', 'নূর মোহাম্মদ মল্লিক', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('gems-jewls', 'Gems & Jewls', 'Abdul Malik Mujahid', 'Spirituality', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('golden-stories-of-khadija-sayyida', 'Golden Stories of KHADIJA SAYYIDA', 'Abdul Malik Mujahid', 'Biography, Women', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('golden-stories-of-sayyida-khadijah-r-a', 'Golden Stories of Sayyida Khadijah (R.A)', 'Abdul Malik Mujahid', 'Biography, Women', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('golpe-hazrat-muhammad', 'গল্পে হযরত মুহাম্মাদ (সাঃ)', 'মুহাম্মাদ লুতফুল হক', 'Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('golper-maddhome-gyan', 'গল্পের মাধ্যমে জ্ঞান', 'হাদীছ ফাউন্ডেশন বাংলাদেশ (সংকলন)', 'Manners & Character, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('hadis-songkoloner-itihas', 'হাদীস সংকলনের ইতিহাস', 'সংকলন', 'Hadith, History', 'bn');
@@ -163,7 +145,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('hi
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('hridoy-samprosaron-on-resolving-the-differences', 'হৃদয় সম্প্রসারণ', 'ইমাম মুহাম্মদ বিন আলী আশ-শাওকানী', 'Manners & Character, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('i-want-to-repent-but', 'I Want to Repent, But ...', 'Salih Al-Munajjid', 'Spirituality', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ibn-fadlan-and-the-land-of-darkness-arab', 'Ibn Fadlan and the Land of Darkness: Arab Travellers in the Far North (Penguin Classics)', 'Ibn Fadlan', 'History', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ibn-sina', 'ইবনেসিনা', 'আবু কায়সার', 'History, Biography', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ibne-botutar-safarnama', 'ইবনে বতুতার সফরনামা', 'ইবন বতুতা', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ibnu-taimiya-o-muhammad-ibnu-abdil-wahhab', 'ইবনু তাইমিয়া (রহঃ) ও মুহাম্মাদ ইবনু আবদিল ওয়াহহাব (রহঃ)', 'অধ্যক্ষ এ.কিউ.এম. আবদুল হাকীম আল মাদানী ও ড. মুহাম্মাদ আবদুস সামাদ', 'Biography, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ideal-marriage-and-family-life-adorsho-bibaho', 'আদর্শ বিবাহ ও দাম্পত্য', 'আব্দুল হামীদ ফাইযী', 'Family', 'bn');
@@ -173,14 +154,11 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('im
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('iman-durbolotar-alamot-karon-o-chikitsa', 'ঈমান দুর্বলতার আলামত, কারণ ও চিকিৎসা', 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imandipta-dastan-samagra', 'ঈমানদীপ্ত দাস্তান (সমগ্র)', 'এনায়েতুল্লাহ আলতামাশ', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imaner-moulik-nitimala-monimukta', 'ঈমানের মৌলিক নীতিমালা সংক্রান্ত মণিমুক্তা', 'ড. মুহাম্মাদ ইয়োসরী', 'Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imaner-mulniti', 'ঈমানের মূলনীতি', 'মুহাম্মাদ ইবন আব্দুল ওয়াহহাব', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imaner-swaccho-dharona', 'ঈমানের স্বচ্ছ ধারণা', 'আমির জামান নাজমা জামান', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('in-defence-of-the-true-faith', 'In Defence Of The True Faith', 'Ibn Katheer', 'History, Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('in-the-hand-of-taleban', 'ইন দ্য হ্যান্ড অব তালেবান', 'ইভন রিডলি · অনুবাদ: আবরার হামীম', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('india-wins-freedom', 'India Wins Freedom', 'Maulana Abul Kalam Azad', 'History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('isa-ibne-maryam-a', 'ঈসা ইবনে মারইয়াম (আঃ)', 'ড. আলী মুহাম্মদ আস-সাল্লাবী', 'Biography, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('isa-masih-islamer-ek-nabi', 'ঈসা মসীহ: ইসলামের এক নবী', 'মুহাম্মাদ আতাউর- রহীম', 'Dawah, Biography', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-and-christianity', 'Islam and Christianity', 'Hüseyn Hilmi Işık', 'Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-at-crossroads', 'Islam At Crossroads', 'Muhammad Asad', 'Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-o-adhunik-muslim-nari', 'ইসলাম ও আধুনিক মুসলিম নারী', 'মরিয়ম জামিলা', 'Women, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-o-adhunikota', 'ইসলাম ও আধুনিকতা', 'মরিয়ম জামিলা', 'Dawah', 'bn');
@@ -205,7 +183,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('is
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-rashtro-bebostha', 'ইসলামী রাষ্ট্র ব্যবস্থা', 'ড. আবদুল করিম জায়দান', 'Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-shoriyate-shastir-bidhan', 'ইসলামী শরীয়তে শাস্তির বিধান', 'ড. আব্দুল করীম যায়দান', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-somaje-mojurer-odhikar', 'ইসলামী সমাজে মজুরের অধিকার', 'মওলানা মুহাম্মাদ আবদুর রহীম (রহ)', 'Economics & Politics, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islams-reformers', 'Islam''s Reformers', 'M. Sıddık Gümüş', 'Aqeedah, Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('itihaser-itihas', 'ইতিহাসের ইতিহাস', 'গোলাম আহমদ মোর্তজা', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('itihaser-pata', 'ইতিহাসের পাতা', 'বিভিন্ন লেখক (সংকলন)', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('iya-ummate-muhammad', 'ইয়া উম্মতে মুহাম্মাদ', 'খালেদ আর-রাশেদ', 'Dawah', 'bn');
@@ -228,7 +205,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ka
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kashfush-shubuhat-arabic-bengali-edition', 'কাশফুশ শুবুহাত (সংশয় নিরসন) — আরবি-বাংলা সংস্করণ', 'শাইখুল ইসলাম মুহাম্মাদ বিন আব্দুল ওয়াহহাব', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kashfush-shubuhat-bengali-edition', 'কাশ্‌ফুশ শুবহাত (সংশয় নিরসন)', 'শাইখ মুহাম্মাদ ইবন আব্দুল ওয়াহ্‌হাব (রহঃ)', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kashmir-history-pilitics', 'কাশ্মীরের ইতিহাস ও রাজনীতি', 'জাকারিয়া পলাশ', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kasidaye-shah', 'কাসীদায়ে শাহ', 'সংকলিত', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('khadija-ra-somporke-150-shikkhaniyo-ghotona', 'খাদিজা (রা.) সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা', 'মুস্তফা মুহাম্মদ আবুল মা''আতী · অনুবাদ: শাইখ আবদুর রহমান বিন মোবারক আলী', 'Biography, Women', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('khilafate-rasheda', 'খিলাফতে রাশেদা', 'মাওলানা মুহাম্মাদ আবদুর রহীম (রহ.)', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kisrar-mukut', 'কিসরার মুকুট', 'মাওলানা নাসীম আরাফাত', 'History, Biography', 'bn');
@@ -245,7 +221,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ku
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kushongskarachchonno-iman-vol-1', 'কুসংস্কারাচ্ছন্ন ঈমান (১ম খণ্ড)', 'মাসুদা সুলতানা রুমী', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kushongskarachchonno-iman-vol-2', 'কুসংস্কারাচ্ছন্ন ঈমান (২য় খণ্ড)', 'মাসুদা সুলতানা রুমী', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('la-tahzan-dont-be-sad', 'লা তাহযান', 'ড. আয়েয আল-কারনী', 'Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('lessons-from-the-hadith', 'Lessons from the Hadith', 'Imran', 'Hadith', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('lion-of-the-desert', 'লায়ন অব দ্য ডেজার্ট', 'ড. আলী মুহাম্মদ আস-সাল্লাবী', 'Biography, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('lost-islamic-history-reclaiming-muslim', 'Lost Islamic History: Reclaiming Muslim Civilization from the Past', 'Firas Alkhateeb', 'History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('makkar-poth', 'মক্কার পথ', 'মুহাম্মদ আসাদ', 'Biography, Seerah', 'bn');
@@ -256,7 +231,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ma
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('matters-related-to-fasting', 'Matters Related to Fasting', 'Salih al-Munajjid', 'Fiqh', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mawaeze-ashrafia-vol-1', 'মাওয়ায়েযে আশরাফিয়া: দুনিয়া ও আখেরাত (১ম খণ্ড)', 'হযরত মাওলানা আশরাফ আলী থানভী (রহ.)', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mazhab-ki-o-keno', 'মাযহাব কি ও কেন?', 'মাওলানা মুহাম্মাদ তাকী উসমানী · মাওলানা সাঈদ আহমদ পালনপুরী', 'Fiqh, Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('miftah-ul-janna-booklet-for-way-to-paradise', 'Miftah-ul-Janna (Booklet for way to Paradise)', 'Hüseyn Hilmi Işık', 'Spirituality, Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('moha-upodesh', 'মহা উপদেশ', 'শাইখুল ইসলাম ইমাম ইবনে তাইমিয়্যাহ (রহ.)', 'Spirituality, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mohan-badrer-juddho', 'মহান বদরের যুদ্ধ', 'মুহাম্মদ আহমদ বসুমাইল', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mohaproloy', 'মহাপ্রলয়', 'ড. মুহাম্মদ বিন আব্দুর রহমান আরীফী', 'Aqeedah, Spirituality', 'bn');
@@ -269,7 +243,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mo
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mrittu-jobonikar-opare', 'মৃত্যু যবনিকার ওপারে', 'আব্বাস আলী খান', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mrittu-o-kobor-somporke-koroniyo-o-borjoniyo', 'মৃত্যু ও কবর সম্পর্কে করণীয় ও বর্জনীয়', 'আব্দুল্লাহিল হাদী বিন আব্দুল জলীল', 'Spirituality, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mughal-emperor-aurangzeb', 'মোগল সম্রাট আওরঙ্গজেব', 'মোহাম্মদ জালালউদ্দীন বিশ্বাস', 'Biography, History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('muhammad-the-greatest', 'Muhammad the Greatest', 'Ahmed Deedat', 'Seerah, Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('muharram-and-aashooraa', 'Muharram and ‘Aashooraa ́', 'Muhammad Salih al-Munajjid', 'Fiqh, Hadith', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mujtahid-noy-emon-muslim-somporkito-usuli-o-fiqhi-nitimala', 'মুজতাহিদ নন এমন মুসলিম সম্পর্কিত উসূলি ও ফিকহি নীতিমালা', 'ডক্টর সাদ ইবনে নাসির ইবনে আব্দুল আযিয আশ-শাসরী', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mukhtasarul-fawaid', 'মুখতাসারুল ফাওয়ায়েদ', 'ড. আহমাদ ইবনে উসমান আল-মাযইয়াদ (সংকলন)', 'Spirituality', 'bn');
@@ -324,7 +297,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('qu
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-hadiser-aloke-sohoj-aqeeda', 'কুরআন ও হাদীসের আলোকে সহজ আকীদা', 'ড. আহমাদ ইবন আব্দুর রহমান আল-কাযী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sohih-hadiser-mandande-sufibad', 'কুরআন ও সহীহ হাদীসের মানদণ্ডে সূফীবাদ', 'আব্দুল্লাহ শাহেদ আল-মাদানী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sunnahe-aropito-proshner-jawab', 'কুরআন ও সুন্নাহের ওপর আরোপিত বিভিন্ন প্রশ্নের জাওয়াব', 'শাইখ বিন বায, ইবন উসাইমীন প্রমুখ · অনুবাদ: জাকেরুল্লাহ আবুল খায়ের', 'Islamic Q&A, Dawah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sunnaher-aloke-muslim-jiboner-adob-kayda', 'কুরআন ও সুন্নাহর আলোকে মুসলিম জীবনের আদব-কায়দা', 'ড. মো: আমিনুল ইসলাম', 'Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha', 'কুরআন ও সুন্নাহর দৃষ্টিকোণে স্বপ্ন ও তার ব্যাখ্যা', 'আব্দুল্লাহ শহীদ আব্দুর রহমান', 'Spirituality, Qur''an', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-odhyaner-mulniti', 'কুরআন অধ্যয়নের মূলনীতি', 'সাইয়েদ আবুল হাসান আলী নদভী', 'Qur''an', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-vocabulary', 'কুরআন ভোকাবুলারি', 'জিলসফট', 'Qur''an', 'bn');
@@ -345,7 +317,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ri
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('riyadus-saleheen-vol-2', 'রিয়াদুস সালেহীন (২য় খণ্ড)', 'ইমাম আন-নাওয়াবী (রহ.)', 'Hadith, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ruh-somporkito-songkhipto-masala', 'রূহ সম্পর্কিত সংক্ষিপ্ত মাসআলাসমূহ', 'সুলাইমান ইবনে সালিহ আল-খারাশী', 'Spirituality, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ruling-on-participating-in-non-muslim-religious', 'Ruling on Participating in Non- Muslim Religious Celebrations', 'Salih Al-Munajjid', 'Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sahaba-the-blessed', 'Sahaba ‘The Blessed’', 'Ahmad Fârûqî', 'Biography, History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sahabaye-keramer-golpo', 'সাহাবায়ে কেরামের গল্প', 'মাওলানা শরীফ মুহাম্মদ', 'Biography, Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sahabider-alokito-jibon-vol-1', 'সাহাবীদের আলোকিত জীবন (১ম খণ্ড)', 'ড. আবদুর রহমান রাফাত পাশা', 'Biography, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sahabider-golpo-shono', 'সাহাবীদের গল্প শোন', 'ইকবাল কবীর মোহন', 'Biography, Family', 'bn');
@@ -361,12 +332,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sa
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sayeedi-rochonaboli-vol-3', 'মাওলানা সাঈদী রচনাবলী ৩', 'মাওলানা দেলাওয়ার হোসাইন সাঈদী', 'Dawah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-amar', 'সে আমার', 'মোর্শেদা হাবিব', 'Family, Women', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-amar-season-2', 'সে আমারঃ সিজন-২', 'মোর্শেদা হাবিব', 'Family, Women', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-fifth-fascicle', 'Seâdet-i Ebediyye Endless Bliss Fifth Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-first-fascicle', 'Seâdet-i Ebediyye Endless Bliss First Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-fourth-fascicle', 'Seâdet-i Ebediyye Endless Bliss Fourth Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-second-fascicle', 'Seâdet-i Ebediyye Endless Bliss Second Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-sixth-fascicle', 'Seâdet-i Ebediyye Endless Bliss Sixth Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('se-det-i-ebediyye-endless-bliss-third-fascicle', 'Seâdet-i Ebediyye Endless Bliss Third Fascicle', 'Hüseyn Hilmi Işık', 'Aqeedah, Fiqh', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('selected-500-ahadith-for-young-muslims', 'Selected 500 Ahadith For Young Muslims', 'Imran', 'Hadith', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sera-muslim-monishider-jibonkotha-vol-1', 'সেরা মুসলিম মনীষীদের জীবনকথা (১ম খণ্ড)', 'নাসির হেলাল', 'Biography', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('shahosi-manusher-golpo-vol-1', 'সাহসী মানুষের গল্প (১ম খণ্ড)', 'মোশাররফ হোসেন খান', 'Biography, Family', 'bn');
@@ -417,10 +382,7 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ta
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('taqdir-allahr-ek-gopon-rohosyo', 'তাক্বদীর আল্লাহ্‌র এক গোপন রহস্য', 'আব্দুল আলীম ইবনে কাওসার মাদানী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('taqwa', 'তাকওয়া', 'আমির জামান · নাজমা জামান', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tarikhul-khulafa', 'তারীখুল খুলাফা', 'ইমাম জালালুদ্দীন সুয়ূতী (রহ.)', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tasfir-ibn-kathir', 'Tasfir Ibn Kathir', 'Hafiz Ibn Kathir', 'Tafsir, Qur''an', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tasfir-ibn-kathir-english-only-edition', 'Tasfir Ibn Kathir - English Only Edition', 'Hafiz Ibn Kathir', 'Tafsir, Qur''an', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tasfiyah-o-tarbiyah', 'তাছফিয়াহ ও তারবিয়াহ', 'মুহাম্মাদ নাসিরুদ্দীন আলবানী', 'Aqeedah, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tawhider-kalema', 'তাওহীদের কালেমা', 'আব্দুর রাযযাক ইবন আব্দুল মুহসিন আল-আব্বাদ', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ten-principles-on-al-istiqaamah', 'Ten Principles on Al-Istiqaamah', 'Shaykh ''Abdur Razzaaq bin Abdul-Muhsin Al ''Abbaad Al-Badr', 'Spirituality, Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-battle-of-qadsiyyah', 'The Battle of Qadsiyyah', 'Maulvi Abdul Aziz', 'History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-bible-the-quran-science', 'The Bible, The Qur’an & Science', 'Dr.Maurice Bucaille', 'Dawah, Qur''an', 'en');
@@ -428,7 +390,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('th
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-biography-of-umar-bin-abd-al-aziz', 'The Biography of Umar Bin Abd Al-Aziz', 'Dr. Ali Muhammad As-Sallabi', 'Biography, History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-caliphate-of-banu-ummayyah', 'The Caliphate of Banu Ummayyah', 'Ibn Katheer', 'History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-concise-manual-of-marriage', 'The Concise Manual of Marriage', 'Imaam Muhammad Ibn Saalih al-''Uthaymeen', 'Family, Fiqh', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-explanation-of-the-fundamentals-of-islamic', 'The Explanation of the Fundamentals of Islamic Belief', 'Sheikh Muhammad ibn Salih Al-Uthaymeen', 'Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-grapes-and-the-ministry-angur-o-montritto', 'আঙুর ও মন্ত্রীত্ব', 'আলী তানতাভী', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-ideal-muslimah', 'The IDEAL MUSLIMAH', 'Dr. Muhammad Ali al-Hashimi', 'Women, Manners & Character', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-ideal-religious-family-adorsho-deeni-poribar', 'আদর্শ দ্বীনী পরিবার', 'অজ্ঞাত', 'Family', 'bn');
@@ -448,9 +409,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('th
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-prophets-ten-point-economic-programme', 'অর্থনীতিতে রাসূল (ﷺ)-এর দশ দফা', 'শাহ মুহাম্মদ হাবীবুর রহমান', 'History, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-quran-and-modern-science', 'The Quran And Modern Science', 'Dr. Maurice Bucaille', 'Dawah, Qur''an', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-quran-english-meanings-and-notes', 'The Quran: English Meanings and Notes', 'Saheeh International', 'Qur''an', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-quran-verse-by-verse-bengali', 'আল-কুরআনুল কারীম — আয়াত বাই আয়াত বাংলা', 'তাইসীরুল কুরআন', 'Qur''an', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-quran-word-by-word-bengali', 'আল-কুরআনুল কারীম — শব্দে শব্দে বাংলা', 'তাইসীরুল কুরআন', 'Qur''an', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-quran-word-by-word-bengali-english', 'আল-কুরআনুল কারীম — শব্দে শব্দে (বাংলা ও ইংরেজি)', 'তাইসীরুল কুরআন', 'Qur''an', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-right-way', 'The Right Way', 'Shaykh ul Islam Ibn Taimiyah', 'Aqeedah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-rising-and-the-hereafter', 'the Rising and the Hereafter', 'Hüseyn Hilmi Işık', 'Aqeedah, Spirituality', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-sealed-nectar-biography-of-prophet-muhammad', 'The Sealed Nectar | Biography of Prophet Muhammad', 'Safiur Rahman Al Mubarakpuri', 'Seerah', 'en');
@@ -462,15 +420,12 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('th
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('the-valley-came-alive', 'The Valley Came Alive', 'Ibn Kathir', 'Qur''an', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('things-that-destroy-the-heart-antor-bidhongshi', 'অন্তর বিধ্বংসী বিষয়সমূহ', 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tomake-valobashi-he-nabi', 'তোমাকে ভালবাসি হে নবী', 'গুরুদত্ত সিং · অনুবাদ: মাওলানা আবু তাহের মিছবাহ', 'Seerah, Dawah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('translation-of-sahih-bukhari', 'Translation of Sahih Bukhari', 'M. Muhsin Khan', 'Hadith', 'en');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('translation-of-sahih-muslim-complete-collection', 'Translation of Sahih Muslim (complete collection)', 'Abdul Hamid Siddiqui', 'Hadith', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('traveller-of-the-dark-night-andhar-raater-musafir', 'আঁধার রাতের মুসাফির', 'নসীম হিজাযী', 'History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('uhud-theke-kasiun', 'উহুদ থেকে কাসিয়ুন', 'মুফতী মুহাম্মাদ তাকী উসমানী', 'History, Biography', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ulamader-motanoikyo-o-amader-kortobyo', 'উলামাদের মতানৈক্য ও আমাদের কর্তব্য', 'মুহাম্মাদ বিন সালেহ আল-উষাইমীন (রঃ)', 'Fiqh, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('umar-ibn-al-khattab-may-allah-be-pleased-with-him', 'Umar ibn Al-Khattab (May Allah be Pleased with him) (History of Islam Book 2)', 'Maulvi Abdul Aziz', 'Biography, History', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ummul-muminin-sayyida-khadija-ra', 'উম্মুল মুমিনিন সায়্যিদা খাদিজা (রাঃ)', 'আব্দুল হামিদ মাহমুদ তাহমায', 'Biography, Women', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('universityr-canteene', 'ইউনিভার্সিটির ক্যান্টিনে', 'ড. মুহাম্মদ বিন আব্দুর রহমান আরিফী', 'Dawah, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('unnoto-jibon', 'উন্নত জীবন', 'ডা. লুৎফর রহমান', 'Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('upodesh', 'উপদেশ', 'আব্দুর রাযযাক বিন ইউসুফ', 'Spirituality, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('upright-moral-character-a-concise-guide-to', 'Upright Moral Character: A Concise Guide to Attaining Dignified Islaamic Character', 'Shaykh Muhammad Saalih al-''Uthaymeen', 'Manners & Character', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('usman-ra-somporke-150-shikkhaniyo-ghotona', 'উসমান (রাঃ) রাঃ সম্পর্কে ১৫০টি শিক্ষণীয় ঘটনা', 'আহমদ আবদুল আলী তাহতাভী', 'Biography, History', 'bn');
@@ -487,35 +442,21 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('yu
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ze-zubok-zubotir-sathe-fereshta-hat-milay', 'যে যুবক-যুবতীর সাথে ফেরেশতা হাত মিলায়', 'এ.এন.এম. সিরাজুল ইসলাম', 'Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('akika', 'আকীকা এবং এ সংক্রান্ত কিছু বিধান', 'আলী হাসান তৈয়ব', 'Fiqh, Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('which-son-prophet-ibrahim-was', 'ইবরাহীম আলাইহিস সালাম কোন ছেলেকে কুরবানী দিয়েছিলেন?', 'শাইখ মুহাম্মাদ সালিহ আল-মুনাজ্জিদ', 'Islamic Q&A, Seerah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ihudi-christian-ki-kafer', 'ইয়াহূদী-খৃস্টানরা কি কাফির?', 'মুহাম্মাদ সালিহ আল-উসাইমীন', 'Aqeedah, Islamic Q&A', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-ekmatro-poripurno-din', 'ইসলাম: একমাত্র পরিপূর্ণ দীন', 'মুহাম্মাদ আল-আমীন ইবন মুহাম্মাদ আল-মুখতার আশ্‌-শানকীতী', 'Aqeedah, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-ain-na-manar-bidhan', 'ইসলামী আইন না মানার বিধান: কিছু প্রশ্ন ও তার উত্তর', 'ড. আবু বকর মুহাম্মাদ যাকারিয়া', 'Aqeedah, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-gyan-nittodiner-pryojone', 'ইসলামী জ্ঞান: নিত্যদিনের প্রয়োজনে', 'ড. আবু বকর মুহাম্মাদ যাকারিয়া', 'Islamic Q&A, Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-e-multi-level-marketing', 'ইসলামে মাল্টি লেভেল মার্কেটিং (এম এল এম) এর বিধান', 'মোহাম্মদ তাজুল ইসলাম', 'Fiqh, Economics & Politics', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('yemeana-bidrohi-huti-shiyader-aasol', 'ইয়েমেনের বিদ্রোহী হুতী শিয়াদের আসল চেহারা', 'প্রফেসর ডক্টর সুলাইমান বিন সালিহ আল গুসন', 'Aqeedah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('iman-biddhongshi-doshti-karon-10', 'ঈমান বিধ্বংসী দশটি কারণ', 'খায়রুল ইসলাম বিন ইলিয়াস', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imaner-rukonsomuho', 'ঈমানের রুকনসমূহ', 'ইলমী গবেষণা ডীনশীপ, ইসলামী বিশ্ববিদ্যালয়, মদিনা মুনাওয়ারা', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('karbalay-ki-ghotechilo-ke-husainke', 'কারবালায় কী ঘটেছিল? কে হুসাইনকে হত্যা করেছে?', 'আব্দুল্লাহ শাহেদ আল-মাদানী', 'History, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kiamoter-voyabohota-o-tarpor', 'কিয়ামতের ভয়াবহতা ও তারপর', 'আব্দুল মালেক আলী আল-কুলাইব', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sohih-hadiser-aloke', 'কুরআন ও সহীহ হাদীসের আলোকে আত্মীয়তার বন্ধন ছিন্ন করার ভয়াবহ পরিণতি', 'মোস্তাফিজুর রহমান ইবন আব্দুল আযীয আল-মাদানী', 'Manners & Character, Family', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quraner-ortho-bujhar-sohoj-ovidhan', 'কুরআনের অর্থ বুঝার সহজ অভিধান', 'আবদুল হালিম', 'Qur''an, Tafsir', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('christian-bananor-opokoushol-theke-sabdhan', 'খ্রিস্টান বানানোর অপকৌশল থেকে সাবধান', 'ইলমী গবেষণা ও ফাতাওয়া বিষয়ক স্থায়ী কমিটি', 'Dawah, Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('zadukormo-jotish-o-doibokormo', 'জাদুকর্ম, জ্যোতিষ ও দৈবকর্ম এবং এতদসংক্রান্ত অন্যান্য বিষয় সম্পর্কে ইসলামের বিধান', 'আব্দুল আযীয ইবন আব্দুল্লাহ ইবন বায রহ.', 'Aqeedah, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jalem-shashoker-samne-sotto-tule', 'জালেম শাসকের সামনে সত্য তুলে ধরা', 'আলী হাসান তৈয়ব', 'Dawah, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tawhid-o-tar-promanadi', 'তাওহীদ ও তার প্রমাণাদি', 'শাইখুল ইসলাম মুহাম্মাদ ইবন আব্দুল ওয়াহহাব রহ.', 'Aqeedah, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-in-daily-life', 'দৈনন্দিন জীবনে ইসলাম [যাকাত অধ্যায়]', 'শরীফুল ইসলাম বিন যয়নুল আবেদীন', 'Fiqh, Economics & Politics', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dhormo-niropekkho-rastre-ki-kon', 'ধর্মনিরপেক্ষ রাষ্ট্রে কি কোনো ইসলামী দলে যোগ দেওয়া যাবে?', 'ইসলামহাউজ.কম', 'Islamic Q&A, Economics & Politics', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('najaf-sommelon', 'নাজাফ সম্মেলন', 'সাইয়েদ আব্দুল্লাহ আস-সুওয়াইদী', 'Aqeedah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nari-shikkha-somporrke-islami-dristivongi', 'নারী শিক্ষা সম্পর্কে ইসলামী দৃষ্টিভঙ্গি', 'ড. মো. আব্দুল কাদের', 'Women, History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nusairiya-somproday', 'নুসাইরিয়া সম্প্রদায়', 'ড. গালেব ইব্‌ন আলি আওয়াজি', 'Aqeedah, History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('procolito-bivinno-khotom-tatporzo-o', 'প্রচলিত বিভিন্ন খতম তাৎপর্য ও পর্যালোচনা', 'শাইখ মুস্তাফা সোহেল হিলালী', 'Aqeedah, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ramadan-eid', 'প্রশ্নোত্তরে রমযান ও ঈদ', 'অধ্যাপক মোঃ নূরুল ইসলাম', 'Fiqh, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tawhid-shikkha', 'প্রশ্নোত্তরে সহজ তাওহীদ শিক্ষা', 'বিশিষ্ট ওলামায়ে কেরাম', 'Aqeedah, Islamic Q&A', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('prantorekha', 'প্রান্তরেখা', 'রোকনুল হক', 'Family, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bangladeshe-nastikkobadi-opototporota-protirodher', 'বাংলাদেশে নাস্তিক্যবাদী অপতৎপরতা : প্রতিরোধের উপায়', 'আলী হাসান তৈয়ব', 'Dawah, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bidat-poricitir-mulniti', 'বিদ‘আত পরিচিতির মূলনীতি', 'ড. মোহাম্মদ মানজুরে ইলাহী', 'Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('muslim-shasoker-proti-jonogoner-dayitto', 'মুসলিম শাসকের প্রতি জনগণের দায়িত্ব ও কর্তব্য', 'সৌদী আরবের একাডেমিক গবেষণা ও ফাতওয়া বিষয়ক স্থায়ী কমিটি', 'Economics & Politics, Aqeedah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mehmaner-mehmandari', 'মেহমানের মেহমানদারি', 'জাকেরুল্লাহ আবুল খায়ের', 'Manners & Character, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('zakat-o-sawm-bishoyok-duti', 'যাকাত ও সাওম বিষয়ক দু’টি পুস্তিকা', 'শায়খ আব্দুল আযীয ইব্‌ন আব্দুল্লাহ ইব্‌ন বায রাহিমাহুল্লাহ', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('zakater-bidhan-sar-songkkhep', 'যাকাত বিধানের সারসংক্ষেপ', 'রামি হানাফী মাহমুদ', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('zubo-somossa-o-tar-shoriyi', 'যুব-সমস্যা ও তার শরয়ী সমাধান', 'আবদুল হামীদ ফাইযী', 'Manners & Character, Spirituality', 'bn');
@@ -541,7 +482,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mo
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kotipoy-proshno-shia-jubokder-ja', 'কতিপয় প্রশ্ন, শিয়া যুবকদের যা সত্যের দিকে ধাবিত করেছে', 'সুলাইমান ইবন সালেহ আল-খারাশি', 'Aqeedah, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('shia-alem-o-odhikangsho-muslim', 'শিয়া আলেম ও অধিকাংশ মুসলিম আলেমের মধ্যে বিরোধের বাস্তব চিত্র', 'সা‘ঈদ ইসমাঈল', 'Aqeedah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('fatawa-question-and-answers', 'ফাতাওয়া ও প্রশ্নোত্তর', 'আব্দুল্লাহিল হাদী বিন আব্দুল জলীল', 'Islamic Q&A, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('shariater-soyongsompurnota-o-bidater-voyabohota', 'শরী‘আতের স্বয়ংসম্পূর্ণতা ও বিদ‘আতের ভয়াবহতা', 'শাইখ মুহাম্মাদ ইবন সালেহ আল-উসাইমীন', 'Aqeedah, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bank-interest-bankyer-sud-ki', 'ব্যাংকের সুদ কি হালাল', 'শাইখ মুশ্তাক আহমাদ কারীমী', 'Fiqh, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sihih-hadiser-aloke-modpan', 'কুরআন ও সহীহ হাদীসের আলোকে মদপান ও ধূমপানের অপকারিতা', 'মোস্তাফিজুর রহমান ইবন আব্দুল আযীয আল-মাদানী', 'Fiqh, Health', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-binostokari-bishoysomuh', 'ইসলাম বিনষ্টকারী বিষয়সমূহ', 'শাইখ আব্দুল আযীয ইবন আব্দুল্লাহ ইবন বায', 'Aqeedah', 'bn');
@@ -551,8 +491,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ay
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nastikkobad-utso-o-somadhan', 'নাস্তিক্যবাদ উৎস ও সমাধান', 'আব্দুর রহমান আব্দুল খালেক', 'Dawah, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('janajar-kichu-bidhan', 'জানাযার কিছু বিধান', 'শায়খ আব্দুল আযীয ইব্‌ন আব্দুল্লাহ ইব্‌ন বায রাহিমাহুল্লাহ', 'Fiqh, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dini-proshnouttor', 'দ্বীনী প্রশ্নোত্তর', 'আবদুল হামীদ ফাইযী', 'Islamic Q&A, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('diner-fiqh-fitna-theke-bacar', 'দীনের ফিক্‌হ তথা জ্ঞানই ফিতনা থেকে বাঁচার সঠিক উপায়', 'শাইখ সালেহ ইবন ফাওযান আল-ফাওযান', 'Aqeedah, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('chair-a-bose-salat-aday', 'চেয়ারে বসে সালাত আদায় বিধি-বিধান, সতর্কীকরণ ও মাসলা-মাসায়েল', 'শাইখ ফাহদ ইবন আবদুর রহমান আশ-শুওয়াইব', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('salater-gurutto-o-fozilot', 'সালাতের গুরুত্ব ও ফযীলত', 'শাইখ আব্দুল্লাহ ইবন সা‘দ ইবন ইবরাহীম আল-ফালেহ', 'Fiqh, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('janajar-bidhan-70-qa', 'জানাযার বিধিবিধান', 'শাইখ মুহাম্মাদ ইবন সালেহ আল-উসাইমীন রহ.', 'Fiqh, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('fiquhul-ibadat', 'প্রশ্নোত্তরে ফিকহুল ইবাদাত', 'অধ্যাপক মোঃ নূরুল ইসলাম', 'Fiqh, Islamic Q&A', 'bn');
@@ -563,10 +501,8 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ja
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-hadiser-aloke-jamate', 'কুরআন ও সহীহ হাদীসের আলোকে জামা‘আতে সালাত আদায় [বিধান, ফযীলত, ফায়েদা ও নিয়ম-কানূন]', 'মোস্তাফিজুর রহমান ইবন আব্দুল আযীয আল-মাদানী', 'Fiqh, Hadith', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('boidho-o-oboidho-wasila', 'বৈধ ও অবৈধ অসীলা', 'আব্দুল আযীয ইবন আব্দুল্লাহ আল জুহানী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('salate-mubasshir', 'স্বালাতে মুবাশ্‌শির', 'আবদুল হামীদ ফাইযী', 'Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('usila-grohon-boidho-o-oboidho', 'উসীলা গ্রহণ: বৈধ ও অবৈধ পন্থা', 'আব্দুল্লাহ ইবন আব্দুল হামীদ আল-আসারী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('boro-shirk-o-choto-shirk', 'বড় শির্ক ও ছোট শির্ক', 'মোস্তাফিজুর রহমান বিন আব্দুল আজিজ আল-মাদানী', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('hajj-umrah-jirarot-guide', 'হজ্জ, উমরা ও যিয়ারত গাইড', 'মুহাম্মদ শামসুল হক সিদ্দিক', 'Fiqh, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-sunnaher-aloke-umra', 'কুরআন ও সুন্নাহর আলোকে উমরা করার নিয়ম', 'ড. আবু বকর মুহাম্মাদ যাকারিয়া', 'Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jillhajj-maser-prothom-dosh-din', 'যিলহজ মাসের প্রথম দশ দিন, ঈদ, কুরবানি ও আইয়ামে তাশরীকের দিনসমূহ', 'জাকেরুল্লাহ আবুল খায়ের', 'Fiqh, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('porda-ekti-ibadat', 'পর্দা একটি ইবাদত', 'মাদারুল ওয়াত্বান, শিক্ষা বিভাগ', 'Women, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dua-munajat-kokhon-kivabe', 'দুআ-মুনাজাত: কখন ও কিভাবে', 'ফায়সাল বিন আলী আল-বা’দানী', 'Dua, Spirituality', 'bn');
@@ -580,7 +516,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('um
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('koborer-shasti-o-shsabti-somporrke', 'কবরের শাস্তি ও শান্তি সম্পর্কে কতিপয় মাসআলা বারযাখী জীবন', 'শাইখ খালেদ ইবন আব্দুর রহমান আশ-শায়ে‘', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jannat-jahannam', 'জান্নাত-জাহান্নাম', 'আবদুল হামীদ ফাইযী', 'Aqeedah, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nobi-rasulgoner-dawater-poddhoti', 'নবী-রসূলগণের দা''ওয়াতের পদ্ধতি', 'আবু আহমাদ সাইফুদ্দীন বেলাল', 'Dawah, Seerah', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('lessaion-from-the-history-of', 'নবী-রাসূলগণের ঘটনায় রয়েছে শিক্ষা', 'ড. মোঃ আবদুল কাদের', 'Seerah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('one-day-in-the-house', 'রাসূল [সাল্লাল্লাহু আলাইহি ওয়াসাল্লামের] গৃহে একদিন', 'আব্দুল মালেক আল-কাসেম', 'Seerah, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('nobider-kahini', 'নবীদের কাহিনী', 'ডঃ মুহাম্মাদ আসাদুল্লাহ আল-গালিব', 'Seerah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('gunah-mafer-upay', 'গুনাহ মাফের উপায়', 'শাহাদাৎ হুসাইন খান ফয়সাল (রহ.)', 'Spirituality, Dua', 'bn');
@@ -606,12 +541,8 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('so
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bebsa-bainjjo-koronio-o-borjoniyo', 'ব্যবসা-বাণিজ্য: করনীয় ও বর্জনীয়', 'জাকেরুল্লাহ আবুল খায়ের', 'Fiqh, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islamer-rukonsomuho', 'ইসলামের রুকনসমূহ', 'ইলমী গবেষণা ডীনশীপ, ইসলামী বিশ্ববিদ্যালয়, মদিনা মুনাওয়ারা', 'Aqeedah, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kurbanir-bidhana', 'কুরবানীর বিধান', 'আবদুল হামীদ ফাইযী', 'Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('hizbullah-somporke-ki-janen', 'হিযবুল্লাহ সম্পর্কে কী জানেন?', 'আলী আস-সাদিক', 'Aqeedah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islami-jibon-dhara', 'ইসলামী জীবন-ধারা', 'আবদুল হামীদ ফাইযী', 'Manners & Character, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('shorno-kroy-bikroy-songkrant-bibidh', 'স্বর্ণ ক্রয়-বিক্রয় সংক্রান্ত বিবিধ প্রশ্ন-উত্তর', 'শাইখ মুহাম্মদ ইবন সালেহ আল-‘উসাইমীন', 'Fiqh, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('neyer-adesh-o-onnayer-nishedh', 'ন্যায়ের আদেশ ও অন্যায়ের নিষেধ অত্যাবশ্যক', 'শাইখ আব্দুল আযীয ইবন আব্দুল্লাহ ইবন বায রাহিমাহুল্লাহ', 'Dawah, Manners & Character', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('tader-modhye-modhumoy-somporko', 'তাদের মধ্যে মধুময় সম্পর্ক [নবী-পরিবার ও অবশিষ্ট সাহাবীগণ পরস্পর সহানুভূতিশীল]', 'শাইখ সালেহ ইবন আবদিল্লাহ আদ-দারওয়ীশ', 'Biography, History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('dhormoniropekkhota-o-tar-kufol', 'ধর্মনিরপেক্ষতা ও তার কুফল', 'মুহাম্মদ শাকের আশ-শারীফ', 'Aqeedah, Economics & Politics', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('allahor-dike-dawater-sombol', 'আল্লাহর দিকে দাওয়াতের সম্বল', 'শাইখ মুহাম্মাদ ইবন সালেহ আল-উসাইমীন', 'Dawah, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jal-hadiser-kobole-rasul-er', 'জাল হাদীছের কবলে রাসূলুল্লাহ (ছাঃ)-এর ছালাত', 'মুযাফফর বিন মুহসিন', 'Hadith, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('janazar-namazer-niyom', 'জানাযার নামাযের নিয়ম', 'আবদুল হামীদ ফাইযী', 'Fiqh, Dua', 'bn');
@@ -619,7 +550,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ay
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('oti-guruttopurno-proshnottor', 'অতি গুরুত্বপূর্ণ কতিপয় প্রশ্নোত্তর', 'আল্লামা শাইখ আব্দুর রহমান ইবন নাসির ইবন সা‘দী আত-তামীমী আন-নাজদী আল-হাম্বলী', 'Aqeedah, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('haj-umra-jiyarat', 'হজ উমরা ও যিয়ারত', 'মুফতি মুহাম্মাদ নু‘মান আবুল বাশার ও মাওলানা আলী হাসান তৈয়ব', 'Fiqh, Dua', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('usule-fiqh', 'উসূলে ফিক্বহ (ফিক্বহের মূলনীতি)', 'শাইখ মুহাম্মাদ বিন সালিহ আল-উসাইমীন (রহ.)', 'Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islamer-kichu-alochito-bishoye-agrohonjoggo', 'ইসলামের কিছু আলোচিত বিষয়ে অগ্রহণযোগ্য বিভ্রান্তি', 'শাইখ সালেহ ইবন আবদুল্লাহ আল-হুমাইদ', 'Dawah, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-qa-fatwa', 'ইসলাম কিউ এ ফতোয়া সমগ্র', 'শাইখ মুহাম্মাদ সালিহ আল-মুনাজ্জিদ', 'Islamic Q&A, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('bangladeshe-procolito-shirk-bidat-o', 'বাংলাদেশে প্রচলিত শির্ক বিদ‘আত ও কুসংস্কার পর্যালোচনা', 'মো: আব্দুল কাদের', 'Aqeedah, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('je-keu-kono-jatir-sathe', 'যে কেউ কোনো জাতির সাথে সামঞ্জস্য বিধান করে চলবে সে তাদের দলভুক্ত বলে গণ্য হবে', 'ড. নাসের ইবন আবদিল কারীম আল-‘আকল', 'Aqeedah, Manners & Character', 'bn');
@@ -628,7 +558,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ho
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('quran-o-hadiser-aloke-hajj', 'কুরআন ও হাদীছের আলোকে হজ্জ, উমরাহ ও মদীনা যিয়ারত', 'শাইখ মুহাম্মাদ বিন সালিহ আল-উসাইমীন (রহ.)', 'Fiqh, Islamic Q&A', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sondorzo-prodorshon-o-beporda-prosonge', 'সৌন্দর্য প্রদর্শন ও বেপর্দা প্রসঙ্গে মুমিন নারীদের জন্য কতিপয় নির্দেশনা', 'শাইখ মুহাম্মাদ ইবন সালেহ আল-উসাইমীন', 'Women, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('mumin-narider-bishesh-bidhan', 'মুমিন নারীদের বিশেষ বিধান', 'ড. সালেহ ইবন ফাওযান আল-ফাওযান', 'Women, Fiqh', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('poshak-zokhon-bipoder-karon', 'পোশাক যখন বিপদের কারণ', 'আলী হাসান তৈয়ব', 'Women, Manners & Character', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('pordahinotar-porinoti', 'পর্দাহীনতার পরিণতি', 'জাকেরুল্লাহ আবুল খায়ের', 'Women, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sawom-bishoyok-adhunik-kichu-masala', 'সাওম বিষয়ক আধুনিক কিছু মাসআলা', 'ফিকহী গবেষণা সেন্টার, আল-ইমাম ইউনিভার্সিটি', 'Fiqh, Health', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ramjaner-fajayel-o-rojar-masayel', 'রমাযানের ফাযায়েল ও রোযার মাসায়েল', 'আবদুল হামীদ ফাইযী', 'Fiqh, Spirituality', 'bn');
