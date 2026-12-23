@@ -157,7 +157,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('im
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('imaner-swaccho-dharona', 'ঈমানের স্বচ্ছ ধারণা', 'আমির জামান নাজমা জামান', 'Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('in-defence-of-the-true-faith', 'In Defence Of The True Faith', 'Ibn Katheer', 'History, Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('in-the-hand-of-taleban', 'ইন দ্য হ্যান্ড অব তালেবান', 'ইভন রিডলি · অনুবাদ: আবরার হামীম', 'History', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('isa-ibne-maryam-a', 'ঈসা ইবনে মারইয়াম (আঃ)', 'ড. আলী মুহাম্মদ আস-সাল্লাবী', 'Biography, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('isa-masih-islamer-ek-nabi', 'ঈসা মসীহ: ইসলামের এক নবী', 'মুহাম্মাদ আতাউর- রহীম', 'Dawah, Biography', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-at-crossroads', 'Islam At Crossroads', 'Muhammad Asad', 'Dawah', 'en');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('islam-o-adhunik-muslim-nari', 'ইসলাম ও আধুনিক মুসলিম নারী', 'মরিয়ম জামিলা', 'Women, Dawah', 'bn');
@@ -198,7 +197,6 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ji
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jibreel-hadiser-bekkha', 'জিবরীল হাদীসের ব্যাখ্যা', 'শাইখ মুহাম্মাদ বিন সালিহ আল-উসাইমীন (রহ.)', 'Hadith, Aqeedah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jiggasha-o-jobab-vol-1', 'জিজ্ঞাসা ও জবাব (১ম খণ্ড)', 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর', 'Islamic Q&A, Fiqh', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jin-o-shoytan-jogot', 'জ্বিন ও শয়তান জগৎ', 'ড. উমার সুলাইমান আল-আশকার', 'Aqeedah, Spirituality', 'bn');
-INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jishu-islamer-nabi', 'যীশু: ইসলামের নবী', 'মুহাম্মদ আতাউর রহিম · আহমাদ থমসন', 'Dawah, Seerah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('jishu-ki-sottiyi-krushbiddho-hoyechilen', 'যিশু কি সত্যিই ক্রুশবিদ্ধ হয়েছিলেন', 'ড. জাকির নায়েক', 'Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('kara-jannati-kumarider-bhalobashe', 'কারা জান্নাতী কুমারীদের ভালোবাসে', 'ড. আব্দুল্লাহ আযযাম রহ.', 'Spirituality, Dawah', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('karagar-theke-bolchi', 'কারাগার থেকে বলছি', 'মাওলানা মুহাম্মাদ মামুনুল হক', 'Spirituality, Biography', 'bn');
@@ -564,4 +562,8 @@ INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('ra
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('sohih-dua-o-zikr', 'সহীহ দুআ ও যিক্‌র', 'আবদুল হামীদ ফাইযী', 'Dua, Spirituality', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('qadiani-motobad', 'কাদিয়ানী মতবাদ (পর্যালোচনা ও বিশ্লেষণ)', 'ইহসান ইলাহী জহির (রহ.)', 'Aqeedah, History', 'bn');
 INSERT OR REPLACE INTO books (id, title, writer, category, language) VALUES ('alemgoner-moddhe-motoveder-karon-ebong', 'আলেমগণের মধ্যে মতভেদ কারণ এবং আমাদের অবস্থান', 'আল্লামা শাইখ মুহাম্মাদ ইবন সালেহ্ আল-উসাইমীন', 'Dawah, Manners & Character', 'bn');
+-- Removed 2026-12-24 on owner's word: jishu-islamer-nabi, isa-ibne-maryam-a
+DELETE FROM books WHERE id IN ('jishu-islamer-nabi','isa-ibne-maryam-a');
+CREATE TABLE IF NOT EXISTS removed_books (slug TEXT PRIMARY KEY, replaced_by TEXT, removed_at INTEGER NOT NULL);
+INSERT OR REPLACE INTO removed_books (slug, replaced_by, removed_at) VALUES ('jishu-islamer-nabi', NULL, 1766510000), ('isa-ibne-maryam-a', NULL, 1766510000);
 COMMIT;
