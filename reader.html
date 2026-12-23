@@ -276,7 +276,10 @@ layout: null
     viewer.innerHTML = '<iframe id="pdf-frame" src="' + encodeURI(file) + '"></iframe>';
     return;
   }
-  if(!/\.(epub|opf)(\?|$)/i.test(file)){
+  /* Published editions live at /api/files/<slug>/full|summary on the
+     Worker (now served as full.epub/summary.epub); accept the old
+     extension-less form too so earlier links still open. */
+  if(!/\.(epub|opf)(\?|$)/i.test(file) && !/\/api\/files\/[a-z0-9-]+\/(full|summary)(\?|$)/i.test(file)){
     viewer.innerHTML = '<div class="msg">এই ফাইলটি ব্রাউজারে প্রিভিউ করা যাচ্ছে না। অনুগ্রহ করে ডাউনলোড করে পড়ুন।</div>';
     return;
   }
