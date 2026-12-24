@@ -1,5 +1,6 @@
-/* Our Boighar — book extras: three buttons (পূর্ণ বই / সংক্ষেপ / কুইজ). কুইজ navigates to the dedicated full-screen quiz
-   page (/quiz/?book=<slug>, assets/js/quiz-page.js) — no popup.
+/* Our Boighar — book extras: three buttons (পূর্ণ বই / সংক্ষেপ / কুইজ). কুইজ opens the book's quiz in
+   Our Deen, the one learning hub (https://mdtowfiqul.github.io/our-deen/?book=<slug>) — book XP counts
+   on the same leaderboards as lesson XP there.
    Loaded on book pages; renders nothing when the book has no extras,
    so existing pages stay unchanged. No external CDN. */
 (function () {
@@ -143,7 +144,7 @@
             ? '<a class="obx-btn obx-alt" href="' + esc(readerUrl(d.summary_url, (d.title || '') + ' — সংক্ষেপ')) + '">সংক্ষেপ পড়ুন</a>'
             : '<button type="button" class="obx-btn obx-alt" disabled>সংক্ষেপ পড়ুন</button>') +
           (d.has_quiz
-            ? '<a class="obx-btn obx-alt" href="' + esc(BASEURL + '/quiz/?book=' + encodeURIComponent(slug)) + '">কুইজ খেলুন' +
+            ? '<a class="obx-btn obx-alt" href="' + esc('https://mdtowfiqul.github.io/our-deen/?book=' + encodeURIComponent(slug)) + '">কুইজ খেলুন (Our Deen)' +
               (d.quiz_count ? ' (' + bn(d.quiz_count) + 'টি প্রশ্ন)' : '') + '</a>'
             : '<button type="button" class="obx-btn obx-alt" disabled>কুইজ খেলুন</button>') +
           '</div>';
