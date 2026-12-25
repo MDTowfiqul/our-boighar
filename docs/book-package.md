@@ -108,7 +108,8 @@ UTF-8 JSON object with exactly one key, `questions`:
       "answer": 1,
       "explain": "তিনি এর আগে কোনো কিতাব পড়তেন না…",
       "ref": "সূরা আনকাবুত, ৪৮",
-      "refType": "quran"
+      "refType": "quran",
+      "section": "প্রথম অধ্যায়"
     }
   ]
 }
@@ -118,7 +119,7 @@ Rules:
 
 - `questions`: array of 1–500 items.
 - Each question is an object with no keys other than
-  `q`, `options`, `answer`, `explain`, `ref`, `refType`.
+  `q`, `options`, `answer`, `explain`, `ref`, `refType`, `section`.
 - `q`: non-empty string, ≤ 2,000 chars.
 - `options`: array of **exactly 4** non-empty strings, each ≤ 1,000 chars,
   all distinct within the question.
@@ -129,6 +130,12 @@ Rules:
   the answer (Quran citation, hadith citation, or book section/chapter
   title). Every answer carries a reference; there are no unreferenced
   questions.
+- `section`: optional non-empty string ≤ 200 chars — chapter/topic
+  name. The quiz page offers সব প্রশ্ন (full run) plus each named
+  section with its question count; a section run asks only that
+  section's questions and has its own leaderboard. Questions without
+  `section` appear only in the full run. Books with no sections at
+  all behave as before (single full quiz).
 - `refType`: one of `"quran"`, `"hadith"`, `"section"`. Optional;
   when omitted it defaults to `"section"` (i.e. `ref` names a section of
   the book/summary rather than a scripture citation).

@@ -2213,13 +2213,14 @@ async function ensureAdminTables(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS quiz_questions (
       book_id TEXT NOT NULL, idx INTEGER NOT NULL, q TEXT NOT NULL,
       options_json TEXT NOT NULL, answer INTEGER NOT NULL,
-      explain TEXT, ref TEXT, ref_type TEXT,
+      explain TEXT, ref TEXT, ref_type TEXT, section TEXT,
       PRIMARY KEY (book_id, idx))`),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS quiz_leaderboard (
       id INTEGER PRIMARY KEY AUTOINCREMENT, book_id TEXT NOT NULL,
       user_id TEXT NOT NULL, display_name TEXT NOT NULL,
       score INTEGER NOT NULL, total INTEGER NOT NULL,
-      time_seconds INTEGER NOT NULL, created_at INTEGER NOT NULL)`),
+      time_seconds INTEGER NOT NULL, created_at INTEGER NOT NULL,
+      section TEXT NOT NULL DEFAULT '')`),
     env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_quiz_lb ON quiz_leaderboard(book_id, score DESC, time_seconds ASC)'),
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS admin_log (
       id INTEGER PRIMARY KEY AUTOINCREMENT, admin_email TEXT NOT NULL,
@@ -2233,6 +2234,13 @@ async function ensureAdminTables(env) {
       translator TEXT, category TEXT, categories TEXT, language TEXT,
       description TEXT, year INTEGER, updated_at INTEGER NOT NULL)`),
   ]);
+  // Section columns for quiz sections (2026-12-25); existing D1 tables
+  // predate them, so add idempotently (duplicate-column errors ignored).
+  for (const sql of [
+    'ALTER TABLE quiz_questions ADD COLUMN section TEXT',
+    "ALTER TABLE quiz_leaderboard ADD COLUMN section TEXT NOT NULL DEFAULT ''",
+    'CREATE INDEX IF NOT EXISTS idx_quiz_lb_section ON quiz_leaderboard(book_id, section, score DESC, time_seconds ASC)',
+  ]) { try { await env.DB.prepare(sql).run(); } catch (e) { /* already exists */ } }
 }
 function isAdminUser(user) {
   return !!user && String(user.email || '').toLowerCase() === OWNER_EMAIL;
@@ -2297,6 +2305,8 @@ function validateQuiz(qz) {
       return 'quiz.json question ' + (i + 1) + ': exactly 4 non-empty options required.';
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3)
       return 'quiz.json question ' + (i + 1) + ': answer must be 0-3.';
+    if (q.section != null && !cleanStr(q.section, 200))
+      return 'quiz.json question ' + (i + 1) + ': section must be a non-empty string.';
   }
   return null;
 }
@@ -2610,9 +2620,10 @@ async function handleAdminPublish(request, env, user) {
   if (quiz) {
     const stmts = [env.DB.prepare('DELETE FROM quiz_questions WHERE book_id = ?').bind(slug)];
     quiz.questions.forEach((q, i) => {
-      stmts.push(env.DB.prepare('INSERT INTO quiz_questions (book_id,idx,q,options_json,answer,explain,ref,ref_type) VALUES (?,?,?,?,?,?,?,?)')
+      stmts.push(env.DB.prepare('INSERT INTO quiz_questions (book_id,idx,q,options_json,answer,explain,ref,ref_type,section) VALUES (?,?,?,?,?,?,?,?,?)')
         .bind(slug, i, cleanStr(q.q, 1000), JSON.stringify(q.options.map(o => cleanStr(o, 500))), q.answer,
-          cleanStr(q.explain, 2000) || null, cleanStr(q.ref, 500) || null, cleanStr(q.refType, 20) || null));
+          cleanStr(q.explain, 2000) || null, cleanStr(q.ref, 500) || null, cleanStr(q.refType, 20) || null,
+          cleanStr(q.section, 200) || null));
     });
     await env.DB.batch(stmts);
   }
@@ -2886,11 +2897,20 @@ async function handleQuizGet(request, env, slug) {
   if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   const row = await getPublished(env, slug);
   if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
-  const qs = await env.DB.prepare('SELECT idx,q,options_json,ref,ref_type FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
+  const qs = await env.DB.prepare('SELECT idx,q,options_json,ref,ref_type,section FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
   let chapters = [];
   try { chapters = JSON.parse(row.chapters_json || '[]'); } catch (e) {}
-  return json({ slug, title: row.title, author: row.author, chapters,
-    questions: (qs.results || []).map(r => ({ q: r.q, options: JSON.parse(r.options_json), ref: r.ref, refType: r.ref_type })) });
+  const questions = (qs.results || []).map(r => ({ index: r.idx, q: r.q, options: JSON.parse(r.options_json),
+    ref: r.ref, refType: r.ref_type, section: r.section || null }));
+  // Sections in first-appearance order; questions without a section are
+  // only in the full run (সব প্রশ্ন). No sections = single full quiz.
+  const sections = [];
+  for (const q of questions) {
+    if (!q.section) continue;
+    const found = sections.find(x => x.name === q.section);
+    if (found) found.count++; else sections.push({ name: q.section, count: 1 });
+  }
+  return json({ slug, title: row.title, author: row.author, chapters, sections, questions });
 }
 async function handleQuizCheck(request, env, slug) {
   const body = await readBody(request);
@@ -2901,10 +2921,10 @@ async function handleQuizCheck(request, env, slug) {
   if (!r) return err('Question not found.', 404);
   return json({ correct: body.answer === r.answer, correct_index: r.answer, explain: r.explain, ref: r.ref, refType: r.ref_type });
 }
-async function leaderboardRows(env, slug, userId) {
+async function leaderboardRows(env, slug, userId, section) {
   const rows = await env.DB.prepare(
-    'SELECT user_id,display_name,score,total,time_seconds,created_at FROM quiz_leaderboard WHERE book_id = ? ORDER BY score DESC, time_seconds ASC, created_at ASC LIMIT 50'
-  ).bind(slug).all();
+    "SELECT user_id,display_name,score,total,time_seconds,created_at FROM quiz_leaderboard WHERE book_id = ? AND COALESCE(section,'') = ? ORDER BY score DESC, time_seconds ASC, created_at ASC LIMIT 50"
+  ).bind(slug, section || '').all();
   return (rows.results || []).map((r, i) => ({ rank: i + 1, display_name: r.display_name, score: r.score,
     total: r.total, time_seconds: r.time_seconds, created_at: r.created_at, is_you: !!userId && r.user_id === userId }));
 }
@@ -2912,7 +2932,8 @@ async function handleQuizLeaderboard(request, env, slug) {
   if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   await ensureAdminTables(env);
   const user = await getSessionUser(request, env);
-  return json({ slug, leaderboard: await leaderboardRows(env, slug, user && user.id) });
+  const section = cleanStr(new URL(request.url).searchParams.get('section'), 200);
+  return json({ slug, section, leaderboard: await leaderboardRows(env, slug, user && user.id, section) });
 }
 async function handleQuizSubmit(request, env, user, slug) {
   if (await rateLimited(env, request, 'quiz-submit', 10)) return err('Too many submissions. Please wait a minute.', 429);
@@ -2921,21 +2942,28 @@ async function handleQuizSubmit(request, env, user, slug) {
   if (await getRemoved(env, slug)) return err('No quiz for this book.', 404);
   const row = await getPublished(env, slug);
   if (!row || !row.quiz_count) return err('No quiz for this book.', 404);
-  if (body.answers.length !== row.quiz_count) return err('answers must cover every question.');
+  // section '' = full run (all questions, existing behaviour); a named
+  // section scores only that section's questions, answers in section order.
+  const section = cleanStr(body.section, 200);
   const time = Number(body.time_seconds);
   if (!Number.isFinite(time) || time < 5 || time > 86400) return err('time_seconds out of range.');
-  const qs = await env.DB.prepare('SELECT idx,answer FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
+  const qs = section
+    ? await env.DB.prepare('SELECT idx,answer FROM quiz_questions WHERE book_id = ? AND section = ? ORDER BY idx').bind(slug, section).all()
+    : await env.DB.prepare('SELECT idx,answer FROM quiz_questions WHERE book_id = ? ORDER BY idx').bind(slug).all();
+  const rows = qs.results || [];
+  if (!rows.length) return err('Section not found.', 404);
+  if (body.answers.length !== rows.length) return err('answers must cover every question.');
   let score = 0;
-  (qs.results || []).forEach(r => { if (body.answers[r.idx] === r.answer) score++; });
+  rows.forEach((r, i) => { if (body.answers[i] === r.answer) score++; });
   const name = cleanStr(body.display_name, 40) || cleanStr(user.name, 40) || 'পাঠক';
   const t = now();
-  await env.DB.prepare('INSERT INTO quiz_leaderboard (book_id,user_id,display_name,score,total,time_seconds,created_at) VALUES (?,?,?,?,?,?,?)')
-    .bind(slug, user.id, name, score, row.quiz_count, Math.round(time), t).run();
+  await env.DB.prepare('INSERT INTO quiz_leaderboard (book_id,user_id,display_name,score,total,time_seconds,created_at,section) VALUES (?,?,?,?,?,?,?,?)')
+    .bind(slug, user.id, name, score, rows.length, Math.round(time), t, section).run();
   const better = await env.DB.prepare(
-    'SELECT COUNT(*) AS c FROM quiz_leaderboard WHERE book_id = ? AND (score > ? OR (score = ? AND time_seconds < ?))'
-  ).bind(slug, score, score, Math.round(time)).first();
-  return json({ score, total: row.quiz_count, time_seconds: Math.round(time), rank: (better ? better.c : 0) + 1,
-    leaderboard: await leaderboardRows(env, slug, user.id) });
+    "SELECT COUNT(*) AS c FROM quiz_leaderboard WHERE book_id = ? AND COALESCE(section,'') = ? AND (score > ? OR (score = ? AND time_seconds < ?))"
+  ).bind(slug, section, score, score, Math.round(time)).first();
+  return json({ score, total: rows.length, section, time_seconds: Math.round(time), rank: (better ? better.c : 0) + 1,
+    leaderboard: await leaderboardRows(env, slug, user.id, section) });
 }
 
 
