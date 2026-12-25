@@ -75,6 +75,9 @@ new fields require a format-version bump.
 | `language_label` | string            | no  | Non-empty if present, ≤ 60 chars (e.g. `Bengali`). Derived from `language` when omitted. |
 | `description`    | string            | no  | Plain text, ≤ 10,000 chars. No HTML/markdown markup is rendered. |
 | `year`           | integer           | no  | Publication year of this edition, 1000–2100. JSON number, not a string; omit if unknown. |
+| `series`         | string            | no  | Series name in the book's language (e.g. "আল বিদায়া ওয়ান নিহায়া"). Every volume of the same series must use the exact same name; series with 2+ books get a series profile page (`/series/<series_en-slug>/`). |
+| `series_en`      | string            | no  | Series name in English; its slugified form is the series profile URL. Requires `series`. |
+| `series_order`   | integer           | no  | This book's part/volume number within the series, 1–999. JSON number, not a string. Requires `series`. |
 | `actions`        | object            | no  | Publish-time side effects, see §2.2. Omit entirely for a plain new book. |
 
 All strings are stored trimmed. Control characters (other than `\n`/`\t`

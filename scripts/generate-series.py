@@ -126,6 +126,10 @@ series_name: {name}
 series_slug: "{slug}"
 series_desc_bn: {desc_bn}
 series_desc_en: {desc_en}
+description: {desc_bn}
+og_title: {title}
+og_description: {desc_bn}
+og_image: {og_image}
 ---
 {marker}
 {{% assign series_books = site.books | where: "series", page.series_name | sort: "series_order" %}}
@@ -156,15 +160,22 @@ series_desc_en: {desc_en}
 
   <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 mt-7">
     {{% for b in series_books %}}
-    <a href="{{{{ b.url | relative_url }}}}" class="group">
-      <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-        <img src="{{{{ b.cover | relative_url }}}}" alt="{{{{ b.title }}}}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
-        <span class="absolute top-2 left-2 bg-black/55 text-white text-xs font-bold px-2 py-0.5 rounded"><span data-bn="অংশ {{{{ b.series_order }}}}" data-en="Part {{{{ b.series_order }}}}">অংশ {{{{ b.series_order }}}}</span></span>
-        {{% if b.price %}}<span class="absolute top-2 right-2 bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</span>{{% endif %}}
-      </div>
-      <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-2 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{{{ b.title }}}}" data-en="{{{{ b.title_en | default: b.title }}}}">{{{{ b.title }}}}</h3>
+    <div class="group">
+      <a href="{{{{ b.url | relative_url }}}}">
+        <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
+          <img src="{{{{ b.cover | relative_url }}}}" alt="{{{{ b.title }}}}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
+          <span class="absolute top-2 left-2 bg-black/55 text-white text-xs font-bold px-2 py-0.5 rounded"><span data-bn="অংশ {{{{ b.series_order }}}}" data-en="Part {{{{ b.series_order }}}}">অংশ {{{{ b.series_order }}}}</span></span>
+          {{% if b.price %}}<span class="absolute top-2 right-2 bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</span>{{% endif %}}
+        </div>
+        <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-2 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{{{ b.title }}}}" data-en="{{{{ b.title_en | default: b.title }}}}">{{{{ b.title }}}}</h3>
+      </a>
       <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">{{{{ b.author }}}}</p>
-    </a>
+      <div class="flex flex-wrap gap-1 mt-2">
+        <a href="{{{{ b.url | relative_url }}}}" class="inline-block text-xs font-bold px-2 py-1 rounded bg-emerald-600 text-white" data-bn="সম্পূর্ণ পড়ুন" data-en="Read full">সম্পূর্ণ পড়ুন</a>
+        {{% if b.summary_file %}}<a href="{{{{ '/reader.html' | relative_url }}}}?file={{{{ b.summary_file | url_encode }}}}&title={{{{ b.title | url_encode }}}}" class="inline-block text-xs font-bold px-2 py-1 rounded bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200" data-bn="সংক্ষেপ" data-en="Summary">সংক্ষেপ</a>{{% endif %}}
+        {{% if b.quiz_count %}}<a href="{{{{ '/quiz/' | relative_url }}}}?book={{{{ b.book_id }}}}" class="inline-block text-xs font-bold px-2 py-1 rounded bg-amber-600 text-white" data-bn="কুইজ" data-en="Quiz">কুইজ</a>{{% endif %}}
+      </div>
+    </div>
     {{% endfor %}}
   </div>
 </main>
@@ -199,10 +210,12 @@ def main():
             "%d books of this series collected together — read online or download free." % len(books)))
         outdir = os.path.join(SERIES_DIR, slug)
         os.makedirs(outdir, exist_ok=True)
+        first = sorted(books, key=lambda b: int(b.get("series_order") or 999))[0]
         out = os.path.join(outdir, "index.html")
         open(out, "w", encoding="utf-8").write(PAGE_TEMPLATE.format(
             title=q(name + " — সিরিজ"), slug=slug, name=q(name),
-            desc_bn=q(bn), desc_en=q(en_desc), marker=MARKER))
+            desc_bn=q(bn), desc_en=q(en_desc), marker=MARKER,
+            og_image=q(first.get("cover") or "")))
         made.append((slug, name, len(books)))
     for slug, name, n in made:
         print(f"{slug}  ({n})  {name}")
