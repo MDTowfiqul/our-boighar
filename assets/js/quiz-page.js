@@ -148,6 +148,9 @@
     '.obx.obx-dark .obx-score{color:#7fc97f}',
     '.obx-input{width:100%;box-sizing:border-box;padding:13px 15px;border:1.5px solid var(--obx-border);border-radius:13px;font-size:16px;background:var(--obx-card);color:var(--obx-fg);margin:0 0 10px}',
     '.obx-err{color:var(--obx-red);font-size:15px;line-height:1.6}',
+    '.obx-sec-pick{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--obx-card);color:var(--obx-fg);border:1.5px solid var(--obx-border);border-radius:16px;padding:14px 16px;margin:0 0 10px;font-size:16px;font-weight:700;cursor:pointer;line-height:1.5}',
+    '.obx-sec-pick[aria-pressed="true"]{border-color:var(--obx-green);background:var(--obx-soft);box-shadow:0 0 0 1.5px var(--obx-green)}',
+    '.obx-sec-count{margin-left:auto;color:var(--obx-muted);font-size:14px;font-weight:800;white-space:nowrap}',
     '.obx-sec-title{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;margin:24px 0 6px;color:#2fbf71}',
     '.obx-sec-title svg{width:25px;height:25px;stroke:#d9a92c;fill:rgba(217,169,44,.16);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
     '.obx-sec-sub{color:var(--obx-muted);font-size:15px;margin:0 0 14px;line-height:1.6}',
@@ -208,6 +211,25 @@
 
   /* ---------- quiz section (full-screen page) ---------- */
   var quiz = null, leaderboard = null;
+  var selectedSection = ''; // '' = সব প্রশ্ন (full run)
+  var leaderboardBySection = {};
+  function quizSections() {
+    if (quiz && Array.isArray(quiz.sections) && quiz.sections.length) return quiz.sections;
+    var out = [];
+    ((quiz && quiz.questions) || []).forEach(function (q) {
+      if (!q.section) return;
+      var f = out.filter(function (x) { return x.name === q.section; })[0];
+      if (f) f.count++; else out.push({ name: q.section, count: 1 });
+    });
+    return out;
+  }
+  function runQuestions() {
+    return (quiz.questions || []).map(function (q, i) {
+      return { q: q.q, options: q.options, ref: q.ref, refType: q.refType,
+               section: q.section || null, index: (q.index != null ? q.index : i) };
+    }).filter(function (q) { return !selectedSection || q.section === selectedSection; });
+  }
+  function sectionLabel() { return selectedSection || 'সব প্রশ্ন'; }
   var chaptersExpanded = false; // home সূচিপত্র: first 5 until সব অধ্যায় দেখুন
   var run = null; // {idx, answers, correct, streak, bestStreak, startedAt, pausedMs, pauseStart, timerId, finished}
 
@@ -299,9 +321,23 @@
     });
   }
 
+  function sectionsHtml() {
+    var secs = quizSections();
+    if (!secs.length) return '';
+    var total = quiz.questions.length;
+    function pick(name, label, count) {
+      return '<button type="button" class="obx-sec-pick" data-obx-section="' + esc(name) +
+        '" aria-pressed="' + (selectedSection === name) + '"><span>' + esc(label) + '</span>' +
+        '<span class="obx-sec-count">' + bn(count) + 'টি প্রশ্ন</span></button>';
+    }
+    return '<h3 class="obx-sec-title">' + ICON.list + 'অধ্যায় / বিষয় বেছে কুইজ খেলুন</h3>' +
+      '<p class="obx-sec-sub">পুরো বই একসঙ্গে, অথবা শুধু একটি অধ্যায়/বিষয়ের প্রশ্ন। লিডারবোর্ড প্রতিটি অংশের জন্য আলাদা।</p>' +
+      pick('', 'সব প্রশ্ন', total) +
+      secs.map(function (x) { return pick(x.name, x.name, x.count); }).join('');
+  }
   function homeView() {
     resumeTimer();
-    var count = quiz.questions.length;
+    var count = runQuestions().length;
     setView(banner() + '<div class="obx-body">' +
       '<div class="obx-card">' +
       '<div class="obx-rule"><span class="obx-rule-ic">' + ICON.check + '</span>' +
@@ -310,12 +346,21 @@
       '<p>প্রথম প্রশ্ন থেকে <b>সময় গণনা</b> শুরু হবে, শেষ উত্তরেই থামবে।</p></div>' +
       '<div class="obx-rule"><span class="obx-rule-ic obx-gold-ic">' + ICON.trophy + '</span>' +
       '<p>লিডারবোর্ডে <b>বেশি স্কোর আগে</b>; সমান স্কোর হলে — বিশেষ করে ' + bn(count) + '/' + bn(count) + ' পেলে — <b>কম সময়ে শেষ করলেই র‍্যাংক এগিয়ে</b>।</p></div></div>' +
-      '<button type="button" class="obx-start" data-obx-start>▶ কুইজ শুরু করুন</button>' +
+      sectionsHtml() +
+      '<button type="button" class="obx-start" data-obx-start>▶ কুইজ শুরু করুন (' + esc(sectionLabel()) + ' · ' + bn(count) + 'টি)</button>' +
       chaptersHtml(true) +
-      '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড</h3>' +
+      '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড — ' + esc(sectionLabel()) + '</h3>' +
       '<p class="obx-sec-sub">বেশি স্কোর আগে; সমান স্কোর হলে কম সময়ে শেষ করা খেলোয়াড়ই আগে।</p><div data-obx-lb>' +
       (leaderboard ? leaderboardHtml(leaderboard) : '<p>লোড হচ্ছে…</p>') + '</div></div>');
     modal.querySelector('[data-obx-start]').addEventListener('click', startRun);
+    modal.querySelectorAll('[data-obx-section]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedSection = btn.getAttribute('data-obx-section') || '';
+        leaderboard = leaderboardBySection[selectedSection] || null;
+        homeView();
+        refreshLeaderboard();
+      });
+    });
     bindChapters(homeView);
   }
 
@@ -339,19 +384,20 @@
 
   function startRun() {
     run = { idx: 0, answers: [], correct: 0, streak: 0, bestStreak: 0,
+            section: selectedSection, questions: runQuestions(),
             startedAt: Date.now(), pausedMs: 0, pauseStart: null, timerId: null, finished: false };
     questionView();
   }
 
   function questionView() {
     resumeTimer();
-    var total = quiz.questions.length;
-    var q = quiz.questions[run.idx];
+    var total = run.questions.length;
+    var q = run.questions[run.idx];
     setView('<div class="obx-body obx-rise" style="padding-top:6px">' + navBar() +
       '<div class="obx-topbar"><div class="obx-progress" role="progressbar" aria-label="অগ্রগতি: ' + bn(run.idx) + ' / ' + bn(total) + '"><i data-obx-progress style="width:' + Math.round(run.idx / total * 100) + '%"></i></div>' +
       '<span class="obx-stat obx-flame' + (run.streak >= 3 ? ' obx-hot' : '') + '" data-obx-streak>' + ICON.flame + bn(run.streak) + '</span>' +
       '<span class="obx-stat">' + ICON.clock + '<span data-obx-time>' + fmtTime(elapsedSec()) + '</span></span></div>' +
-      '<p data-obx-qline style="margin:10px 0 0;font-size:14px;font-weight:700;color:var(--obx-muted)">প্রশ্ন ' + bn(run.idx + 1) + ' / ' + bn(total) + ' · স্কোর ' + bn(run.correct) + '</p>' +
+      '<p data-obx-qline style="margin:10px 0 0;font-size:14px;font-weight:700;color:var(--obx-muted)">' + esc(run.section || 'সব প্রশ্ন') + ' · প্রশ্ন ' + bn(run.idx + 1) + ' / ' + bn(total) + ' · স্কোর ' + bn(run.correct) + '</p>' +
       '<p class="obx-q" style="font-size:23px;margin-top:14px">' + esc(q.q || q.question || '') + '</p>' +
       '<div data-obx-opts>' + (q.options || []).map(function (o, i) {
         return '<button type="button" class="obx-opt" data-obx-opt="' + i + '" aria-label="অপশন ' + 'কখগঘ'[i] + ': ' + esc(o) + '">' +
@@ -391,10 +437,10 @@
     var idx = run.idx;
     var opts = modal.querySelectorAll('[data-obx-opt]');
     opts.forEach(function (b) { b.disabled = true; });
-    api('/api/quiz/' + encodeURIComponent(slug) + '/check', { method: 'POST', body: { index: idx, answer: choice } })
+    api('/api/quiz/' + encodeURIComponent(slug) + '/check', { method: 'POST', body: { index: run.questions[idx].index, answer: choice } })
       .then(function (r) {
         run.answers[idx] = choice;
-        if (idx >= quiz.questions.length - 1 && !run.finalTime) run.finalTime = Math.max(1, elapsedSec());
+        if (idx >= run.questions.length - 1 && !run.finalTime) run.finalTime = Math.max(1, elapsedSec());
         if (r.correct) { run.correct++; run.streak++; run.bestStreak = Math.max(run.bestStreak, run.streak); }
         else run.streak = 0;
         run.answered = { choice: choice, result: r };
@@ -409,7 +455,7 @@
   }
 
   function showFeedback(choice, r, restored) {
-    var total = quiz.questions.length;
+    var total = run.questions.length;
     var opts = modal.querySelectorAll('[data-obx-opt]');
     opts.forEach(function (b, i) {
       b.disabled = true;
@@ -421,7 +467,7 @@
     var bar = modal.querySelector('[data-obx-progress]');
     if (bar) bar.style.width = Math.round((run.idx + 1) / total * 100) + '%';
     var qline = modal.querySelector('[data-obx-qline]');
-    if (qline) qline.textContent = 'প্রশ্ন ' + bn(run.idx + 1) + ' / ' + bn(total) + ' · স্কোর ' + bn(run.correct);
+    if (qline) qline.textContent = (run.section || 'সব প্রশ্ন') + ' · প্রশ্ন ' + bn(run.idx + 1) + ' / ' + bn(total) + ' · স্কোর ' + bn(run.correct);
     var streakEl = modal.querySelector('[data-obx-streak]');
     if (streakEl) { streakEl.innerHTML = ICON.flame + bn(run.streak); streakEl.classList.toggle('obx-hot', run.streak >= 3); }
     var fb = modal.querySelector('[data-obx-feedback]');
@@ -443,7 +489,7 @@
   function resultView() {
     run.finished = true;
     if (run.timerId) clearInterval(run.timerId);
-    var total = quiz.questions.length;
+    var total = run.questions.length;
     var secs = run.finalTime || elapsedSec();
     var me = null;
     try { me = JSON.parse(localStorage.getItem('ob_me') || 'null'); } catch (e) {}
@@ -469,10 +515,13 @@
           esc(API_BASE + '/api/auth/google?next=' + encodeURIComponent(location.pathname + location.search)) + '">Google দিয়ে সাইন ইন করুন</a>') +
       '<div data-obx-submit-result></div>' +
       '<button type="button" class="obx-ghost" data-obx-again>আবার খেলুন</button>' + navRow() +
-      '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড</h3>' +
+      '<h3 class="obx-sec-title">' + ICON.trophy + 'লিডারবোর্ড — ' + esc(run.section || 'সব প্রশ্ন') + '</h3>' +
       '<p class="obx-sec-sub">বেশি স্কোর আগে; সমান স্কোর হলে কম সময়ে শেষ করা খেলোয়াড়ই আগে।</p><div data-obx-lb>' +
       (leaderboard ? leaderboardHtml(leaderboard) : '<p>লোড হচ্ছে…</p>') + '</div></div>');
-    modal.querySelector('[data-obx-again]').addEventListener('click', startRun);
+    modal.querySelector('[data-obx-again]').addEventListener('click', function () {
+      selectedSection = run.section || '';
+      startRun();
+    });
     refreshLeaderboard();
     var submit = modal.querySelector('[data-obx-submit]');
     if (submit) submit.addEventListener('click', function () {
@@ -481,9 +530,10 @@
       submit.textContent = 'জমা হচ্ছে…';
       api('/api/quiz/' + encodeURIComponent(slug) + '/submit', {
         method: 'POST',
-        body: { answers: run.answers, time_seconds: secs, display_name: name }
+        body: { answers: run.answers, time_seconds: secs, display_name: name, section: run.section || '' }
       }).then(function (d) {
         leaderboard = d.leaderboard || leaderboard;
+        leaderboardBySection[run.section || ''] = leaderboard;
         var box = modal.querySelector('[data-obx-submit-result]');
         box.innerHTML = '<div class="obx-card" style="margin-top:12px"><strong>সংরক্ষিত হয়েছে!</strong> স্কোর ' +
           bn(d.score) + '/' + bn(d.total) +
@@ -504,8 +554,12 @@
   }
 
   function refreshLeaderboard() {
-    api('/api/quiz/' + encodeURIComponent(slug) + '/leaderboard')
+    var section = (run && run.finished) ? (run.section || '') : selectedSection;
+    api('/api/quiz/' + encodeURIComponent(slug) + '/leaderboard' +
+        (section ? '?section=' + encodeURIComponent(section) : ''))
       .then(function (d) {
+        leaderboardBySection[section] = d.leaderboard || [];
+        if (section !== ((run && run.finished) ? (run.section || '') : selectedSection)) return;
         leaderboard = d.leaderboard || [];
         var lb = modal && modal.querySelector('[data-obx-lb]');
         if (lb) lb.innerHTML = leaderboardHtml(leaderboard);

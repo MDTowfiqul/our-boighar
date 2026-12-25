@@ -60,7 +60,7 @@ BOOK_FIELDS = {
     "description", "year", "actions",
 }
 ACTION_FIELDS = {"replace_slug", "remove_slugs", "cross_links"}
-QUESTION_FIELDS = {"q", "options", "answer", "explain", "ref", "refType"}
+QUESTION_FIELDS = {"q", "options", "answer", "explain", "ref", "refType", "section"}
 CHAPTER_FIELDS = {"title", "summary", "key_points", "action"}
 REF_TYPES = {"quran", "hadith", "section"}
 
@@ -313,6 +313,9 @@ def validate_quiz(data) -> dict:
                      required=True, max_len=4_000)
         check_string(problems, f"{ctx}.ref", q.get("ref"),
                      required=True, max_len=500)
+        if "section" in q:
+            check_string(problems, f"{ctx}.section", q.get("section"),
+                         required=True, max_len=200)
         if "refType" in q and q["refType"] not in REF_TYPES:
             problems.append(
                 f"{ctx}.refType: must be one of quran|hadith|section, "
