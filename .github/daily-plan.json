@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-25T05:40:00+06:00",
+      "time": "2026-12-26T05:40:00+06:00",
       "kind": "single",
-      "book_id": "adab-al-mufrad",
-      "caption": "Adab Al-Mufrad\n\nইংরেজিতে লেখা এই বইটি হাদীস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Imam Bukhari\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/adab-al-mufrad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-adab-al-mufrad.jpg"
+      "book_id": "traveller-of-the-dark-night-andhar-raater-musafir",
+      "caption": "আঁধার রাতের মুসাফির\n\nআঁধার রাতের মুসাফির — নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ; মুসলিম বীরত্ব ও ত্যাগের কাহিনি।\n\nলেখক: নসীম হিজাযী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/traveller-of-the-dark-night-andhar-raater-musafir/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-traveller-of-the-dark-night-andhar-raater-musafir.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-25T12:23:00+06:00",
+      "time": "2026-12-26T12:23:00+06:00",
       "kind": "single",
-      "book_id": "encyclopedia-islamic-jurisprudence-women-v2",
-      "caption": "Encyclopedia of Islamic Jurisprudence Concerning Muslim Women (Volume II)\n\nইংরেজিতে লেখা এই বইটি ফিকহ বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Yusuf Al Hajj Ahmed\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/encyclopedia-islamic-jurisprudence-women-v2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-encyclopedia-islamic-jurisprudence-women-v2.jpg"
+      "book_id": "al-aqss-masjider-itikatha",
+      "caption": "আল-আকসা মসজিদের ইতিকথা\n\nআল-আকসা মসজিদের ইতিকথা — কুরআন-হাদীসে এর মর্যাদা, ইতিহাসের বিভিন্ন যুগে এর অবস্থা এবং মুসলিম উম্মাহর কাছে এর গুরুত্ব।\n\nলেখক: এ.এন.এম. সিরাজুল ইসলাম\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/al-aqss-masjider-itikatha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-aqss-masjider-itikatha.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-25T16:10:00+06:00",
+      "time": "2026-12-26T16:11:00+06:00",
       "kind": "category",
-      "category": "Seerah",
+      "category": "Family",
       "book_ids": [
-        "al-bidayah-wan-nihayah-vol-3",
-        "alor-michil-vol-1",
-        "the-proof-of-prophethood"
+        "sonabou",
+        "sahabaye-keramer-golpo",
+        "shishur-nam-nirbachon-islami-dristikon"
       ],
-      "caption": "সীরাহ — বইয়ের সংগ্রহ\n\nরাসূল ﷺ-এর জীবনীই হলো সীরাহ। তাঁর জীবন পড়লে জানা যায় তিনি কীভাবে চলতেন, কীভাবে মানুষকে ভালোবাসতেন, আর কঠিন সময়ে কীভাবে ধৈর্য ধরতেন। এই বিভাগের বইগুলো সীরাহ নিয়ে।\n\nআজকের তিনটি বই:\n\n১। আল বিদায়া ওয়ান নিহায়া ৩য় খন্ড — ইবনে কাসীর আদ-দামেশকী (র)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-3/\n২। আলোর মিছিল ১ম খন্ড — ডঃ আব্দুর রহমান রাফাত পাশা (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/alor-michil-vol-1/\n৩। The Proof of Prophethood — Hüseyn Hilmi Işık\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/the-proof-of-prophethood/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-bidayah-wan-nihayah-vol-3.jpg"
+      "caption": "পরিবার — বইয়ের সংগ্রহ\n\nপরিবার শান্তির জায়গা। স্বামী-স্ত্রী, বাবা-মা ও সন্তানদের পারস্পরিক হক ও দায়িত্ব নিয়ে এই বিভাগের বইগুলো লেখা। পরিবারে শান্তি আনতে এগুলো কাজে আসবে।\n\nআজকের তিনটি বই:\n\n১। সোনাবৌ — মোর্শেদা হাবিব\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sonabou/\n২। সাহাবায়ে কেরামের গল্প — মাওলানা শরীফ মুহাম্মদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sahabaye-keramer-golpo/\n৩। শিশুর নাম নির্বাচন: ইসলামী দৃষ্টিকোণ — মুহাম্মাদ নুরুল্লাহ তারীফ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shishur-nam-nirbachon-islami-dristikon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sonabou.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-25T17:46:00+06:00",
+      "time": "2026-12-26T17:46:00+06:00",
       "kind": "single",
-      "book_id": "the-biography-of-muawiyah-ibn-sufyan-may-allah-be",
-      "caption": "The Biography of Muawiyah Ibn Sufyan (May Allah be pleased with him)\n\nইংরেজিতে লেখা এই বইটি জীবনী বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Maulvi Abdul Aziz\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-biography-of-muawiyah-ibn-sufyan-may-allah-be/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-biography-of-muawiyah-ibn-sufyan-may-allah-be.jpg"
+      "book_id": "rahe-belayat",
+      "caption": "রাহে বেলায়াত\n\nরাহে বেলায়াত — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীরের (রহ.) গবেষণাগ্রন্থ; তাসাওউফ, বেলায়াত ও পীর-মুরীদি বিষয়ে কুরআন-সুন্নাহর আলোকে ভারসাম্যপূর্ণ বিশ্লেষণ।\n\nলেখক: ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/rahe-belayat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-rahe-belayat.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-25T19:06:00+06:00",
+      "time": "2026-12-26T19:06:00+06:00",
       "kind": "tip",
-      "tip": "পড়ার তালিকা বানান",
-      "caption": "ইবুক পড়ার টিপস: পড়ার তালিকা বানান\n\nকোন বইগুলো পড়বেন, তার একটি ছোট তালিকা বানিয়ে রাখুন। একটা শেষ হলে পরেরটায় যান। তালিকা থাকলে পড়া এলোমেলো হয় না, আর শেষ করার আনন্দটাও থাকে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "ভালো বই অন্যদের সঙ্গে শেয়ার করুন",
+      "caption": "ইবুক পড়ার টিপস: ভালো বই অন্যদের সঙ্গে শেয়ার করুন\n\nযে বইটি আপনার ভালো লেগেছে, তা পরিবার বা বন্ধুদের সঙ্গে শেয়ার করুন। বইঘরের বইয়ের পাতার লিংক পাঠিয়ে দিলেই হয় — যে কেউ ফ্রি পড়তে পারবে। ভালো জ্ঞান ছড়িয়ে দেওয়াও সওয়াবের কাজ।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
