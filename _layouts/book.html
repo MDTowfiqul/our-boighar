@@ -54,12 +54,12 @@ layout: default
           <span id="rate-label" aria-live="polite" class="text-sm font-bold text-neutral-500 dark:text-neutral-400"></span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <div id="ob-hero-actions" class="grid grid-cols-2 gap-2.5 mt-5">
           {% if page.file %}
           <a id="continue-btn" href="{{ '/reader.html' | relative_url }}?file={{ bookfile | url_encode }}&title={{ page.title | url_encode }}" class="accent-bg col-span-2 flex items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book-open"/></svg> <span id="read-btn-label" data-bn="অনলাইনে পড়ুন" data-en="Read Online">অনলাইনে পড়ুন</span><span id="continue-pct" class="hidden"></span></a>
           <a href="https://our-reader.vercel.app/opds?url={{ _opdsfeed | url_encode }}" target="_blank" rel="noopener" class="col-span-2 flex items-center justify-center gap-2 bg-white dark:bg-neutral-700 border-2 border-emerald-600 dark:border-emerald-500 text-emerald-800 dark:text-emerald-300 font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-book"/></svg> <span data-bn="Our Reader-এ খুলুন" data-en="Open in Our Reader">Our Reader-এ খুলুন</span></a>
           <p class="col-span-2 text-[13px] text-neutral-500 dark:text-neutral-400 -mt-1" data-bn="Our Reader-এ এই বইটিই খুলবে — Download চাপলেই আপনার Our Reader লাইব্রেরিতে যোগ হবে।" data-en="Opens this book in Our Reader — tap Download to add it to your Our Reader library.">Our Reader-এ এই বইটিই খুলবে — Download চাপলেই আপনার Our Reader লাইব্রেরিতে যোগ হবে।</p>
-          <a href="{{ bookfile }}" download class="ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-download"/></svg> <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></a>
+          <a id="ob-download-btn" href="{{ bookfile }}" download class="ob-hero-btn bg-white dark:bg-neutral-700 border border-neutral-300 dark:border-neutral-600"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-download"/></svg> <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></a>
           {% elsif page.gumroad %}
           <a href="{{ page.gumroad }}" target="_blank" rel="noopener" class="accent-bg col-span-2 flex items-center justify-center gap-2 text-white font-bold rounded-[10px] py-3 px-4"><svg class="ob-ic" aria-hidden="true"><use href="#ob-ic-cart"/></svg> Gumroad থেকে নিন{% if page.price %} · {{ page.price }}{% endif %}</a>
           {% endif %}
@@ -88,8 +88,10 @@ layout: default
     </div>
   </section>
 
-  <!-- Learning system: summary + quiz buttons (rendered by book-extras.js
-       only when this book has published extras; other pages unchanged) -->
+  <!-- Learning system: when this book has published extras (summary/quiz),
+       book-extras.js folds সংক্ষেপ/কুইজ + both downloads into the hero action
+       card above — one combined section, no duplicate buttons. This mount
+       stays empty then; books without extras are unchanged. -->
   <div id="ob-book-extras" data-book-extras data-book-slug="{{ page.book_id }}"></div>
   <script src="{{ '/assets/js/book-extras.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
   <script src="{{ '/assets/js/book-overlay.js' | relative_url }}" data-api-base="{{ site.boighar_api_base }}" data-baseurl="{{ site.baseurl }}"></script>
