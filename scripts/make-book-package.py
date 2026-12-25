@@ -57,7 +57,7 @@ LANGUAGE_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 BOOK_FIELDS = {
     "slug", "title", "title_en", "author", "translator", "creator",
     "category", "categories", "language", "language_label",
-    "description", "year", "actions",
+    "description", "year", "series", "series_en", "series_order", "actions",
 }
 ACTION_FIELDS = {"replace_slug", "remove_slugs", "cross_links"}
 QUESTION_FIELDS = {"q", "options", "answer", "explain", "ref", "refType", "section"}
@@ -186,6 +186,21 @@ def validate_book(data) -> dict:
             problems.append("book.json year: must be an integer (not a string)")
         elif not 1000 <= year <= 2100:
             problems.append(f"book.json year: {year} outside 1000-2100")
+
+    series = check_string(problems, "book.json series", data.get("series"),
+                          required=False, max_len=300)
+    check_string(problems, "book.json series_en", data.get("series_en"),
+                 required=False, max_len=300)
+    if "series_en" in data and not series:
+        problems.append("book.json series_en: requires series")
+    if "series_order" in data:
+        order = data["series_order"]
+        if isinstance(order, bool) or not isinstance(order, int):
+            problems.append("book.json series_order: must be an integer (not a string)")
+        elif not 1 <= order <= 999:
+            problems.append(f"book.json series_order: {order} outside 1-999")
+        if not series:
+            problems.append("book.json series_order: requires series")
 
     if "actions" in data:
         _validate_actions(problems, data["actions"], slug)

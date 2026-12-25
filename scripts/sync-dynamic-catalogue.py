@@ -9,7 +9,9 @@ the book page overlay, extras/quiz/files and /api/catalogue/dynamic.
 This script is the periodic static sync. Run it, review `git diff`,
 regenerate search/OPDS with the existing scripts, commit via PR:
 - published books: write/update _books/<slug>.md (EPUB stays in R2,
-  front-matter `file:` points at the Worker file URL);
+  front-matter `file:` points at the Worker file URL; series /
+  series_en / series_order, summary_file and quiz_count are carried
+  through so series profile pages list every volume uniformly);
 - edited books (admin information edits): patch the existing
   _books/<slug>.md front-matter + description in place, preserving
   cover/file/format/file_size and any other fields;
@@ -40,6 +42,8 @@ def patch_existing(path, b):
         "language": b.get("language") or "bn",
         "language_label": "Bengali" if (b.get("language") or "bn") == "bn" else "English",
         "year": str(b["year"]) if b.get("year") else None,
+        "series": b.get("series"),
+        "series_en": b.get("series_en"),
     }
     seen, out = set(), []
     for line in m.group(1).split("\n"):
@@ -51,7 +55,12 @@ def patch_existing(path, b):
         elif key in fields and fields[key]:
             out.append(f"{key}: {yaml_str(fields[key])}")
             seen.add(key)
-        elif key in ("translator", "year") and not fields.get(key):
+        elif key in ("translator", "year", "series", "series_en") and not fields.get(key):
+            continue
+        elif key == "series_order":
+            if b.get("series_order"):
+                out.append(f"series_order: {int(b['series_order'])}")
+                seen.add(key)
             continue
         else:
             out.append(line)
@@ -60,6 +69,8 @@ def patch_existing(path, b):
     for key, val in fields.items():
         if val and key not in seen:
             out.append(f"{key}: {yaml_str(val)}")
+    if b.get("series_order") and "series_order" not in seen:
+        out.append(f"series_order: {int(b['series_order'])}")
     if cats and "categories" not in seen:
         out.append("categories: [" + ", ".join(yaml_str(c) for c in cats) + "]")
     body = m.group(2)
@@ -97,11 +108,24 @@ def main():
                    "categories: [" + ", ".join(yaml_str(c) for c in cats) + "]",
                    f"language: {yaml_str(b.get('language') or 'bn')}",
                    f"language_label: {yaml_str('Bengali' if (b.get('language') or 'bn') == 'bn' else 'English')}",
+                   f"alphabet: {yaml_str((b['title'] or ' ')[0])}",
                    f"cover: {yaml_str(b.get('cover_url') or '')}",
                    f"file: {yaml_str(b.get('full_url') or '')}",
                    'format: "EPUB"']
+            if b.get("full_size"):
+                fm.append(f"file_size: {yaml_str('%.2f MB' % (b['full_size'] / 1048576))}")
+            if b.get("summary_url"):
+                fm.append(f"summary_file: {yaml_str(b['summary_url'])}")
+            if b.get("quiz_count"):
+                fm.append(f"quiz_count: {int(b['quiz_count'])}")
             if b.get("year"):
                 fm.append(f"year: {yaml_str(b['year'])}")
+            if b.get("series"):
+                fm.append(f"series: {yaml_str(b['series'])}")
+                if b.get("series_en"):
+                    fm.append(f"series_en: {yaml_str(b['series_en'])}")
+                if b.get("series_order"):
+                    fm.append(f"series_order: {int(b['series_order'])}")
             fm += ["---", "", b.get("description") or b["title"], ""]
             new = "\n".join(fm)
         if old != new:
