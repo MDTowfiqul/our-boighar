@@ -9,8 +9,10 @@ page per series under series/<slug>/index.html. Slugs come from the books'
 
 The generated pages are thin Jekyll wrappers: the book list is rendered at
 build time with Liquid (`site.books | where: "series", ...`), so a page stays
-current when books are added to a series. Only the description (written from
-the books themselves) goes stale -- edit the DESC dict below and re-run.
+current when books are added to a series. At runtime assets/js/series-dynamic.js merges the dynamic catalogue
+(/api/catalogue/dynamic) over this static page, so add/remove/replace in a
+series shows immediately; this page is the no-API fallback. Only the
+description (written from the books themselves) can go stale.
 
     python3 scripts/generate-series.py
 
@@ -48,8 +50,8 @@ DESC = {
         "ইসলামের ইতিহাসের মহান ব্যক্তিত্বদের জীবনের গল্প — আলোর কাফেলার ধারাবাহিকতায়।",
         "Lives of great personalities of Islamic history, in the footsteps of Alor Kafela."),
     "১৫০টি শিক্ষণীয় ঘটনা": (
-        "খলিফায়ে রাশেদীন আবু বকর, উমর ও উসমান (রা.)-এর জীবন থেকে ১৫০টি করে শিক্ষণীয় ঘটনা।",
-        "150 instructive incidents from the lives of each of the Rightly Guided Caliphs Abu Bakr, Umar and Uthman (may Allah be pleased with them)."),
+        "আবু বকর, উমর, উসমান, আলী, খাদিজা, আয়েশা, ফাতেমা ও আসমা (রাঃ)-এর জীবন থেকে ১৫০টি করে শিক্ষণীয় ঘটনা।",
+        "150 instructive incidents each from the lives of Abu Bakr, Umar, Uthman, Ali, Khadija, Aisha, Fatima and Asma (may Allah be pleased with them)."),
     "ভারত অভিযান": (
         "ভারতবর্ষে মুসলিম বিজয়ের ইতিহাস নিয়ে রচিত ধারাবাহিক ঐতিহাসিক উপন্যাস।",
         "A historical novel series on the Muslim conquests in India."),

@@ -1022,6 +1022,8 @@
 </script>
 <script src="{{ '/assets/js/boighar-api.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/my-library-cards.js' | relative_url }}"></script>
+{% if page.series_name %}<script>window.OB_SERIES={name:{{ page.series_name | jsonify }},slug:{{ page.series_slug | jsonify }},baseurl:{{ site.baseurl | jsonify }},apiBase:{{ site.boighar_api_base | jsonify }},staticCount:{{ site.books | where: "series", page.series_name | size }}};</script>
+<script src="{{ '/assets/js/series-dynamic.js' | relative_url }}"></script>{% endif %}
 <script data-goatcounter="https://mdtowfiqul.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Offline support (xKAF Phase 2): register the service worker. It only
