@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-26T05:40:00+06:00",
+      "time": "2026-12-27T05:41:00+06:00",
       "kind": "single",
-      "book_id": "traveller-of-the-dark-night-andhar-raater-musafir",
-      "caption": "আঁধার রাতের মুসাফির\n\nআঁধার রাতের মুসাফির — নসীম হিজাযীর বিখ্যাত ঐতিহাসিক উপন্যাসের বাংলা অনুবাদ; মুসলিম বীরত্ব ও ত্যাগের কাহিনি।\n\nলেখক: নসীম হিজাযী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/traveller-of-the-dark-night-andhar-raater-musafir/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-traveller-of-the-dark-night-andhar-raater-musafir.jpg"
+      "book_id": "the-sealed-nectar-biography-of-prophet-muhammad",
+      "caption": "The Sealed Nectar | Biography of Prophet Muhammad\n\nইংরেজিতে লেখা এই বইটি সীরাহ বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Safiur Rahman Al Mubarakpuri\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-sealed-nectar-biography-of-prophet-muhammad/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-sealed-nectar-biography-of-prophet-muhammad.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-26T12:23:00+06:00",
+      "time": "2026-12-27T12:24:00+06:00",
       "kind": "single",
-      "book_id": "al-aqss-masjider-itikatha",
-      "caption": "আল-আকসা মসজিদের ইতিকথা\n\nআল-আকসা মসজিদের ইতিকথা — কুরআন-হাদীসে এর মর্যাদা, ইতিহাসের বিভিন্ন যুগে এর অবস্থা এবং মুসলিম উম্মাহর কাছে এর গুরুত্ব।\n\nলেখক: এ.এন.এম. সিরাজুল ইসলাম\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/al-aqss-masjider-itikatha/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-al-aqss-masjider-itikatha.jpg"
+      "book_id": "imaner-moulik-nitimala-monimukta",
+      "caption": "ঈমানের মৌলিক নীতিমালা সংক্রান্ত মণিমুক্তা\n\nঈমানের মৌলিক নীতিমালা সংক্রান্ত মণিমুক্তা — ড. মুহাম্মাদ ইয়োসরীর রচনা; ঈমানের স্তম্ভ ও নীতিমালার সংক্ষিপ্ত অথচ গভীর আলোচনা।\n\nলেখক: ড. মুহাম্মাদ ইয়োসরী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/imaner-moulik-nitimala-monimukta/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-imaner-moulik-nitimala-monimukta.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-26T16:11:00+06:00",
+      "time": "2026-12-27T16:11:00+06:00",
       "kind": "category",
-      "category": "Family",
+      "category": "Hadith",
       "book_ids": [
-        "sonabou",
-        "sahabaye-keramer-golpo",
-        "shishur-nam-nirbachon-islami-dristikon"
+        "salatul-awuabin",
+        "sharhu-riyadus-salihin-vol-1",
+        "rasul-sa-200-sunali-upodesh"
       ],
-      "caption": "পরিবার — বইয়ের সংগ্রহ\n\nপরিবার শান্তির জায়গা। স্বামী-স্ত্রী, বাবা-মা ও সন্তানদের পারস্পরিক হক ও দায়িত্ব নিয়ে এই বিভাগের বইগুলো লেখা। পরিবারে শান্তি আনতে এগুলো কাজে আসবে।\n\nআজকের তিনটি বই:\n\n১। সোনাবৌ — মোর্শেদা হাবিব\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sonabou/\n২। সাহাবায়ে কেরামের গল্প — মাওলানা শরীফ মুহাম্মদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sahabaye-keramer-golpo/\n৩। শিশুর নাম নির্বাচন: ইসলামী দৃষ্টিকোণ — মুহাম্মাদ নুরুল্লাহ তারীফ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/shishur-nam-nirbachon-islami-dristikon/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sonabou.jpg"
+      "caption": "হাদীস — বইয়ের সংগ্রহ\n\nহাদীস হলো রাসূল ﷺ-এর কথা, কাজ ও অনুমোদনের সংকলন। এই বিভাগের বইগুলো হাদীসের বই ও তার ব্যাখ্যা নিয়ে, যা সুন্নাহকে জানতে ও মানতে সাহায্য করে।\n\nআজকের তিনটি বই:\n\n১। সালাতুল আউওয়াবীন — আব্দুল্লাহ আল মামুন আল-আযহারী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/salatul-awuabin/\n২। শারহু রিয়াদুস সালিহীন (১ম খণ্ড) — শাইখ মুহাম্মদ ইবনে সালেহ আল-উসাইমীন (রহ.)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sharhu-riyadus-salihin-vol-1/\n৩। রাসূল (সা.)-এর ২০০ সোনালি উপদেশ — আব্দুল মালিক মুজাহিদ\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/rasul-sa-200-sunali-upodesh/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-salatul-awuabin.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-26T17:46:00+06:00",
+      "time": "2026-12-27T17:47:00+06:00",
       "kind": "single",
-      "book_id": "rahe-belayat",
-      "caption": "রাহে বেলায়াত\n\nরাহে বেলায়াত — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীরের (রহ.) গবেষণাগ্রন্থ; তাসাওউফ, বেলায়াত ও পীর-মুরীদি বিষয়ে কুরআন-সুন্নাহর আলোকে ভারসাম্যপূর্ণ বিশ্লেষণ।\n\nলেখক: ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/rahe-belayat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-rahe-belayat.jpg"
+      "book_id": "ahlus-sunnah-wal-jamaater-aqeedar-mulniti",
+      "caption": "আহলুস সুন্নাহ ওয়াল জামা'আতের আকীদাহর সংক্ষিপ্ত মূলনীতি\n\nআহলুস সুন্নাহ ওয়াল জামা’আতের আকীদাহর সংক্ষিপ্ত মূলনীতি — ড. নাছের ইবনে আব্দুল করীম আল-আক্বলের রচনা; সালাফে সালেহীনের আকীদার মৌলিক নীতিমালা সংক্ষেপে ও প্রাঞ্জল ভাষায়।\n\nলেখক: ড. নাছের ইবনে আব্দুল করীম আল-আক্বল\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/ahlus-sunnah-wal-jamaater-aqeedar-mulniti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-ahlus-sunnah-wal-jamaater-aqeedar-mulniti.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-26T19:06:00+06:00",
+      "time": "2026-12-27T19:07:00+06:00",
       "kind": "tip",
-      "tip": "ভালো বই অন্যদের সঙ্গে শেয়ার করুন",
-      "caption": "ইবুক পড়ার টিপস: ভালো বই অন্যদের সঙ্গে শেয়ার করুন\n\nযে বইটি আপনার ভালো লেগেছে, তা পরিবার বা বন্ধুদের সঙ্গে শেয়ার করুন। বইঘরের বইয়ের পাতার লিংক পাঠিয়ে দিলেই হয় — যে কেউ ফ্রি পড়তে পারবে। ভালো জ্ঞান ছড়িয়ে দেওয়াও সওয়াবের কাজ।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "পড়া নিয়ে পরিবারের সঙ্গে কথা বলুন",
+      "caption": "ইবুক পড়ার টিপস: পড়া নিয়ে পরিবারের সঙ্গে কথা বলুন\n\nবই পড়ে যা শিখলেন, তা পরিবারের সঙ্গে গল্পের মতো করে বলুন। এতে নিজেরও মনে থাকে, আর পরিবারের সবাইও উপকৃত হয়। পড়া তখন শুধু নিজের কাজ থাকে না, সবার কাজ হয়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
