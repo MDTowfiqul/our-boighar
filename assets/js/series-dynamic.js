@@ -157,11 +157,17 @@
     if (window.OBLibraryCards && window.OBLibraryCards.refresh) window.OBLibraryCards.refresh();
   }
 
+  function reveal() {
+    if (window.__obSeriesFallback) clearTimeout(window.__obSeriesFallback);
+    document.documentElement.classList.remove('ob-series-loading');
+  }
+  var timer = setTimeout(reveal, 3500); /* slow API: static page stands */
   Promise.all([
     fetch(base + '/search.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }),
     fetch(api + '/api/catalogue/dynamic').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
   ]).then(function (res) {
-    if (!res[1]) return; /* API down: static page stands */
-    render(mergeSeries(res[0], res[1], cfg));
-  }).catch(function () {});
+    clearTimeout(timer);
+    if (res[1]) render(mergeSeries(res[0], res[1], cfg)); /* else API down: static */
+    reveal();
+  }).catch(function () { clearTimeout(timer); reveal(); });
 })();
