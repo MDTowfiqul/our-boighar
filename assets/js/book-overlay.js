@@ -15,11 +15,7 @@
     var m = location.pathname.match(/\/books\/([^\/]+)\/?/);
     slug = m && decodeURIComponent(m[1]);
   }
-  /* Skeleton gate: signal after BOTH fetches (publisher map + extras)
-     settle, so reveal shows the final UI once — no old-UI flash. */
-  var gateLeft=2, gateDone=false;
-  function gate(){ if(--gateLeft<=0 && !gateDone){gateDone=true; if(window.__obBookDone)window.__obBookDone();} }
-  if (!slug) { gateLeft=1; gate(); return; }
+  if (!slug) return;
 
   function hide(el) { if (el) el.style.display = 'none'; }
   function bn(n) {
@@ -62,15 +58,23 @@
     a.href = href; a.textContent = pub;
     line.appendChild(label); line.appendChild(a);
   }
-  fetch(base + '/assets/data/publisher-map.json')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (map) {
-      var m = map && map[slug];
-      if (m) paintPublisher(m.publisher || m, m.publisher_en);
-    }).catch(function () {}).then(gate, gate);
+  /* Publisher map only when the static page has no publisher line
+     yet (final books carry it in front matter / final_books sync). */
+  if (!document.getElementById('ob-publisher-line')) {
+    fetch(base + '/assets/data/publisher-map.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (map) {
+        var m = map && map[slug];
+        if (m) paintPublisher(m.publisher || m, m.publisher_en);
+      }).catch(function () {});
+  }
 
-  fetch(API_BASE + '/api/books/' + encodeURIComponent(slug) + '/extras')
-    .then(function (r) { return r.ok ? r.json() : null; })
+  /* Shared head-started extras fetch (default layout); static-final
+     pages start none, and only removed/edited state still needs
+     checking there — fetch then, in parallel, off the hero path. */
+  (window.__obExtrasPromise ||
+    fetch(API_BASE + '/api/books/' + encodeURIComponent(slug) + '/extras')
+      .then(function (r) { return r.ok ? r.json() : null; }))
     .then(function (d) {
       if (!d) return;
       if (!d.removed && d.publisher) paintPublisher(d.publisher, d.publisher_en);
@@ -143,6 +147,5 @@
           cells[1].textContent = bn(d.year);
       });
     })
-    .catch(function () { /* offline/404: static page stays as-is */ })
-    .then(gate, gate);
+    .catch(function () { /* offline/404: static page stays as-is */ });
 })();

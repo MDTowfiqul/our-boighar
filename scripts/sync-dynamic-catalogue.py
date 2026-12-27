@@ -17,6 +17,12 @@ regenerate search/OPDS with the existing scripts, commit via PR:
   cover/file/format/file_size and any other fields;
 - removed_slugs: delete _books/<slug>.md (static page then 404s after
   deploy; static EPUB/cover binaries still need a cleanup PR).
+- _data/final_books.json is rewritten from every published book
+  (slug -> quiz_count/has_summary): the book layout renders the
+  final-version UI statically from it at build time, so final books
+  paint correctly with no fetch and no old->new switch, while old
+  editions (absent from the file) keep the old UI. Run this sync
+  after each publish batch to fold new final books in;
 - publisher / publisher_en are carried through like series, then
   generate-profiles.py + generate-authors.py + generate-series.py run
   so publisher/writer/series profile pages match the catalogue.
@@ -62,6 +68,11 @@ def patch_existing(path, b):
             seen.add(key)
         elif key in ("translator", "year", "series", "series_en", "publisher", "publisher_en") and not fields.get(key):
             continue
+        elif key in ("file", "cover") and b.get("full_url" if key == "file" else "cover_url"):
+            out.append(f"{key}: {yaml_str(b['full_url' if key == 'file' else 'cover_url'])}")
+            seen.add(key)
+        elif key in ("summary_file", "quiz_count"):
+            continue  # re-added below from the published edition
         elif key == "series_order":
             if b.get("series_order"):
                 out.append(f"series_order: {int(b['series_order'])}")
@@ -74,6 +85,10 @@ def patch_existing(path, b):
     for key, val in fields.items():
         if val and key not in seen:
             out.append(f"{key}: {yaml_str(val)}")
+    if b.get("summary_url"):
+        out.append(f"summary_file: {yaml_str(b['summary_url'])}")
+    if b.get("quiz_count"):
+        out.append(f"quiz_count: {int(b['quiz_count'])}")
     if b.get("series_order") and "series_order" not in seen:
         out.append(f"series_order: {int(b['series_order'])}")
     if cats and "categories" not in seen:
@@ -90,6 +105,19 @@ def main():
     with urllib.request.urlopen(API + "/api/catalogue/dynamic", timeout=30) as r:
         data = json.load(r)
     changed = []
+    final_books = {
+        b["slug"]: {"quiz_count": int(b.get("quiz_count") or 0),
+                    "has_summary": bool(b.get("summary_url"))}
+        for b in data.get("books", []) if b.get("full_url")
+    }
+    fb_path = os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "_data", "final_books.json")
+    fb_new = json.dumps(final_books, ensure_ascii=False, indent=1,
+                        sort_keys=True) + "\n"
+    if not os.path.exists(fb_path) or open(fb_path, encoding="utf-8").read() != fb_new:
+        os.makedirs(os.path.dirname(fb_path), exist_ok=True)
+        open(fb_path, "w", encoding="utf-8").write(fb_new)
+        changed.append(("updated", "_data/final_books.json"))
     for b in data.get("books", []):
         slug, path = b["slug"], f"_books/{b['slug']}.md"
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None

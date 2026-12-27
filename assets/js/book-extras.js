@@ -188,11 +188,12 @@
     var m = location.pathname.match(/\/books\/([^\/]+)\/?/);
     slug = m && decodeURIComponent(m[1]);
   }
-  /* Skeleton gate (default layout): signal once our fetch settles so
-     the page reveals only in its final UI — no old-UI flash. */
-  var gateDone=false;
-  function gate(){ if(!gateDone){gateDone=true; if(window.__obBookDone)window.__obBookDone();} }
-  if (!slug) { gate(); return; }
+  /* Final-version UI already rendered statically at build time
+     (_data/final_books.json): nothing to fetch or swap. The fetch
+     path below only serves books not yet in the static data
+     (newly uploaded awaiting sync); old editions stay old UI. */
+  if (mount && mount.getAttribute('data-static-final')) return;
+  if (!slug) return;
   if (!mount) {
     mount = document.createElement('div');
     mount.id = 'ob-book-extras';
@@ -210,7 +211,7 @@
 
   var extras = null;
 
-  api('/api/books/' + encodeURIComponent(slug) + '/extras')
+  (window.__obExtrasPromise || api('/api/books/' + encodeURIComponent(slug) + '/extras'))
     .then(function (d) {
       extras = d;
       if (!d || d.removed) return;
@@ -237,7 +238,6 @@
         '</div>';
       mount.innerHTML = html;
     })
-    .catch(function () { /* 404 / offline: existing page stays exactly as-is */ })
-    .then(gate, gate);
+    .catch(function () { /* 404 / offline: existing page stays exactly as-is */ });
 
 })();
