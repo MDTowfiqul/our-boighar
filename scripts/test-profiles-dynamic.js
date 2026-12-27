@@ -20,7 +20,7 @@ const dynamic = {
 };
 const map = { b: { publisher: 'পিস পাবলিকেশন', publisher_en: 'Peace Publication' } };
 
-const books = mergeBooks(statik, dynamic, map);
+const books = mergeBooks(statik, dynamic, map, { b: { author: 'Writer One' } });
 assert.deepStrictEqual(books.map(b => b.slug), ['a', 'b', 'c', 'd'], 'removed gone, dynamic added');
 assert.strictEqual(books[0].title, 'A2', 'dynamic wins');
 
@@ -32,7 +32,7 @@ assert.strictEqual(pubs[0].books.length, 3, 'a+b(backfill)+c');
 const peace = profileBooks(books, 'publisher', 'peace-publication');
 assert.strictEqual(peace.books.length, 3);
 const w1 = profileBooks(books, 'writer', null, 'Writer One');
-assert.strictEqual(w1.books.length, 2, 'writer profile excludes removed');
+assert.strictEqual(w1.books.length, 3, 'writer backfill canonicalises b; removed excluded');
 
 /* Removal updates profile immediately. */
 const after = mergeBooks(statik,
