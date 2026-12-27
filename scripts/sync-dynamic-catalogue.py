@@ -31,6 +31,19 @@ import json, os, re, subprocess, sys, urllib.request
 
 API = "https://our-boighar-api.towfiqulislam1010.workers.dev"
 
+# Final packages published without series metadata in book.json: keep their
+# series grouping through static syncs until dynamic metadata is corrected.
+SERIES_OVERRIDES = {
+    "abu-bakar-ra-150-shikkhaniyo-ghatona": 1,
+    "umar-ra-somporke-150ti-sikkhonio-ghatona": 2,
+    "usman-ra-somporke-150ti-sikkhonio-ghatona": 3,
+    "ali-ra-somporke-150ti-sikkhonio-ghatona": 4,
+    "khadija-ra-somporke-150ti-sikkhonio-ghatona": 5,
+    "ayesha-ra-somporke-150ti-sikkhonio-ghatona": 6,
+    "fatema-ra-somporke-150ti-sikkhonio-ghatona": 7,
+    "asma-ra-somporke-150ti-sikkhonio-ghatona": 8,
+}
+
 
 def yaml_str(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
@@ -119,6 +132,10 @@ def main():
         open(fb_path, "w", encoding="utf-8").write(fb_new)
         changed.append(("updated", "_data/final_books.json"))
     for b in data.get("books", []):
+        if b["slug"] in SERIES_OVERRIDES and not b.get("series"):
+            b = {**b, "series": "১৫০টি শিক্ষণীয় ঘটনা",
+                 "series_en": "150 Shikkhaniyo Ghatona",
+                 "series_order": SERIES_OVERRIDES[b["slug"]]}
         slug, path = b["slug"], f"_books/{b['slug']}.md"
         old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
         if b.get("edited") and old is not None:
