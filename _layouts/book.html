@@ -16,6 +16,27 @@ layout: default
 {% assign bookfile = page.file %}{% if bookfile %}{% unless bookfile contains '://' %}{% assign bookfile = bookfile | relative_url %}{% endunless %}{% endif %}
 {% assign _opdsfeed = '/opds/book-' | append: page.book_id | append: '.xml' | absolute_url %}
 <main class="max-w-4xl mx-auto px-3 sm:px-4 py-5">
+  <!-- Skeleton shown only while html.ob-book-loading (pre-paint, see
+       default layout): real markup keeps its layout under visibility:hidden,
+       so reveal has no jump. aria-hidden: decorative placeholder. -->
+  <div class="ob-book-skeleton" aria-hidden="true">
+    <div class="ob-sk ob-sk-line" style="width:55%"></div>
+    <div class="ob-sk-hero">
+      <div class="ob-sk-row">
+        <div class="ob-sk ob-sk-cover"></div>
+        <div class="ob-sk-lines">
+          <div class="ob-sk ob-sk-line" style="width:45%"></div>
+          <div class="ob-sk ob-sk-line ob-sk-title"></div>
+          <div class="ob-sk ob-sk-line" style="width:60%"></div>
+          <div class="ob-sk ob-sk-line" style="width:50%"></div>
+          <div class="ob-sk ob-sk-line" style="width:65%"></div>
+          <div class="ob-sk ob-sk-btn"></div>
+          <div class="ob-sk ob-sk-btn"></div>
+          <div class="ob-sk ob-sk-btn"></div>
+        </div>
+      </div>
+    </div>
+  </div>
   <p class="text-[13px] text-neutral-500 dark:text-neutral-400 mb-3">
     <a href="{{ '/' | relative_url }}" class="hover:underline" data-bn="হোম" data-en="Home">হোম</a> /
     <a href="{{ '/browse/' | relative_url }}" class="hover:underline" data-bn="সব বই" data-en="All Books">সব বই</a> /

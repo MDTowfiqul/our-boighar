@@ -15,7 +15,11 @@
     var m = location.pathname.match(/\/books\/([^\/]+)\/?/);
     slug = m && decodeURIComponent(m[1]);
   }
-  if (!slug) return;
+  /* Skeleton gate: signal after BOTH fetches (publisher map + extras)
+     settle, so reveal shows the final UI once — no old-UI flash. */
+  var gateLeft=2, gateDone=false;
+  function gate(){ if(--gateLeft<=0 && !gateDone){gateDone=true; if(window.__obBookDone)window.__obBookDone();} }
+  if (!slug) { gateLeft=1; gate(); return; }
 
   function hide(el) { if (el) el.style.display = 'none'; }
   function bn(n) {
@@ -63,7 +67,7 @@
     .then(function (map) {
       var m = map && map[slug];
       if (m) paintPublisher(m.publisher || m, m.publisher_en);
-    }).catch(function () {});
+    }).catch(function () {}).then(gate, gate);
 
   fetch(API_BASE + '/api/books/' + encodeURIComponent(slug) + '/extras')
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -139,5 +143,6 @@
           cells[1].textContent = bn(d.year);
       });
     })
-    .catch(function () { /* offline/404: static page stays as-is */ });
+    .catch(function () { /* offline/404: static page stays as-is */ })
+    .then(gate, gate);
 })();

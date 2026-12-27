@@ -188,7 +188,11 @@
     var m = location.pathname.match(/\/books\/([^\/]+)\/?/);
     slug = m && decodeURIComponent(m[1]);
   }
-  if (!slug) return;
+  /* Skeleton gate (default layout): signal once our fetch settles so
+     the page reveals only in its final UI — no old-UI flash. */
+  var gateDone=false;
+  function gate(){ if(!gateDone){gateDone=true; if(window.__obBookDone)window.__obBookDone();} }
+  if (!slug) { gate(); return; }
   if (!mount) {
     mount = document.createElement('div');
     mount.id = 'ob-book-extras';
@@ -233,6 +237,7 @@
         '</div>';
       mount.innerHTML = html;
     })
-    .catch(function () { /* 404 / offline: existing page stays exactly as-is */ });
+    .catch(function () { /* 404 / offline: existing page stays exactly as-is */ })
+    .then(gate, gate);
 
 })();
