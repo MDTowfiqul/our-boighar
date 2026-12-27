@@ -24,10 +24,52 @@
     });
   }
 
+  var base = script.getAttribute('data-baseurl') || '';
+  function slugify(s) {
+    return String(s || '').toLowerCase().trim()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+  }
+  /* Publisher line: from extras (dynamic/edited books) or the backfill
+     map (known print publishers of static books), linked to the
+     automatic publisher profile. Static front-matter line, when
+     present, is updated in place instead of duplicated. */
+  function paintPublisher(pub, pubEn) {
+    if (!pub || String(pub).toLowerCase() === 'our boighar') return;
+    var href = pubEn ? base + '/publishers/' + slugify(pubEn) + '/'
+      : base + '/profile/?type=publisher&name=' + encodeURIComponent(pub);
+    var line = document.getElementById('ob-publisher-line');
+    if (!line) {
+      var hero = document.querySelector('main section');
+      if (!hero) return;
+      var ps = hero.querySelectorAll('p'), writer = null;
+      for (var i = 0; i < ps.length; i++)
+        if (/লেখক|Writer/.test(ps[i].textContent)) { writer = ps[i]; break; }
+      if (!writer) return;
+      line = document.createElement('p');
+      line.id = 'ob-publisher-line';
+      line.className = 'text-[15px]';
+      writer.parentNode.insertBefore(line, writer.nextSibling);
+    }
+    line.innerHTML = '';
+    var label = document.createElement('span');
+    label.textContent = 'প্রকাশক: ';
+    var a = document.createElement('a');
+    a.className = 'font-bold text-emerald-800 dark:text-emerald-300';
+    a.href = href; a.textContent = pub;
+    line.appendChild(label); line.appendChild(a);
+  }
+  fetch(base + '/assets/data/publisher-map.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (map) {
+      var m = map && map[slug];
+      if (m) paintPublisher(m.publisher || m, m.publisher_en);
+    }).catch(function () {});
+
   fetch(API_BASE + '/api/books/' + encodeURIComponent(slug) + '/extras')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d) return;
+      if (!d.removed && d.publisher) paintPublisher(d.publisher, d.publisher_en);
       var main = document.querySelector('main');
       if (!main) return;
       if (d.removed) {

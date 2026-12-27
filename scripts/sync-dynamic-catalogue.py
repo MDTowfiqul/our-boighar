@@ -17,8 +17,11 @@ regenerate search/OPDS with the existing scripts, commit via PR:
   cover/file/format/file_size and any other fields;
 - removed_slugs: delete _books/<slug>.md (static page then 404s after
   deploy; static EPUB/cover binaries still need a cleanup PR).
+- publisher / publisher_en are carried through like series, then
+  generate-profiles.py + generate-authors.py + generate-series.py run
+  so publisher/writer/series profile pages match the catalogue.
 """
-import json, os, re, sys, urllib.request
+import json, os, re, subprocess, sys, urllib.request
 
 API = "https://our-boighar-api.towfiqulislam1010.workers.dev"
 
@@ -44,6 +47,8 @@ def patch_existing(path, b):
         "year": str(b["year"]) if b.get("year") else None,
         "series": b.get("series"),
         "series_en": b.get("series_en"),
+        "publisher": b.get("publisher"),
+        "publisher_en": b.get("publisher_en"),
     }
     seen, out = set(), []
     for line in m.group(1).split("\n"):
@@ -55,7 +60,7 @@ def patch_existing(path, b):
         elif key in fields and fields[key]:
             out.append(f"{key}: {yaml_str(fields[key])}")
             seen.add(key)
-        elif key in ("translator", "year", "series", "series_en") and not fields.get(key):
+        elif key in ("translator", "year", "series", "series_en", "publisher", "publisher_en") and not fields.get(key):
             continue
         elif key == "series_order":
             if b.get("series_order"):
@@ -126,6 +131,10 @@ def main():
                     fm.append(f"series_en: {yaml_str(b['series_en'])}")
                 if b.get("series_order"):
                     fm.append(f"series_order: {int(b['series_order'])}")
+            if b.get("publisher"):
+                fm.append(f"publisher: {yaml_str(b['publisher'])}")
+                if b.get("publisher_en"):
+                    fm.append(f"publisher_en: {yaml_str(b['publisher_en'])}")
             fm += ["---", "", b.get("description") or b["title"], ""]
             new = "\n".join(fm)
         if old != new:
@@ -138,6 +147,12 @@ def main():
             changed.append(("removed", path))
     for kind, path in changed:
         print(kind, path)
+    # Profile pages follow the catalogue automatically (like series):
+    # regenerate publisher + writer + series skeletons after every sync.
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for gen in ("generate-profiles.py", "generate-authors.py", "generate-series.py"):
+        subprocess.run([sys.executable, os.path.join(root, "scripts", gen)],
+                       cwd=root, check=True)
     print(f"{len(changed)} change(s). Review git diff, then regenerate search/OPDS "
           "with the existing scripts and open a PR.")
     return 0

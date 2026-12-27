@@ -1,0 +1,21 @@
+---
+layout: default
+title: "প্রকাশক — Publishers"
+permalink: /publishers/
+---
+<main class="max-w-6xl mx-auto px-3 sm:px-4 mt-6">
+  <p class="text-[13px] text-neutral-500 dark:text-neutral-400 mb-3">
+    <a href="{{ '/' | relative_url }}" class="hover:underline" data-bn="হোম" data-en="Home">হোম</a> /
+    <span class="font-semibold text-neutral-700 dark:text-neutral-200" data-bn="প্রকাশক" data-en="Publishers">প্রকাশক</span>
+  </p>
+  <h1 class="serif text-2xl sm:text-3xl font-extrabold" data-bn="🏢 প্রকাশক" data-en="🏢 Publishers">🏢 প্রকাশক</h1>
+  <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
+    <span data-bn="প্রকাশক অনুযায়ী বই খুঁজুন — বই যোগ/সরানো হলেই তালিকা নিজে থেকে হালনাগাদ হয়।" data-en="Find books by publisher — the list updates automatically when books are added or removed.">প্রকাশক অনুযায়ী বই খুঁজুন — বই যোগ/সরানো হলেই তালিকা নিজে থেকে হালনাগাদ হয়।</span>
+    <span id="ob-profiles-count" class="font-bold"></span> <span data-bn="জন প্রকাশক" data-en="publishers">জন প্রকাশক</span>
+  </p>
+  <div id="ob-profiles-index" data-kind="publisher" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+    {% for i in (1..9) %}<div class="animate-pulse bg-neutral-200 dark:bg-neutral-700 rounded-2xl h-24"></div>{% endfor %}
+  </div>
+</main>
+<script>window.OB_PROFILE={baseurl:"{{ site.baseurl }}",apiBase:"{{ site.boighar_api_base }}"};</script>
+<script src="{{ '/assets/js/profiles-dynamic.js' | relative_url }}"></script>

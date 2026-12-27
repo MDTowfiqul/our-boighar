@@ -16,5 +16,9 @@
   "series": {{ book.series | jsonify }},
   "series_en": {{ book.series_en | jsonify }},
   "series_order": {{ book.series_order | jsonify }},
+  "publisher": {{ book.publisher | jsonify }},
+  "publisher_en": {{ book.publisher_en | jsonify }},
+  "summary_file": {% if book.summary_file %}{% if book.summary_file contains '://' %}{{ book.summary_file | jsonify }}{% else %}{{ book.summary_file | relative_url | jsonify }}{% endif %}{% else %}null{% endif %},
+  "quiz_count": {{ book.quiz_count | default: 0 | jsonify }},
   "url": {{ book.url | relative_url | jsonify }}
 }{% unless forloop.last %},{% endunless %}{% endfor %}]

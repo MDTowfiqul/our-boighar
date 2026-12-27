@@ -78,6 +78,8 @@ new fields require a format-version bump.
 | `series`         | string            | no  | Series name in the book's language (e.g. "আল বিদায়া ওয়ান নিহায়া"). Every volume of the same series must use the exact same name; series with 2+ books get a series profile page (`/series/<series_en-slug>/`). |
 | `series_en`      | string            | no  | Series name in English; its slugified form is the series profile URL. Requires `series`. |
 | `series_order`   | integer           | no  | This book's part/volume number within the series, 1–999. JSON number, not a string. Requires `series`. |
+| `publisher`      | string            | no  | Print publisher in the book's language (e.g. "পিস পাবলিকেশন") — not "Our Boighar" (the ebook edition). Every book from the same publisher must use the exact same name; publishers get an automatic profile page (`/publishers/<publisher_en-slug>/`) that updates on add/remove. |
+| `publisher_en`   | string            | no  | Publisher name in English; its slugified form is the publisher profile URL. Requires `publisher`. |
 | `actions`        | object            | no  | Publish-time side effects, see §2.2. Omit entirely for a plain new book. |
 
 All strings are stored trimmed. Control characters (other than `\n`/`\t`
