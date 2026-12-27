@@ -12,7 +12,7 @@
 
   function slugify(s) {
     return String(s || '').toLowerCase().trim()
-      .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
   }
   function bn(n) { return String(n).replace(/[0-9]/g, function (d) { return '০১২৩৪৫৬৭৮৯'[+d]; }); }
   function esc(s) {
@@ -105,6 +105,8 @@
     return;
   }
 
+  window.OBProfiles = { mergeBooks: mergeBooks, groupProfiles: groupProfiles,
+    profileBooks: profileBooks, slugify: slugify, load: null };
   var cfg = window.OB_PROFILE || {};
   var base = cfg.baseurl || '';
   var api = cfg.apiBase || 'https://our-boighar-api.towfiqulislam1010.workers.dev';
@@ -143,6 +145,7 @@
     ]).then(function (r) { return mergeBooks(r[0] || [], r[1], r[2] || {}); });
   }
 
+  window.OBProfiles.load = load;
   document.addEventListener('DOMContentLoaded', function () {
     var grid = document.getElementById('ob-profile-books');
     var index = document.getElementById('ob-profiles-index');

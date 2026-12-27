@@ -35,22 +35,27 @@ Add print publisher to every package:
 
 `publisher` = printed-book publisher (not "Our Boighar").
 
-## Follow-up patches (existing large files, not in this PR)
+## Wired end-to-end (same PR, follow-up commit)
 
-1. **worker/worker.js** — mirror the series fields exactly:
-   `ALTER TABLE published_books/book_overrides ADD COLUMN publisher TEXT`
-   + `publisher_en TEXT` in `ensureAdminTables`; validate in
-   `validateBookJson`; store in publish INSERT + admin update;
-   return in `extrasPayload`/`managerBook`/`applyOverride`.
-   Until then, dynamic books get publisher from the backfill map.
-2. **search.json** — add `"publisher": {{ book.publisher | jsonify }}`
-   and `"publisher_en": {{ book.publisher_en | jsonify }}`.
-3. **_layouts/book.html** — under the writer line, link publisher:
-   `প্রকাশক: <a href="/publishers/<slugify publisher_en>/">…</a>`
-   (fallback `/profile/?type=publisher&slug=…&name=…`), and point
-   the writer fallback link at `/profile/?type=writer&…`.
-4. **authors.html / generated author pages** — include
-   profiles-dynamic.js + `#ob-profile-books[data-kind=writer]` so
-   writer pages also update live on add/remove.
-5. **scripts/sync-dynamic-catalogue.py** — fold `publisher`/
-   `publisher_en` into `_books/*.md`, then run generate-profiles.py.
+1. **worker/worker.js** — `publisher`/`publisher_en` mirror series:
+   columns on `published_books` + `book_overrides`
+   (`ensureAdminTables` ALTERs + `worker/migrations/2026-12-27-publisher.sql`),
+   `validateBookJson`, publish INSERT, admin update (manager UI inputs
+   for publisher + series; absent keys preserve existing values),
+   `extrasPayload` / `managerBook` / `applyOverride` / dynamic
+   catalogue. Embedded admin panel validates + previews publisher.
+2. **search.json** — `publisher`, `publisher_en` (+ `summary_file`,
+   `quiz_count`) per book.
+3. **_layouts/book.html** — প্রকাশক line + info-table row linked to
+   `/publishers/<slug>/` (generic `/profile/` fallback); writer
+   fallback links point at `/profile/?type=writer&name=…`.
+   `assets/js/book-overlay.js` paints/updates the publisher line live
+   from extras or the backfill map.
+4. **authors.html + generated author pages** — live via
+   profiles-dynamic.js: index counts/new/removed writers update
+   immediately; author pages render `#ob-profile-books[data-kind=writer]`
+   skeleton-first. `scripts/generate-authors.py` template updated.
+5. **scripts/sync-dynamic-catalogue.py** — folds
+   `publisher`/`publisher_en` into `_books/*.md`, then runs
+   generate-profiles.py + generate-authors.py + generate-series.py.
+   `scripts/make-book-package.py` accepts/validates the fields.

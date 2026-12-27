@@ -57,7 +57,8 @@ LANGUAGE_RE = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
 BOOK_FIELDS = {
     "slug", "title", "title_en", "author", "translator", "creator",
     "category", "categories", "language", "language_label",
-    "description", "year", "series", "series_en", "series_order", "actions",
+    "description", "year", "series", "series_en", "series_order",
+    "publisher", "publisher_en", "actions",
 }
 ACTION_FIELDS = {"replace_slug", "remove_slugs", "cross_links"}
 QUESTION_FIELDS = {"q", "options", "answer", "explain", "ref", "refType", "section"}
@@ -201,6 +202,13 @@ def validate_book(data) -> dict:
             problems.append(f"book.json series_order: {order} outside 1-999")
         if not series:
             problems.append("book.json series_order: requires series")
+
+    publisher = check_string(problems, "book.json publisher",
+                             data.get("publisher"), required=False, max_len=300)
+    check_string(problems, "book.json publisher_en",
+                 data.get("publisher_en"), required=False, max_len=300)
+    if "publisher_en" in data and not publisher:
+        problems.append("book.json publisher_en: requires publisher")
 
     if "actions" in data:
         _validate_actions(problems, data["actions"], slug)

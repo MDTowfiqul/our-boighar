@@ -6,11 +6,13 @@ Reads every book in _books/, builds a slug for each distinct author name
 -2, -3 suffix), writes the author -> slug map to _data/author_slugs.yml,
 and writes one page per author under authors/<slug>/index.html.
 
-The generated pages are thin Jekyll wrappers: the book list on each page is
-rendered at build time with Liquid (`site.books | where: "author", ...`),
-so a page stays current when books by that author are added or removed.
-Only the slug map goes stale for a brand-new author name -- re-run this
-script after adding a book by an author who has no page yet:
+The generated pages are thin Jekyll wrappers: the book list is rendered
+live by assets/js/profiles-dynamic.js from the merged static + dynamic
+catalogue (skeleton first, no stale flash), so adding/removing/updating
+a book updates the writer profile immediately. Only the slug map goes
+stale for a brand-new author name -- re-run this script (the catalogue
+sync does) after adding a book by an author who has no page yet; until
+then /profile/?type=writer&name=... already works:
 
     python3 scripts/generate-authors.py
 
@@ -51,7 +53,7 @@ author_slug: "{slug}"
       <span class="accent-bg w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl font-extrabold flex-shrink-0">{{{{ page.author_name | slice: 0 }}}}</span>
       <div class="flex-1 min-w-[220px]">
         <h1 class="serif text-2xl sm:text-3xl font-extrabold leading-snug">{{{{ page.author_name }}}}</h1>
-        <p class="text-sm font-bold text-neutral-500 dark:text-neutral-400 mt-1"><span data-bn="এই লেখকের" data-en="Books by this author">এই লেখকের</span> {{{{ author_books.size }}}} <span data-bn="টি বই" data-en="books">টি বই</span></p>
+        <p id="ob-profile-sub" class="text-sm font-bold text-neutral-500 dark:text-neutral-400 mt-1"><span data-bn="এই লেখকের" data-en="Books by this author">এই লেখকের</span> {{{{ author_books.size }}}} <span data-bn="টি বই" data-en="books">টি বই</span></p>
         {{% if abio %}}
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-2 leading-relaxed" data-bn="{{{{ abio.bn }}}}" data-en="{{{{ abio.en }}}}">{{{{ abio.bn }}}}</p>
         {{% else %}}
@@ -62,25 +64,12 @@ author_slug: "{slug}"
     </div>
   </section>
 
-  <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 mt-7">
-    {{% for b in author_books %}}
-    <div class="book-card">
-      <a href="{{{{ b.url | relative_url }}}}" class="block group">
-        <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-          <img src="{{{{ b.cover | relative_url }}}}" alt="{{{{ b.title }}}}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-          {{% if b.price %}}<span class="absolute top-2 left-2 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</span>{{% else %}}<span class="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow" data-bn="ফ্রি" data-en="Free">ফ্রি</span>{{% endif %}}
-          <span class="absolute top-2 right-2 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded">{{{{ b.language_label }}}}</span>
-        </div>
-        <span class="block text-[11px] font-bold text-emerald-700 dark:text-emerald-400 mt-2" data-cat="{{{{ b.category }}}}">{{{{ b.category }}}}</span>
-        <h3 class="font-bold text-sm sm:text-[15px] leading-snug line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{{{ b.title }}}}" data-en="{{{{ b.title_en | default: b.title }}}}">{{{{ b.title }}}}</h3>
-        <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 line-clamp-1">✍️ {{{{ b.author }}}}</p>
-      </a>
-      <a href="{{{{ b.url | relative_url }}}}" class="accent-bg block text-center text-white text-xs sm:text-sm font-bold py-2 rounded-lg mt-2 transition" data-bn="📖 পড়ুন / ডাউনলোড" data-en="📖 Read / Download">📖 পড়ুন / ডাউনলোড</a>
-    </div>
-    {{% endfor %}}
-  </div>
+  <div id="ob-profile-books" data-kind="writer" data-name="{{{{ page.author_name }}}}"
+       class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5 mt-7"></div>
 </main>
 
+<script>window.OB_PROFILE={{baseurl:"{{{{ site.baseurl }}}}",apiBase:"{{{{ site.boighar_api_base }}}}"}};</script>
+<script src="{{{{ '/assets/js/profiles-dynamic.js' | relative_url }}}}"></script>
 <script>
 (function(){{
   var KEY = 'ourboighar-followed-authors';
@@ -146,11 +135,29 @@ def main():
         print("no authors found", file=sys.stderr)
         return 1
 
-    # deterministic order so collision suffixes are stable
+    # deterministic order so collision suffixes are stable; existing
+    # slugs are preserved first so author URLs never swap on re-runs
+    # (case-only name variants sorted differently across runs).
     ordered = sorted(authors, key=lambda s: s.lower())
+    existing = {}
+    if os.path.exists(DATA_FILE):
+        for line in open(DATA_FILE, encoding="utf-8"):
+            m = re.match(r'^("(?:[^"\\]|\\.)*"):\s*("(?:[^"\\]|\\.)*")\s*$', line)
+            if m:
+                try:
+                    existing[json.loads(m.group(1))] = json.loads(m.group(2))
+                except ValueError:
+                    pass
     used = {}
     mapping = {}
     for name in ordered:
+        slug = existing.get(name)
+        if slug and slug not in used:
+            used[slug] = name
+            mapping[name] = slug
+    for name in ordered:
+        if name in mapping:
+            continue
         base = slugify(name)
         slug = base
         n = 2

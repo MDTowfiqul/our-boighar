@@ -67,10 +67,12 @@ permalink: /authors/
   window.addEventListener('ob-lang', paintAll);
 
   var search = document.getElementById('a-search');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#authors-grid .author-card'));
   var countEl = document.getElementById('a-count');
+  function cardsNow(){ return Array.prototype.slice.call(document.querySelectorAll('#authors-grid .author-card')); }
+  var cards = cardsNow();
   var total = cards.length;
   function apply(){
+    cards = cardsNow(); total = cards.length;
     var q = search.value.trim().toLowerCase(), visible = 0;
     cards.forEach(function(card){
       var ok = !q || (card.getAttribute('data-name') || '').indexOf(q) >= 0;
@@ -83,5 +85,49 @@ permalink: /authors/
   search.addEventListener('input', apply);
   var q = new URLSearchParams(location.search).get('q');
   if (q){ search.value = q; apply(); }
+})();
+</script>
+<script>window.OB_PROFILE={baseurl:"{{ site.baseurl }}",apiBase:"{{ site.boighar_api_base }}"};</script>
+<script src="{{ '/assets/js/profiles-dynamic.js' | relative_url }}"></script>
+<script>
+/* Live writer index: counts/new writers/removed writers follow the
+   merged catalogue immediately (static cards are the no-JS fallback). */
+(function(){
+  if (!window.OBProfiles || !window.OBProfiles.load) return;
+  window.OBProfiles.load().then(function(books){
+    var groups = window.OBProfiles.groupProfiles(books, 'writer');
+    var byName = {};
+    groups.forEach(function(g){ byName[g.name.toLowerCase()] = g; });
+    var grid = document.getElementById('authors-grid');
+    var seen = {};
+    grid.querySelectorAll('.author-card').forEach(function(card){
+      var name = card.getAttribute('data-name') || '';
+      var g = byName[name];
+      if (!g) { card.remove(); return; }
+      seen[name] = 1;
+      var count = card.querySelector('span.block.text-xs');
+      if (count) count.textContent = g.books.length + ' টি বই';
+    });
+    groups.forEach(function(g){
+      if (seen[g.name.toLowerCase()]) return;
+      var card = document.createElement('div');
+      card.className = 'author-card bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-4 shadow-sm flex items-center gap-3';
+      card.setAttribute('data-name', g.name.toLowerCase());
+      var href = '{{ '/profile/' | relative_url }}?type=writer&name=' + encodeURIComponent(g.name);
+      card.innerHTML = '<a class="accent-bg w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-extrabold flex-shrink-0"></a>' +
+        '<a class="flex-1 min-w-0"><span class="block font-bold leading-snug line-clamp-2"></span>' +
+        '<span class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mt-0.5"></span></a>';
+      var links = card.querySelectorAll('a');
+      links[0].href = href; links[0].textContent = g.name.slice(0, 1);
+      links[1].href = href;
+      links[1].querySelector('span').textContent = g.name;
+      links[1].querySelectorAll('span')[1].textContent = g.books.length + ' টি বই';
+      grid.appendChild(card);
+    });
+    var countEl = document.getElementById('a-count');
+    if (countEl) countEl.textContent = groups.length + ' জন লেখক';
+    var search = document.getElementById('a-search');
+    if (search && search.value) search.dispatchEvent(new Event('input'));
+  }).catch(function(){});
 })();
 </script>
