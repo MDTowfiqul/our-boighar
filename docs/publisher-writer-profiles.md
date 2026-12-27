@@ -59,3 +59,14 @@ Add print publisher to every package:
    `publisher`/`publisher_en` into `_books/*.md`, then runs
    generate-profiles.py + generate-authors.py + generate-series.py.
    `scripts/make-book-package.py` accepts/validates the fields.
+
+## Final-version backfill (2026-12-27)
+
+All 49 final-version books mapped in `assets/data/publisher-map.json`:
+পিস পাবলিকেশন 33, ইসলামিক ফাউন্ডেশন বাংলাদেশ 15 (আল-বিদায়া ১–১৪ +
+আহমদ দীদাত রচনাবলি, from title-page imprints), নারী প্রকাশনী 1.
+`assets/data/writer-map.json` canonicalises writer names for 48/49
+(spelling variants merged; দীদাত credited to আহমদ দীদাত, not its
+translators). হযরত লোকমান (আঃ) এর উপদেশ author is unknown in the
+source, so no writer profile is invented for it. ঈমানের অপরিহার্য পাঠ
+is a lending pilot, not published — excluded.

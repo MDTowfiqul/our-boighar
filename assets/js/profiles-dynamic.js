@@ -28,7 +28,7 @@
   }
 
   /* Merge static + dynamic + backfill into one book list. */
-  function mergeBooks(staticBooks, dynamic, publisherMap) {
+  function mergeBooks(staticBooks, dynamic, publisherMap, writerMap) {
     var removed = {};
     ((dynamic && dynamic.removed_slugs) || []).forEach(function (s) { removed[s] = 1; });
     var bySlug = {}, order = [];
@@ -58,13 +58,16 @@
             full_url: b.full_url, updated_at: b.updated_at || 0,
             dynamic: true });
     });
-    var map = publisherMap || {};
+    var map = publisherMap || {}, wmap = writerMap || {};
     return order.filter(function (s) { return bySlug[s]; }).map(function (s) {
-      var b = bySlug[s], m = map[s];
+      var b = bySlug[s], m = map[s], w = wmap[s];
       if (!b.publisher && m) {
         b.publisher = cleanPublisher(m.publisher || m);
         b.publisher_en = b.publisher_en || m.publisher_en || null;
       }
+      /* Writer backfill: canonical author for final-version books
+         (spelling variants / translator-credited static entries). */
+      if (w && (w.author || w)) b.author = w.author || w;
       return b;
     });
   }
@@ -141,8 +144,9 @@
     return Promise.all([
       j(base + '/search.json'),
       j(api + '/api/catalogue/dynamic'),
-      j(base + '/assets/data/publisher-map.json')
-    ]).then(function (r) { return mergeBooks(r[0] || [], r[1], r[2] || {}); });
+      j(base + '/assets/data/publisher-map.json'),
+      j(base + '/assets/data/writer-map.json')
+    ]).then(function (r) { return mergeBooks(r[0] || [], r[1], r[2] || {}, r[3] || {}); });
   }
 
   window.OBProfiles.load = load;
