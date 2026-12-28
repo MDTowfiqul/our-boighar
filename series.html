@@ -20,9 +20,9 @@ permalink: /series/
     {% assign sen = "" %}{% for sb in sbooks %}{% if sb.series_en %}{% assign sen = sb.series_en %}{% break %}{% endif %}{% endfor %}
     <a href="{{ '/series/' | relative_url }}{{ sen | slugify }}/" class="group">
       <div class="relative aspect-[2/3] mx-2">
-        {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img src="{{ third.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
-        {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img src="{{ second.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
-        <img src="{{ first.cover | relative_url }}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
+        {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img src="{% if third.cover contains '://' %}{{ third.cover }}{% else %}{{ third.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
+        {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img src="{% if second.cover contains '://' %}{{ second.cover }}{% else %}{{ second.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
+        <img src="{% if first.cover contains '://' %}{{ first.cover }}{% else %}{{ first.cover | relative_url }}{% endif %}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
         <span class="absolute -bottom-2 right-0 accent-bg text-white text-xs font-bold rounded-md px-2 py-0.5 shadow"><span data-bn-digits="{{ g.size }}">{{ g.size }}</span> <span data-bn="টি বই" data-en="books">টি বই</span></span>
       </div>
       <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-3.5 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ g.name }}" data-en="{{ first.series_en | default: g.name }}">{{ g.name }}</h3>

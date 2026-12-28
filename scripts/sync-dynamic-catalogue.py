@@ -98,6 +98,14 @@ def patch_existing(path, b):
     for key, val in fields.items():
         if val and key not in seen:
             out.append(f"{key}: {yaml_str(val)}")
+    # Admin-published cover/file URLs always win over the static
+    # /img/cover-<slug>.jpg convention, even if the old front matter
+    # had no cover/file line to patch. cover_url is versioned by
+    # publish time, so a re-uploaded package busts every cache.
+    if b.get("cover_url") and "cover" not in seen:
+        out.append(f"cover: {yaml_str(b['cover_url'])}")
+    if b.get("full_url") and "file" not in seen:
+        out.append(f"file: {yaml_str(b['full_url'])}")
     if b.get("summary_url"):
         out.append(f"summary_file: {yaml_str(b['summary_url'])}")
     if b.get("quiz_count"):

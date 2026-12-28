@@ -1229,9 +1229,14 @@ function xmlEscape(s) {
 function opdsSlug(s) {
   return String(s || '').toLowerCase().replace(/[\s_]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-+/g, '-').replace(/^-|-$/g, '');
 }
-function opdsEntry(row, updated) {
+function opdsEntry(row, updated, origin) {
   const page = SITE_URL + '/books/' + row.id + '/';
-  const cover = SITE_URL + (OPDS_COVER_EXCEPTIONS[row.id] || ('/img/cover-' + row.id + '.jpg'));
+  // Admin-published books: the package cover.jpg in R2 is the live cover
+  // (versioned by publish time); static /img/cover-<id>.jpg is only the
+  // fallback for books never published through the admin panel.
+  const cover = row.cover_key && origin
+    ? origin + '/api/files/' + row.id + '/cover.jpg' + (row.cover_updated_at ? '?v=' + row.cover_updated_at : '')
+    : SITE_URL + (OPDS_COVER_EXCEPTIONS[row.id] || ('/img/cover-' + row.id + '.jpg'));
   const cats = String(row.category || '').split(',').map(function (c) { return c.trim(); }).filter(Boolean);
   const summary = [row.writer, row.category].filter(Boolean).join(' · ');
   return '  <entry>\n' +
@@ -1260,8 +1265,9 @@ async function handleOpdsSearch(request, env) {
   if (q) {
     // Escape LIKE wildcards so a typed % or _ matches literally.
     const like = '%' + q.replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_') + '%';
+    await ensureAdminTables(env);
     const res = await env.DB.prepare(
-      "SELECT id, title, writer, category, language FROM books WHERE title LIKE ? ESCAPE '\\' OR writer LIKE ? ESCAPE '\\' OR category LIKE ? ESCAPE '\\' ORDER BY title ASC LIMIT ?"
+      "SELECT books.id, books.title, books.writer, books.category, books.language, p.cover_key AS cover_key, p.updated_at AS cover_updated_at FROM books LEFT JOIN published_books p ON p.slug = books.id WHERE books.title LIKE ? ESCAPE '\\' OR books.writer LIKE ? ESCAPE '\\' OR books.category LIKE ? ESCAPE '\\' ORDER BY books.title ASC LIMIT ?"
     ).bind(like, like, like, OPDS_SEARCH_LIMIT).all();
     rows = res.results || [];
   }
@@ -1275,7 +1281,7 @@ async function handleOpdsSearch(request, env) {
     '  <link rel="self" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="' + xmlEscape(selfHref) + '"/>\n' +
     '  <link rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation" title="Our Boighar OPDS Catalog" href="' + xmlEscape(SITE_URL + '/opds/catalog.xml') + '"/>\n' +
     '  <link rel="search" type="application/atom+xml" title="Search Our Boighar" href="' + xmlEscape(searchHref) + '"/>\n' +
-    rows.map(function (r) { return opdsEntry(r, updated); }).join('') +
+    rows.map(function (r) { return opdsEntry(r, updated, url.origin); }).join('') +
     '</feed>\n';
   return new Response(xml, { headers: { 'Content-Type': 'application/atom+xml; charset=utf-8' } });
 }
@@ -2271,12 +2277,19 @@ async function adminLog(env, user, action, slug, detail) {
       .bind(user.email, action, slug || null, String(detail || '').slice(0, 1000), now()).run();
   } catch (e) { /* log must never break publish */ }
 }
-function fileUrl(request, slug, kind) {
+function fileUrl(request, slug, kind, version) {
   // Real extension on purpose: reader.html only boots URLs ending in
   // .epub/.opf, so extension-less /full and /summary were rejected with
   // "preview not possible" even though the file itself served fine.
   const ext = kind === 'cover' ? '.jpg' : '.epub';
-  return new URL(request.url).origin + '/api/files/' + slug + '/' + kind + ext;
+  let url = new URL(request.url).origin + '/api/files/' + slug + '/' + kind + ext;
+  // Cover URLs are versioned by the publish timestamp: re-uploading a
+  // package in the admin panel changes cover_url, so browsers, the
+  // service worker and CDNs fetch the new cover.jpg immediately instead
+  // of serving the previous edition's cover from cache. EPUB URLs stay
+  // unversioned (reader.html checks the .epub suffix).
+  if (kind === 'cover' && version) url += '?v=' + encodeURIComponent(version);
+  return url;
 }
 function extrasPayload(request, row) {
   let cross = [], cats = [];
@@ -2295,7 +2308,7 @@ function extrasPayload(request, row) {
     quiz_count: row.quiz_count,
     full_url: row.full_key ? fileUrl(request, row.slug, 'full') : null,
     summary_url: row.summary_key ? fileUrl(request, row.slug, 'summary') : null,
-    cover_url: row.cover_key ? fileUrl(request, row.slug, 'cover') : null,
+    cover_url: row.cover_key ? fileUrl(request, row.slug, 'cover', row.updated_at) : null,
     full_download_url: row.full_key ? fileUrl(request, row.slug, 'full') + '?download=1' : null,
     summary_download_url: row.summary_key ? fileUrl(request, row.slug, 'summary') + '?download=1' : null,
     full_size: row.full_size, summary_size: row.summary_size,
@@ -2698,7 +2711,7 @@ async function handleAdminPublish(request, env, user) {
   await adminLog(env, user, 'publish', slug, JSON.stringify({ removed, cross_links: crossLinks, quiz: quiz ? quiz.questions.length : 0 }));
   const row = await getPublished(env, slug);
   return json({ ok: true, slug, urls: { page: SITE_URL + '/books/' + slug + '/', full: fileUrl(request, slug, 'full'),
-    summary: summaryKey ? fileUrl(request, slug, 'summary') : null, cover: fileUrl(request, slug, 'cover') },
+    summary: summaryKey ? fileUrl(request, slug, 'summary') : null, cover: fileUrl(request, slug, 'cover', ts) },
     removed, cross_links: crossLinks, book: extrasPayload(request, row) });
 }
 
@@ -2947,9 +2960,18 @@ async function handleBookFile(request, env, slug, kindRaw) {
   const download = url.searchParams.get('download') === '1';
   const type = kind === 'cover' ? 'image/jpeg' : 'application/epub+zip';
   const filename = slug + (kind === 'summary' ? '-summary' : kind === 'cover' ? '-cover' : '') + (kind === 'cover' ? '.jpg' : '.epub');
+  const etag = '"' + key + '"';
+  if (request.headers.get('If-None-Match') === etag)
+    return new Response(null, { status: 304, headers: { 'ETag': etag } });
   const headers = {
     'Content-Type': type,
-    'Cache-Control': 'public, max-age=3600',
+    // Versioned cover URLs (?v=<publish ts>) are immutable; unversioned
+    // file URLs must revalidate so a re-uploaded package is never masked
+    // by a cached previous edition.
+    'Cache-Control': kind === 'cover' && url.searchParams.get('v')
+      ? 'public, max-age=31536000, immutable'
+      : 'public, max-age=0, must-revalidate',
+    'ETag': etag,
     'Accept-Ranges': 'bytes',
     // Inline by default so the in-site reader (epub.js fetch) and cover
     // <img> can use it; ?download=1 forces a save-as download instead.

@@ -109,7 +109,7 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
         {% if b %}
         <a href="{{ b.url | relative_url }}" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
           <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-            <img loading="lazy" src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
+            <img loading="lazy" src="{% if b.cover contains '://' %}{{ b.cover }}{% else %}{{ b.cover | relative_url }}{% endif %}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
             <span class="absolute top-2 left-2 bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="নতুন" data-en="New">নতুন</span>
           </div>
           <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-2 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ b.title }}" data-en="{{ b.title_en | default: b.title }}">{{ b.title }}</h3>
@@ -145,9 +145,9 @@ title: "বাংলা ইসলামিক পিডিএফ ও ইপা�
       {% assign sen = "" %}{% for sb in sbooks %}{% if sb.series_en %}{% assign sen = sb.series_en %}{% break %}{% endif %}{% endfor %}
       <a href="{{ '/series/' | relative_url }}{{ sen | slugify }}/" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
         <div class="relative aspect-[2/3] mx-2">
-          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img loading="lazy" src="{{ third.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
-          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img loading="lazy" src="{{ second.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
-          <img loading="lazy" src="{{ first.cover | relative_url }}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
+          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img loading="lazy" src="{% if third.cover contains '://' %}{{ third.cover }}{% else %}{{ third.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
+          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img loading="lazy" src="{% if second.cover contains '://' %}{{ second.cover }}{% else %}{{ second.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
+          <img loading="lazy" src="{% if first.cover contains '://' %}{{ first.cover }}{% else %}{{ first.cover | relative_url }}{% endif %}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
           <span class="absolute -bottom-2 right-0 accent-bg text-white text-xs font-bold rounded-md px-2 py-0.5 shadow"><span data-bn-digits="{{ g.size }}">{{ g.size }}</span> <span data-bn="টি বই" data-en="books">টি বই</span></span>
         </div>
         <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-3.5 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ g.name }}" data-en="{{ first.series_en | default: g.name }}">{{ g.name }}</h3>

@@ -100,8 +100,21 @@
         document.title = 'সরানো হয়েছে — Our Boighar';
         return;
       }
-      if (!d.edited) return;
       var heroSec = main.querySelector('section');
+      /* Admin-published cover wins immediately: a package uploaded in
+         the admin panel carries cover.jpg to R2 and extras returns its
+         versioned cover_url, so swap the hero image (and og:image)
+         even before the static sync rewrites _books/<slug>.md. This
+         runs for every published book, not only edited ones. */
+      if (d.cover_url && heroSec) {
+        var coverImg = document.getElementById('ob-book-cover') ||
+          heroSec.querySelector('img');
+        if (coverImg && coverImg.getAttribute('src') !== d.cover_url)
+          coverImg.src = d.cover_url;
+        var og = document.querySelector('meta[property="og:image"]');
+        if (og) og.setAttribute('content', d.cover_url);
+      }
+      if (!d.edited) return;
       if (d.title) {
         var h1 = heroSec && heroSec.querySelector('h1');
         if (h1) h1.textContent = d.title;
