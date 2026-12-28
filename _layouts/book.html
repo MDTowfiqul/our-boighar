@@ -36,7 +36,7 @@ layout: default
   <section class="accent-soft-bg border border-neutral-200 dark:border-neutral-700 rounded-2xl p-5 sm:p-6">
     <div class="flex flex-col sm:flex-row gap-6">
       <div class="w-44 mx-auto sm:mx-0 flex-shrink-0">
-        <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}" class="w-full aspect-[2/3] object-cover rounded-lg shadow-lg">
+        {% assign _cover = page.cover %}{% if _cover contains '://' %}<img id="ob-book-cover" src="{{ _cover }}" alt="{{ page.title }}" class="w-full aspect-[2/3] object-cover rounded-lg shadow-lg">{% else %}<img id="ob-book-cover" src="{{ _cover | relative_url }}" alt="{{ page.title }}" class="w-full aspect-[2/3] object-cover rounded-lg shadow-lg">{% endif %}
       </div>
       <div class="flex-1 min-w-0">
         <div class="flex flex-wrap gap-2 mb-3">
@@ -192,7 +192,7 @@ layout: default
     <div class="flex gap-4 overflow-x-auto no-scrollbar snap-x pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
       {% for r in series_books %}
       <a href="{{ r.url | relative_url }}" class="snap-start shrink-0 w-[132px] sm:w-[152px] group">
-        <div class="rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]{% if r.url == page.url %} ring-4 ring-emerald-500{% endif %}"><img src="{{ r.cover | relative_url }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105"></div>
+        <div class="rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]{% if r.url == page.url %} ring-4 ring-emerald-500{% endif %}">{% if r.cover contains '://' %}<img src="{{ r.cover }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">{% else %}<img src="{{ r.cover | relative_url }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">{% endif %}</div>
         <span class="block text-[13px] font-bold mt-2 leading-snug line-clamp-2">{{ r.title }}</span>
         <span class="block text-xs font-bold accent-text mt-0.5" data-bn="অংশ {{ r.series_order }}" data-en="Part {{ r.series_order }}">অংশ {{ r.series_order }}</span>
       </a>
@@ -233,7 +233,7 @@ layout: default
       {% assign shown = 0 %}
       {% for r in same_author %}{% unless r.url == page.url %}{% assign shown = shown | plus: 1 %}{% if shown > 12 %}{% break %}{% endif %}
       <a href="{{ r.url | relative_url }}" class="snap-start shrink-0 w-[132px] sm:w-[152px] group">
-        <div class="rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]"><img src="{{ r.cover | relative_url }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105"></div>
+        <div class="rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">{% if r.cover contains '://' %}<img src="{{ r.cover }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">{% else %}<img src="{{ r.cover | relative_url }}" alt="" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">{% endif %}</div>
         <span class="block text-[13px] font-bold mt-2 leading-snug line-clamp-2">{{ r.title }}</span>
       </a>
       {% endunless %}{% endfor %}

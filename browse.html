@@ -51,7 +51,7 @@ permalink: /browse/
     {% assign f = site.books | where: "book_id", "quran-odhyaner-mulniti" | first %}
     {% if f %}
     <a href="{{ f.url | relative_url }}" class="mt-4 sm:mt-5 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100 rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-sm">
-      <span class="relative flex-shrink-0"><img src="{{ f.cover | relative_url }}" alt="{{ f.title }}" class="w-12 sm:w-16 rounded-md shadow"><span class="ob-bookmark-tab" aria-hidden="true"></span></span>
+      <span class="relative flex-shrink-0"><img src="{% if f.cover contains '://' %}{{ f.cover }}{% else %}{{ f.cover | relative_url }}{% endif %}" alt="{{ f.title }}" class="w-12 sm:w-16 rounded-md shadow"><span class="ob-bookmark-tab" aria-hidden="true"></span></span>
       <span class="min-w-0">
         <span class="block accent-text text-[13px] font-semibold" data-bn="এখান থেকে শুরু করুন" data-en="Start here">এখান থেকে শুরু করুন</span>
         <span class="block serif text-base sm:text-xl font-bold leading-snug line-clamp-2" data-bn="{{ f.title }}" data-en="{{ f.title_en | default: f.title }}">{{ f.title }}</span>
@@ -106,7 +106,7 @@ permalink: /browse/
       {% if b %}
       <a href="{{ b.url | relative_url }}" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
         <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-          <img loading="lazy" src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
+          <img loading="lazy" src="{% if b.cover contains '://' %}{{ b.cover }}{% else %}{{ b.cover | relative_url }}{% endif %}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-200 group-hover:brightness-105">
           <span class="absolute top-2 left-2 bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded shadow" data-bn="নতুন" data-en="New">নতুন</span>
         </div>
         <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-2 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ b.title }}" data-en="{{ b.title_en | default: b.title }}">{{ b.title }}</h3>
@@ -131,9 +131,9 @@ permalink: /browse/
       {% assign sen = "" %}{% for sb in sbooks %}{% if sb.series_en %}{% assign sen = sb.series_en %}{% break %}{% endif %}{% endfor %}
       <a href="{{ '/series/' | relative_url }}{{ sen | slugify }}/" class="snap-start shrink-0 w-[25vw] sm:w-[176px] group">
         <div class="relative aspect-[2/3] mx-2">
-          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img loading="lazy" src="{{ third.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
-          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img loading="lazy" src="{{ second.cover | relative_url }}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
-          <img loading="lazy" src="{{ first.cover | relative_url }}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
+          {% if sbooks.size > 2 %}{% assign third = sbooks[2] %}<img loading="lazy" src="{% if third.cover contains '://' %}{{ third.cover }}{% else %}{{ third.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[6deg] translate-x-2">{% endif %}
+          {% if sbooks.size > 1 %}{% assign second = sbooks[1] %}<img loading="lazy" src="{% if second.cover contains '://' %}{{ second.cover }}{% else %}{{ second.cover | relative_url }}{% endif %}" alt="" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow rotate-[-5deg] -translate-x-1.5">{% endif %}
+          <img loading="lazy" src="{% if first.cover contains '://' %}{{ first.cover }}{% else %}{{ first.cover | relative_url }}{% endif %}" alt="{{ g.name }}" class="absolute inset-0 w-full h-full object-cover rounded-xl shadow-lg">
           <span class="absolute -bottom-2 right-0 accent-bg text-white text-xs font-bold rounded-md px-2 py-0.5 shadow"><span data-bn-digits="{{ g.size }}">{{ g.size }}</span> <span data-bn="টি বই" data-en="books">টি বই</span></span>
         </div>
         <h3 class="font-semibold text-sm sm:text-[15px] leading-snug min-h-[2.75em] mt-3.5 line-clamp-2 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" data-bn="{{ g.name }}" data-en="{{ first.series_en | default: g.name }}">{{ g.name }}</h3>
@@ -190,7 +190,7 @@ permalink: /browse/
     <div class="book-card" data-id="{{ b.book_id }}" data-alpha="{{ b.alphabet }}" data-lang="{{ b.language }}" data-author="{{ b.author }}" data-cats="{{ b.categories | join: '|' }}" data-hay="{{ b.title }} {{ b.title_en }} {{ b.author }} {{ b.creator }} {{ b.category }}">
       <a href="{{ b.url | relative_url }}" class="block group">
         <div class="relative rounded-xl overflow-hidden shadow bg-neutral-100 dark:bg-neutral-700 aspect-[2/3]">
-          <img loading="lazy" src="{{ b.cover | relative_url }}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-150 group-hover:brightness-95">
+          <img loading="lazy" src="{% if b.cover contains '://' %}{{ b.cover }}{% else %}{{ b.cover | relative_url }}{% endif %}" alt="{{ b.title }}" class="w-full h-full object-cover transition-[filter] duration-150 group-hover:brightness-95">
           {% if b.price %}<span class="absolute top-2 left-2 text-[10px] font-semibold text-white" style="text-shadow:0 1px 4px rgba(0,0,0,.65)" data-bn="প্রিমিয়াম" data-en="Premium">প্রিমিয়াম</span>{% endif %}
           <span class="absolute top-2 right-2 bg-black/55 text-white text-[10px] font-bold px-2 py-0.5 rounded">{{ b.language_label }}</span>
         </div>
@@ -480,7 +480,7 @@ permalink: /browse/
   });
 
   /* ---------- live recommendations under the hero search box ---------- */
-  var BOOKS = [{% for b in site.books %}{"title":{{ b.title | jsonify }},"title_en":{{ b.title_en | jsonify }},"author":{{ b.author | jsonify }},"category":{{ b.category | jsonify }},"cover":"{{ b.cover | relative_url }}","url":"{{ b.url | relative_url }}"}{% unless forloop.last %},{% endunless %}{% endfor %}];
+  var BOOKS = [{% for b in site.books %}{"title":{{ b.title | jsonify }},"title_en":{{ b.title_en | jsonify }},"author":{{ b.author | jsonify }},"category":{{ b.category | jsonify }},"cover":"{% if b.cover contains '://' %}{{ b.cover }}{% else %}{{ b.cover | relative_url }}{% endif %}","url":"{{ b.url | relative_url }}"}{% unless forloop.last %},{% endunless %}{% endfor %}];
   function bookMatches(b, q){
     if (!q) return true;
     return (b.title + ' ' + (b.title_en||'') + ' ' + b.author + ' ' + b.category).toLowerCase().indexOf(q) >= 0;

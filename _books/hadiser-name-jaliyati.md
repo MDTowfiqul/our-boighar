@@ -3,6 +3,8 @@ book_id: "hadiser-name-jaliyati"
 title: "হাদিসের নামে জালিয়াতি: প্রচলিত মিথ্যা হাদীস ও ভিত্তিহীন কাহিনী"
 title_en: "Hadiser Name Jaliyati"
 author: "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)"
+publisher: "আস-সুন্নাহ পাবলিকেশন্স"
+publisher_en: "As-Sunnah Publications"
 creator: "Not credited in the ebook file"
 category: "Hadith"
 categories: ["Hadith", "Aqeedah"]

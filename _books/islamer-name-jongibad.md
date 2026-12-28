@@ -3,6 +3,8 @@ book_id: "islamer-name-jongibad"
 title: "ইসলামের নামে জঙ্গিবাদ"
 title_en: "Islamer Name Jongibad"
 author: "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)"
+publisher: "আস-সুন্নাহ পাবলিকেশন্স"
+publisher_en: "As-Sunnah Publications"
 creator: "Not credited in the ebook file"
 category: "Dawah"
 categories: ["Dawah", "History"]
