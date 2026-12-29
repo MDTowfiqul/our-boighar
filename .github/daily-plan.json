@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-29T05:41:00+06:00",
+      "time": "2026-12-30T05:42:00+06:00",
       "kind": "single",
-      "book_id": "gems-jewls",
-      "caption": "Gems & Jewls\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Abdul Malik Mujahid\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/gems-jewls/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-gems-jewls.jpg"
+      "book_id": "lost-islamic-history-reclaiming-muslim",
+      "caption": "Lost Islamic History: Reclaiming Muslim Civilization from the Past\n\nইংরেজিতে লেখা এই বইটি ইতিহাস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Firas Alkhateeb\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/lost-islamic-history-reclaiming-muslim/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-lost-islamic-history-reclaiming-muslim.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-29T12:25:00+06:00",
+      "time": "2026-12-30T12:25:00+06:00",
       "kind": "single",
-      "book_id": "sheikh-sadir-golpo",
-      "caption": "শেখ সাদীর গল্প\n\nশেখ সাদীর গল্প — পারস্য কবি শেখ সাদীর গুলিস্তাঁ-বুস্তাঁ থেকে নির্বাচিত নীতিগল্পের বাংলা রূপান্তর; শিশু-কিশোর ও সব বয়সীদের জন্য চিরায়ত নৈতিক শিক্ষা।\n\nলেখক: আমীরুল ইসলাম (অনুবাদ ও সম্পাদনা)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sheikh-sadir-golpo/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sheikh-sadir-golpo.jpg"
+      "book_id": "omar-ibne-abdul-aziz",
+      "caption": "ওমর ইবনে আবদুল আজীজ\n\nওমর ইবনে আবদুল আজীজ — রশীদ আখতার নদভীর রচনা; ‘পঞ্চম খলিফায়ে রাশেদ’ খ্যাত উমাইয়া খলিফার ন্যায়পরায়ণ জীবন ও শাসন।\n\nলেখক: রশীদ আখতার নদভী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/omar-ibne-abdul-aziz/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-omar-ibne-abdul-aziz.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-29T16:12:00+06:00",
+      "time": "2026-12-30T16:13:00+06:00",
       "kind": "category",
-      "category": "Women",
+      "category": "Qur'an",
       "book_ids": [
-        "sondorzo-prodorshon-o-beporda-prosonge",
-        "se-amar",
-        "pordahinotar-porinoti"
+        "quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha",
+        "bible-quran-o-biggyan-mashhud",
+        "explanation-of-surah-an-nasr"
       ],
-      "caption": "নারী — বইয়ের সংগ্রহ\n\nইসলামে নারীর মর্যাদা, অধিকার ও ভূমিকা নিয়ে এই বিভাগের বইগুলো। নারীদের জীবন, পরিবার ও সমাজে তাঁদের স্থান — সবকিছু ইসলামি দৃষ্টিকোণ থেকে আলোচনা করা হয়েছে।\n\nআজকের তিনটি বই:\n\n১। সৌন্দর্য প্রদর্শন ও বেপর্দা প্রসঙ্গে মুমিন নারীদের জন্য কতিপয় নির্দেশনা — শাইখ মুহাম্মাদ ইবন সালেহ আল-উসাইমীন\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sondorzo-prodorshon-o-beporda-prosonge/\n২। সে আমার — মোর্শেদা হাবিব\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/se-amar/\n৩। পর্দাহীনতার পরিণতি — জাকেরুল্লাহ আবুল খায়ের\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/pordahinotar-porinoti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sondorzo-prodorshon-o-beporda-prosonge.jpg"
+      "caption": "কুরআন — বইয়ের সংগ্রহ\n\nকুরআন আল্লাহর কালাম। এই বিভাগের বইগুলো কুরআনের তাফসীর, তিলাওয়াত ও কুরআনকে জীবনে ধারণ করা নিয়ে লেখা।\n\nআজকের তিনটি বই:\n\n১। কুরআন ও সুন্নাহর দৃষ্টিকোণে স্বপ্ন ও তার ব্যাখ্যা — আব্দুল্লাহ শহীদ আব্দুর রহমান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha/\n২। বাইবেল কোরআন ও বিজ্ঞান — ড. মরিস বুকাইলি · রূপান্তর: খন্দকার মাশহুদ-উল-হাছান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bible-quran-o-biggyan-mashhud/\n৩। Explanation of Surah An Nasr — Ibn Rajab Al-Hanbali\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/explanation-of-surah-an-nasr/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-29T17:48:00+06:00",
+      "time": "2026-12-30T17:49:00+06:00",
       "kind": "single",
-      "book_id": "islamer-itihas-vol-1",
-      "caption": "ইসলামের ইতিহাস ১ম খণ্ড\n\nইসলামের ইতিহাস (১ম খণ্ড) — মাওলানা আকবর শাহ খান নজিববাদীর বিখ্যাত ইতিহাসগ্রন্থ; সীরাত ও প্রারম্ভিক ইসলামের ধারাবাহিক ইতিহাস।\n\nলেখক: মাওলানা আকবর শাহ খান নজিববাদী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/islamer-itihas-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-islamer-itihas-vol-1.jpg"
+      "book_id": "bible-quran-o-biggyan-mashhud",
+      "caption": "বাইবেল কোরআন ও বিজ্ঞান\n\nবাইবেল, কোরআন ও বিজ্ঞান — ড. মরিস বুকাইলির গ্রন্থের অপর বাংলা রূপান্তর (রূপান্তর: খন্দকার মাশহুদ-উল-হাছান, জ্ঞান বিতরণী, প্রথম প্রকাশ ২০১২)।\n\nলেখক: ড. মরিস বুকাইলি · রূপান্তর: খন্দকার মাশহুদ-উল-হাছান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/bible-quran-o-biggyan-mashhud/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bible-quran-o-biggyan-mashhud.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-29T19:08:00+06:00",
+      "time": "2026-12-30T19:09:00+06:00",
       "kind": "tip",
-      "tip": "ইপাব বই কীভাবে পড়বেন",
-      "caption": "ইবুক পড়ার টিপস: ইপাব বই কীভাবে পড়বেন\n\nইপাব হলো ইবুকের সবচেয়ে ভালো ফরম্যাট — লেখা আপনার ফোনের স্ক্রিনের সঙ্গে মানিয়ে যায়, অক্ষর বড়-ছোট করা যায়, আর চোখের আরাম হয়। আমাদের বইঘর থেকে বই ডাউনলোড করে Our Reader-এ খুললেই পড়া শুরু করা যায়। পিডিএফের চেয়ে ফোনে ইপাব পড়া অনেক সুবিধার।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "Our Reader-এ বই যোগ করা",
+      "caption": "ইবুক পড়ার টিপস: Our Reader-এ বই যোগ করা\n\nবইঘরের বইয়ের পাতায় গিয়ে “Open in Our Reader” চাপুন। Our Reader-এ বইঘরের ক্যাটালগ খুলবে — বইটি খুঁজে Download চাপলেই তা আপনার লাইব্রেরিতে যোগ হবে। এরপর অফলাইনেও বইটি পড়া যাবে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
