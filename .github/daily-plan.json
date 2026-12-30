@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-30T05:42:00+06:00",
+      "time": "2026-12-31T05:42:00+06:00",
       "kind": "single",
-      "book_id": "lost-islamic-history-reclaiming-muslim",
-      "caption": "Lost Islamic History: Reclaiming Muslim Civilization from the Past\n\nইংরেজিতে লেখা এই বইটি ইতিহাস বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Firas Alkhateeb\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/lost-islamic-history-reclaiming-muslim/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-lost-islamic-history-reclaiming-muslim.jpg"
+      "book_id": "o-my-son",
+      "caption": "হে আমার ছেলে\n\nড. আলী তানতাবীর বিখ্যাত রচনা — পুত্রদের উদ্দেশে উপদেশমূলক চিঠি: পড়াশোনা, চরিত্র, সময়ের মূল্য ও সফল জীবন গঠনের দিকনির্দেশনা।\n\nলেখক: ড. আলী তানতাবী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/o-my-son/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-o-my-son.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-30T12:25:00+06:00",
+      "time": "2026-12-31T12:26:00+06:00",
       "kind": "single",
-      "book_id": "omar-ibne-abdul-aziz",
-      "caption": "ওমর ইবনে আবদুল আজীজ\n\nওমর ইবনে আবদুল আজীজ — রশীদ আখতার নদভীর রচনা; ‘পঞ্চম খলিফায়ে রাশেদ’ খ্যাত উমাইয়া খলিফার ন্যায়পরায়ণ জীবন ও শাসন।\n\nলেখক: রশীদ আখতার নদভী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/omar-ibne-abdul-aziz/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-omar-ibne-abdul-aziz.jpg"
+      "book_id": "muslim-sharif",
+      "caption": "মুসলিম শরীফ\n\nমুসলিম শরীফ — ইমাম মুসলিমের (রহ.) সহীহ মুসলিমের বাংলা অনুবাদ; কুতুবে সিত্তাহর অন্যতম প্রধান হাদীসগ্রন্থ।\n\nলেখক: ইমাম মুসলিম ইবনুল হাজ্জাজ (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/muslim-sharif/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-muslim-sharif.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-30T16:13:00+06:00",
+      "time": "2026-12-31T16:13:00+06:00",
       "kind": "category",
-      "category": "Qur'an",
+      "category": "Economics & Politics",
       "book_ids": [
-        "quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha",
-        "bible-quran-o-biggyan-mashhud",
-        "explanation-of-surah-an-nasr"
+        "bank-interest",
+        "halal-uparjon",
+        "islami-andolone-bijoyer-swarup"
       ],
-      "caption": "কুরআন — বইয়ের সংগ্রহ\n\nকুরআন আল্লাহর কালাম। এই বিভাগের বইগুলো কুরআনের তাফসীর, তিলাওয়াত ও কুরআনকে জীবনে ধারণ করা নিয়ে লেখা।\n\nআজকের তিনটি বই:\n\n১। কুরআন ও সুন্নাহর দৃষ্টিকোণে স্বপ্ন ও তার ব্যাখ্যা — আব্দুল্লাহ শহীদ আব্দুর রহমান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha/\n২। বাইবেল কোরআন ও বিজ্ঞান — ড. মরিস বুকাইলি · রূপান্তর: খন্দকার মাশহুদ-উল-হাছান\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bible-quran-o-biggyan-mashhud/\n৩। Explanation of Surah An Nasr — Ibn Rajab Al-Hanbali\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/explanation-of-surah-an-nasr/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quran-o-sunnaher-drishtikone-swapno-o-tar-bekkha.jpg"
+      "caption": "অর্থনীতি ও রাজনীতি — বইয়ের সংগ্রহ\n\nইসলামে অর্থনীতি ও রাজনীতির নিজস্ব নীতিমালা আছে। এই বিভাগের বইগুলো ইসলামি দৃষ্টিকোণ থেকে অর্থনীতি, সমাজ ও রাষ্ট্র নিয়ে আলোচনা করে।\n\nআজকের তিনটি বই:\n\n১। সুদের ক্ষতি-অপকার-কুপ্রভাব — ড. সাঈদ ইব্‌ন আলী ইব্‌ন ওয়াহফ আল-ক্বাহত্বানী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bank-interest/\n২। ইসলামে হালাল উপার্জন : গুরুত্ব ও তাৎপর্য — ড. মোঃ আবদুল কাদের\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/halal-uparjon/\n৩। ইসলামী আন্দোলনে বিজয়ের সরুপ — মূল: ডঃ নাছের বিন সোলায়মান আল ওমর\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islami-andolone-bijoyer-swarup/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bank-interest.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-30T17:49:00+06:00",
+      "time": "2026-12-31T17:49:00+06:00",
       "kind": "single",
-      "book_id": "bible-quran-o-biggyan-mashhud",
-      "caption": "বাইবেল কোরআন ও বিজ্ঞান\n\nবাইবেল, কোরআন ও বিজ্ঞান — ড. মরিস বুকাইলির গ্রন্থের অপর বাংলা রূপান্তর (রূপান্তর: খন্দকার মাশহুদ-উল-হাছান, জ্ঞান বিতরণী, প্রথম প্রকাশ ২০১২)।\n\nলেখক: ড. মরিস বুকাইলি · রূপান্তর: খন্দকার মাশহুদ-উল-হাছান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/bible-quran-o-biggyan-mashhud/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bible-quran-o-biggyan-mashhud.jpg"
+      "book_id": "on-remembering-death",
+      "caption": "On Remembering Death\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn Rajab Al-Hanbali\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/on-remembering-death/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-on-remembering-death.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-30T19:09:00+06:00",
+      "time": "2026-12-31T19:09:00+06:00",
       "kind": "tip",
-      "tip": "Our Reader-এ বই যোগ করা",
-      "caption": "ইবুক পড়ার টিপস: Our Reader-এ বই যোগ করা\n\nবইঘরের বইয়ের পাতায় গিয়ে “Open in Our Reader” চাপুন। Our Reader-এ বইঘরের ক্যাটালগ খুলবে — বইটি খুঁজে Download চাপলেই তা আপনার লাইব্রেরিতে যোগ হবে। এরপর অফলাইনেও বইটি পড়া যাবে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "প্রতিদিন একটু করে পড়ুন",
+      "caption": "ইবুক পড়ার টিপস: প্রতিদিন একটু করে পড়ুন\n\nবড় বই দেখে ভয় পাবেন না। প্রতিদিন মাত্র দশ মিনিট পড়লেও মাস শেষে একটি বই শেষ হয়ে যায়। নামাজের পর বা ঘুমের আগে একটু সময় বের করে নিলেই অভ্যাসটা গড়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
