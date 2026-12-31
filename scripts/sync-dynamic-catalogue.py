@@ -45,6 +45,18 @@ SERIES_OVERRIDES = {
 }
 
 
+AUTHOR_ALIASES = {
+    "ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+}
+
+
+def canonical_author(name):
+    return AUTHOR_ALIASES.get(" ".join(str(name or "").split()), name)
+
+
 def yaml_str(v):
     return '"' + str(v).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -58,7 +70,7 @@ def patch_existing(path, b):
     fields = {
         "title": b.get("title"),
         "title_en": b.get("title_en") or b.get("title"),
-        "author": b.get("author"),
+        "author": canonical_author(b.get("author")),
         "translator": b.get("translator"),
         "category": b.get("category") or (cats[0] if cats else None),
         "language": b.get("language") or "bn",
@@ -158,7 +170,7 @@ def main():
             fm = ["---", f"book_id: {yaml_str(slug)}",
                   f"title: {yaml_str(b['title'])}",
                   f"title_en: {yaml_str(b.get('title_en') or b['title'])}",
-                  f"author: {yaml_str(b.get('author') or '')}"]
+                  f"author: {yaml_str(canonical_author(b.get('author') or ''))}"]
             if b.get("translator"):
                 fm.append(f"translator: {yaml_str(b['translator'])}")
             fm += [f"creator: {yaml_str(b.get('creator') or 'Our Boighar')}",

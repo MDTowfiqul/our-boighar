@@ -22,6 +22,18 @@
   }
   /* 'Our Boighar' is the ebook edition publisher, not the print
      publisher — never create a profile for it. */
+  /* One writer, many spellings: honorific suffixes and known aliases
+     must not split a writer profile. Canonical form wins everywhere. */
+  var AUTHOR_ALIASES = {
+    'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+    'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+    'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+    'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)'
+  };
+  function canonicalAuthor(name) {
+    var n = String(name || '').trim().replace(/\s+/g, ' ');
+    return AUTHOR_ALIASES[n] || n;
+  }
   function cleanPublisher(p) {
     p = String(p || '').trim();
     return (!p || p.toLowerCase() === 'our boighar') ? null : p;
@@ -39,7 +51,7 @@
     }
     (staticBooks || []).forEach(function (b) {
       put({ slug: b.book_id || b.slug, title: b.title, title_en: b.title_en,
-            author: b.author, cover: b.cover, url: b.url,
+            author: canonicalAuthor(b.author), cover: b.cover, url: b.url,
             publisher: cleanPublisher(b.publisher),
             publisher_en: b.publisher_en || null,
             summary_file: b.summary_file || null,
@@ -49,7 +61,7 @@
       if (b.removed) { delete bySlug[b.slug]; return; }
       var prev = bySlug[b.slug] || {};
       put({ slug: b.slug, title: b.title, title_en: b.title_en,
-            author: b.author, cover: b.cover_url || prev.cover,
+            author: canonicalAuthor(b.author), cover: b.cover_url || prev.cover,
             url: prev.url || null,
             publisher: cleanPublisher(b.publisher) || prev.publisher || null,
             publisher_en: b.publisher_en || prev.publisher_en || null,
@@ -80,7 +92,7 @@
   function groupProfiles(books, kind) {
     var groups = {};
     (books || []).forEach(function (b) {
-      var name = kind === 'publisher' ? b.publisher : b.author;
+      var name = kind === 'publisher' ? b.publisher : canonicalAuthor(b.author);
       if (!name) return;
       var slug = kind === 'publisher' ? publisherSlug(b) : slugify(name);
       if (!slug) return;
@@ -97,14 +109,14 @@
   }
   function profileBooks(books, kind, slug, name) {
     var g = groupProfiles(books, kind).filter(function (x) {
-      return x.slug === slug || (name && x.name === name);
+      return x.slug === slug || (name && x.name === canonicalAuthor(name));
     })[0];
     return g || null;
   }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { mergeBooks: mergeBooks, groupProfiles: groupProfiles,
-      profileBooks: profileBooks, slugify: slugify, cleanPublisher: cleanPublisher };
+      profileBooks: profileBooks, slugify: slugify, cleanPublisher: cleanPublisher, canonicalAuthor: canonicalAuthor };
     return;
   }
 

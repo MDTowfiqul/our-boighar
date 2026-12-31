@@ -39,4 +39,19 @@ const after = mergeBooks(statik,
   { removed_slugs: ['gone', 'c'], books: dynamic.books }, map);
 assert.strictEqual(profileBooks(after, 'publisher', 'peace-publication').books.length, 2);
 
+/* Jahangir variants merge into one writer profile. */
+const jah = mergeBooks([
+  { book_id: 'j1', title: 'J1', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)' },
+  { book_id: 'j2', title: 'J2', author: 'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+], { books: [
+  { slug: 'j3', title: 'J3', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+  { slug: 'j4', title: 'J4', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)' },
+  { slug: 'j5', title: 'J5', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)' },
+] }, {});
+const jg = groupProfiles(jah, 'writer');
+assert.strictEqual(jg.length, 1, 'all Jahangir variants one profile');
+assert.strictEqual(jg[0].books.length, 5);
+assert.strictEqual(jg[0].slug, 'ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ');
+assert.strictEqual(profileBooks(jah, 'writer', null, 'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর').books.length, 5);
+
 console.log('profiles-dynamic: all assertions passed');
