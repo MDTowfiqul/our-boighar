@@ -25,6 +25,18 @@ const DEFAULT_LOAN_DAYS = 14;
 const MAX_ACTIVE_LOANS = 10;
 const MAX_LOAN_RENEWALS = 3;
 const DAY_MS = 86400000;
+// One writer, many spellings: canonicalise at ingest and on output so
+// honorific/alias variants never split a writer profile.
+const AUTHOR_ALIASES = {
+  'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+  'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+  'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+  'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
+};
+function canonicalAuthor(name) {
+  const n = String(name || '').trim().replace(/\s+/g, ' ');
+  return AUTHOR_ALIASES[n] || n;
+}
 
 // ---------- small helpers ----------
 const enc = new TextEncoder();
@@ -1751,8 +1763,8 @@ async function handleLendMe(env, user) {
   ).bind(user.id).all();
   return json({
     loan: loanOut, waiting, given: givenOut,
-    my_requests: (myReq.results || []).map((r) => ({ id: r.id, title: r.title, author: r.author, status: r.status, created_at: r.created_at })),
-    open_requests: (openReq.results || []).map((r) => ({ id: r.id, title: r.title, author: r.author, requester_name: r.requester_name, created_at: r.created_at })),
+    my_requests: (myReq.results || []).map((r) => ({ id: r.id, title: r.title, author: canonicalAuthor(r.author), status: r.status, created_at: r.created_at })),
+    open_requests: (openReq.results || []).map((r) => ({ id: r.id, title: r.title, author: canonicalAuthor(r.author), requester_name: r.requester_name, created_at: r.created_at })),
     telegram: LEND_TELEGRAM, is_admin: isLendAdmin(user),
     points: { give: POINTS.lend_give, read: POINTS.lend_read, create: POINTS.lend_create },
   });
@@ -2674,7 +2686,7 @@ async function handleAdminPublish(request, env, user) {
      cross_links_json=excluded.cross_links_json,updated_at=excluded.updated_at,
      series=excluded.series,series_en=excluded.series_en,series_order=excluded.series_order,
      publisher=excluded.publisher,publisher_en=excluded.publisher_en`)
-    .bind(slug, cleanStr(book.title, 300), cleanStr(book.title_en, 300) || null, cleanStr(book.author, 300),
+    .bind(slug, cleanStr(book.title, 300), cleanStr(book.title_en, 300) || null, canonicalAuthor(cleanStr(book.author, 300)),
       cleanStr(book.translator, 300) || null, cleanStr(book.creator, 300) || 'Our Boighar',
       cleanStr(book.category, 100), JSON.stringify(Array.isArray(book.categories) ? book.categories.slice(0, 10) : [book.category]),
       cleanStr(book.language, 10) || 'bn', cleanStr(book.description, 4000) || null,
@@ -2687,7 +2699,7 @@ async function handleAdminPublish(request, env, user) {
   // Keep the shared books table (library/shelves/comments FK target) in sync.
   await env.DB.prepare(`INSERT INTO books (id,title,writer,category,language) VALUES (?,?,?,?,?)
     ON CONFLICT(id) DO UPDATE SET title=excluded.title,writer=excluded.writer,category=excluded.category,language=excluded.language`)
-    .bind(slug, cleanStr(book.title, 300), cleanStr(book.author, 300), cleanStr(book.category, 100), cleanStr(book.language, 10) || 'bn').run();
+    .bind(slug, cleanStr(book.title, 300), canonicalAuthor(cleanStr(book.author, 300)), cleanStr(book.category, 100), cleanStr(book.language, 10) || 'bn').run();
   if (quiz) {
     const stmts = [env.DB.prepare('DELETE FROM quiz_questions WHERE book_id = ?').bind(slug)];
     quiz.questions.forEach((q, i) => {
@@ -2746,7 +2758,7 @@ function managerBook(request, base, ov, removed) {
   if (!Array.isArray(cats) || !cats.length) cats = r.category ? [r.category] : [];
   return {
     slug: r.slug, title: r.title || '', title_en: r.title_en || '',
-    author: r.author || '', translator: r.translator || '',
+    author: canonicalAuthor(r.author || ''), translator: r.translator || '',
     creator: r.creator || '', category: r.category || '', categories: cats,
     language: r.language || 'bn', description: r.description || '',
     year: (r.year === undefined ? null : r.year),
@@ -2905,7 +2917,7 @@ async function handleBookExtras(request, env, slug) {
   if (!row && !ov) return err('No published extras for this book.', 404);
   if (!row) {
     const r = applyOverride({ slug, quiz_count: 0 }, ov);
-    return json({ slug, title: r.title, title_en: r.title_en, author: r.author,
+    return json({ slug, title: r.title, title_en: r.title_en, author: canonicalAuthor(r.author),
       translator: r.translator, category: r.category,
       categories: JSON.parse(r.categories || '[]'), language: r.language,
       description: r.description, year: r.year, edited: true, removed: false,
@@ -2936,7 +2948,7 @@ async function handleDynamicCatalogue(request, env) {
   for (const o of (ovs.results || [])) {
     if (seen.has(o.slug) || removedSet.has(o.slug)) continue;
     const r = applyOverride({ slug: o.slug, quiz_count: 0 }, o);
-    books.push({ slug: o.slug, title: r.title, title_en: r.title_en, author: r.author,
+    books.push({ slug: o.slug, title: r.title, title_en: r.title_en, author: canonicalAuthor(r.author),
       translator: r.translator, category: r.category,
       categories: JSON.parse(r.categories || '[]'), language: r.language,
       description: r.description, year: r.year, edited: true, removed: false,

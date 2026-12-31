@@ -101,6 +101,18 @@ author_slug: "{slug}"
 """
 
 
+AUTHOR_ALIASES = {
+    "ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+}
+
+
+def canonical_author(name):
+    return AUTHOR_ALIASES.get(" ".join(str(name or "").split()), name)
+
+
 def slugify(name):
     s = name.strip().lower()
     # keep latin letters/digits and Bengali range; everything else -> dash
@@ -130,7 +142,7 @@ def main():
     for path in glob.glob(os.path.join(BOOKS_DIR, "*.md")):
         a = read_author(path)
         if a:
-            authors.add(a)
+            authors.add(canonical_author(a))
     if not authors:
         print("no authors found", file=sys.stderr)
         return 1
