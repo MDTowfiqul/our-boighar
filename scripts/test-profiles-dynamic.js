@@ -55,3 +55,19 @@ assert.strictEqual(jg[0].slug, 'ড-খোন্দকার-আব্দুল�
 assert.strictEqual(profileBooks(jah, 'writer', null, 'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর').books.length, 5);
 
 console.log('profiles-dynamic: all assertions passed');
+
+/* Translator-credited books appear in translator profile too;
+   duplicate old-slug Bible folds into canonical slug. */
+const tr = mergeBooks([
+  { book_id: 'pobitro-bible-poriciti-o-porjalocona', title: 'Bible old', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+], { books: [
+  { slug: 'izharul-haq-vol-1', title: 'ইযহারুল হক ১', author: 'রাহমাতুল্লাহ কীরানবী', translator: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+  { slug: 'fiqhus-sunani-wal-asar-vol-1', title: 'ফিকহুস ১', author: 'আমীমুল ইহসান', translator: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)' },
+  { slug: 'al-fiqhul-akbar-bonganubad-o-bekkha', title: 'আল-ফিকহুল আকবার', author: 'ইমাম আবু হানীফা (রহ.)', translator: 'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+  { slug: 'pobitro-bible-porichiti-o-porjalochona', title: 'Bible', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
+] }, {}, { 'al-fiqhul-akbar-bonganubad-o-bekkha': { translator: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)' } });
+assert.strictEqual(tr.filter(b => b.slug.includes('pobitro')).length, 1, 'duplicate Bible folded');
+const jp = profileBooks(tr, 'writer', 'ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ');
+assert.strictEqual(jp.books.length, 4, '3 translator books + Bible in Jahangir profile');
+assert.strictEqual(profileBooks(tr, 'writer', null, 'রাহমাতুল্লাহ কীরানবী').books.length, 1, 'original author keeps book');
+console.log('translator grouping: passed');

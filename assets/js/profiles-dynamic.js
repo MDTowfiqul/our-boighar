@@ -34,6 +34,12 @@
     var n = String(name || '').trim().replace(/\s+/g, ' ');
     return AUTHOR_ALIASES[n] || n;
   }
+  /* Duplicate catalogue entries under an old slug fold into the
+     canonical slug (canonical/dynamic entry wins). */
+  var SLUG_ALIASES = {
+    'pobitro-bible-poriciti-o-porjalocona': 'pobitro-bible-porichiti-o-porjalochona'
+  };
+  function canonicalSlug(slug) { return SLUG_ALIASES[slug] || slug; }
   function cleanPublisher(p) {
     p = String(p || '').trim();
     return (!p || p.toLowerCase() === 'our boighar') ? null : p;
@@ -45,13 +51,14 @@
     ((dynamic && dynamic.removed_slugs) || []).forEach(function (s) { removed[s] = 1; });
     var bySlug = {}, order = [];
     function put(b) {
+       b.slug = canonicalSlug(b.slug);
       if (!b.slug || removed[b.slug]) return;
       if (!bySlug[b.slug]) order.push(b.slug);
       bySlug[b.slug] = b;
     }
     (staticBooks || []).forEach(function (b) {
       put({ slug: b.book_id || b.slug, title: b.title, title_en: b.title_en,
-            author: canonicalAuthor(b.author), cover: b.cover, url: b.url,
+            author: canonicalAuthor(b.author), translator: canonicalAuthor(b.translator), cover: b.cover, url: b.url,
             publisher: cleanPublisher(b.publisher),
             publisher_en: b.publisher_en || null,
             summary_file: b.summary_file || null,
@@ -61,7 +68,7 @@
       if (b.removed) { delete bySlug[b.slug]; return; }
       var prev = bySlug[b.slug] || {};
       put({ slug: b.slug, title: b.title, title_en: b.title_en,
-            author: canonicalAuthor(b.author), cover: b.cover_url || prev.cover,
+            author: canonicalAuthor(b.author), translator: canonicalAuthor(b.translator || prev.translator), cover: b.cover_url || prev.cover,
             url: prev.url || null,
             publisher: cleanPublisher(b.publisher) || prev.publisher || null,
             publisher_en: b.publisher_en || prev.publisher_en || null,
@@ -79,7 +86,8 @@
       }
       /* Writer backfill: canonical author for final-version books
          (spelling variants / translator-credited static entries). */
-      if (w && (w.author || w)) b.author = w.author || w;
+      if (w && w.author) b.author = canonicalAuthor(w.author);
+      if (w && w.translator) b.translator = canonicalAuthor(w.translator);
       return b;
     });
   }
@@ -92,14 +100,22 @@
   function groupProfiles(books, kind) {
     var groups = {};
     (books || []).forEach(function (b) {
-      var name = kind === 'publisher' ? b.publisher : canonicalAuthor(b.author);
-      if (!name) return;
-      var slug = kind === 'publisher' ? publisherSlug(b) : slugify(name);
-      if (!slug) return;
-      if (!groups[slug]) groups[slug] = {
-        name: name, slug: slug, books: [],
-        name_en: kind === 'publisher' ? (b.publisher_en || null) : null };
-      groups[slug].books.push(b);
+      /* Writer profiles include translator-credited books too:
+         a book appears under its author and its translator. */
+      var names = kind === 'publisher' ? [b.publisher]
+        : [canonicalAuthor(b.author), canonicalAuthor(b.translator)];
+      var seen = {};
+      names.forEach(function (name) {
+        if (!name) return;
+        var slug = kind === 'publisher' ? publisherSlug(b) : slugify(name);
+        if (!slug || seen[slug]) return;
+        seen[slug] = 1;
+        if (!groups[slug]) groups[slug] = {
+          name: name, slug: slug, books: [],
+          name_en: kind === 'publisher' ? (b.publisher_en || null) : null };
+        if (!groups[slug].books.some(function (x) { return x.slug === b.slug; }))
+          groups[slug].books.push(b);
+      });
     });
     return Object.keys(groups).map(function (k) { return groups[k]; })
       .sort(function (a, b) {
