@@ -5,6 +5,7 @@
   "title": {{ book.title | jsonify }},
   "title_en": {{ book.title_en | jsonify }},
   "author": {{ book.author | jsonify }},
+  "translator": {{ book.translator | jsonify }},
   "creator": {{ book.creator | jsonify }},
   "category": {{ book.category | jsonify }},
   "categories": {{ book.categories | jsonify }},
