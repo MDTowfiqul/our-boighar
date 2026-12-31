@@ -1,54 +1,54 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2026-12-31T05:42:00+06:00",
+      "time": "2027-01-01T05:43:00+06:00",
       "kind": "single",
-      "book_id": "o-my-son",
-      "caption": "হে আমার ছেলে\n\nড. আলী তানতাবীর বিখ্যাত রচনা — পুত্রদের উদ্দেশে উপদেশমূলক চিঠি: পড়াশোনা, চরিত্র, সময়ের মূল্য ও সফল জীবন গঠনের দিকনির্দেশনা।\n\nলেখক: ড. আলী তানতাবী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/o-my-son/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-o-my-son.jpg"
+      "book_id": "al-bidayah-wan-nihayah-vol-2",
+      "caption": "আল বিদায়া ওয়ান নিহায়া ২য় খণ্ড\n\nইবনে কাসীর (রহঃ)-এর আল-বিদায়া ওয়ান নিহায়া দ্বিতীয় খণ্ড: মূসা (আঃ)-পরবর্তী নবীগণ, দাউদ ও সুলায়মান (আঃ), ঈসা (আঃ), আসহাবে কাহাফ, লুকমান, জাহিলী যুগ এবং রাসূলুল্লাহ ﷺ-এর জন্ম থেকে নবুওতের পূর্বাভাস পর্যন্ত। মূল প্রকাশনা ইসলামিক ফাউন্ডেশন বাংলাদেশ, দ্বিতীয় সংস্করণ ২০০৭। Our Boighar সংস্করণে পূর…\n\nলেখক: ইবনে কাসীর\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-2/cover.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2026-12-31T12:26:00+06:00",
+      "time": "2027-01-01T12:26:00+06:00",
       "kind": "single",
-      "book_id": "muslim-sharif",
-      "caption": "মুসলিম শরীফ\n\nমুসলিম শরীফ — ইমাম মুসলিমের (রহ.) সহীহ মুসলিমের বাংলা অনুবাদ; কুতুবে সিত্তাহর অন্যতম প্রধান হাদীসগ্রন্থ।\n\nলেখক: ইমাম মুসলিম ইবনুল হাজ্জাজ (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/muslim-sharif/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-muslim-sharif.jpg"
+      "book_id": "monmatano-ghotonaboli",
+      "caption": "মনমাতানো ঘটনাবলী\n\nমনমাতানো ঘটনাবলী — বিচারপতি মুফতী মুহাম্মদ তাকী উসমানীর রচনা; ইতিহাস ও জীবন থেকে নেওয়া হৃদয়ছোঁয়া শিক্ষণীয় ঘটনার সংকলন (প্রকাশকাল ২০১৩)।\n\nলেখক: বিচারপতি মুফতী মুহাম্মদ তাকী উসমানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/monmatano-ghotonaboli/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-monmatano-ghotonaboli.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2026-12-31T16:13:00+06:00",
+      "time": "2027-01-01T16:14:00+06:00",
       "kind": "category",
-      "category": "Economics & Politics",
+      "category": "Tafsir",
       "book_ids": [
-        "bank-interest",
-        "halal-uparjon",
-        "islami-andolone-bijoyer-swarup"
+        "quraner-ortho-bujhar-sohoj-ovidhan",
+        "allama-sayeedi-rochonaboli-vol-1",
+        "quran-bekkhar-mulniti"
       ],
-      "caption": "অর্থনীতি ও রাজনীতি — বইয়ের সংগ্রহ\n\nইসলামে অর্থনীতি ও রাজনীতির নিজস্ব নীতিমালা আছে। এই বিভাগের বইগুলো ইসলামি দৃষ্টিকোণ থেকে অর্থনীতি, সমাজ ও রাষ্ট্র নিয়ে আলোচনা করে।\n\nআজকের তিনটি বই:\n\n১। সুদের ক্ষতি-অপকার-কুপ্রভাব — ড. সাঈদ ইব্‌ন আলী ইব্‌ন ওয়াহফ আল-ক্বাহত্বানী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/bank-interest/\n২। ইসলামে হালাল উপার্জন : গুরুত্ব ও তাৎপর্য — ড. মোঃ আবদুল কাদের\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/halal-uparjon/\n৩। ইসলামী আন্দোলনে বিজয়ের সরুপ — মূল: ডঃ নাছের বিন সোলায়মান আল ওমর\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/islami-andolone-bijoyer-swarup/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-bank-interest.jpg"
+      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। কুরআনের অর্থ বুঝার সহজ অভিধান — আবদুল হালিম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quraner-ortho-bujhar-sohoj-ovidhan/\n২। আল্লামা সাঈদী রচনাবলী ১ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allama-sayeedi-rochonaboli-vol-1/\n৩। কুরআন ব্যাখ্যার মূলনীতি — শাহ ওয়ালিউল্লাহ মুহাদ্দিসে দেহলভী (রঃ)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-bekkhar-mulniti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quraner-ortho-bujhar-sohoj-ovidhan.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2026-12-31T17:49:00+06:00",
+      "time": "2027-01-01T17:50:00+06:00",
       "kind": "single",
-      "book_id": "on-remembering-death",
-      "caption": "On Remembering Death\n\nইংরেজিতে লেখা এই বইটি আধ্যাত্মিকতা বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Ibn Rajab Al-Hanbali\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/on-remembering-death/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-on-remembering-death.jpg"
+      "book_id": "sunnat-o-bidat",
+      "caption": "সুন্নাত ও বিদয়াত\n\nসুন্নাত ও বিদয়াত — মাওলানা মুহাম্মাদ আবদুর রহীমের (রহ.) রচনা; সুন্নাহর পরিচয় ও অনুসরণ এবং বিদআতের স্বরূপ ও পরিণতি নিয়ে আলোচনা।\n\nলেখক: মওলানা মুহাম্মাদ আবদুর রহীম (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sunnat-o-bidat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sunnat-o-bidat.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2026-12-31T19:09:00+06:00",
+      "time": "2027-01-01T19:10:00+06:00",
       "kind": "tip",
-      "tip": "প্রতিদিন একটু করে পড়ুন",
-      "caption": "ইবুক পড়ার টিপস: প্রতিদিন একটু করে পড়ুন\n\nবড় বই দেখে ভয় পাবেন না। প্রতিদিন মাত্র দশ মিনিট পড়লেও মাস শেষে একটি বই শেষ হয়ে যায়। নামাজের পর বা ঘুমের আগে একটু সময় বের করে নিলেই অভ্যাসটা গড়ে ওঠে।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "বুকমার্ক করে রাখুন",
+      "caption": "ইবুক পড়ার টিপস: বুকমার্ক করে রাখুন\n\nবই পড়তে পড়তে যেখানে থামবেন, সেখানে বুকমার্ক দিয়ে রাখুন। বইঘরের পাঠকে বুকমার্ক সেভ থাকে, আর Our Reader-এও আপনার পড়ার জায়গা মনে থাকে। ফলে পরে ঠিক সেখান থেকেই পড়া শুরু করা যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
