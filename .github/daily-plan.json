@@ -1,54 +1,54 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "plan": [
     {
       "slot": "fajr",
       "prayer": "Fajr",
-      "time": "2027-01-01T05:43:00+06:00",
+      "time": "2027-01-02T05:43:00+06:00",
       "kind": "single",
-      "book_id": "al-bidayah-wan-nihayah-vol-2",
-      "caption": "আল বিদায়া ওয়ান নিহায়া ২য় খণ্ড\n\nইবনে কাসীর (রহঃ)-এর আল-বিদায়া ওয়ান নিহায়া দ্বিতীয় খণ্ড: মূসা (আঃ)-পরবর্তী নবীগণ, দাউদ ও সুলায়মান (আঃ), ঈসা (আঃ), আসহাবে কাহাফ, লুকমান, জাহিলী যুগ এবং রাসূলুল্লাহ ﷺ-এর জন্ম থেকে নবুওতের পূর্বাভাস পর্যন্ত। মূল প্রকাশনা ইসলামিক ফাউন্ডেশন বাংলাদেশ, দ্বিতীয় সংস্করণ ২০০৭। Our Boighar সংস্করণে পূর…\n\nলেখক: ইবনে কাসীর\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/al-bidayah-wan-nihayah-vol-2/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-2/cover.jpg"
+      "book_id": "operation-kashmir",
+      "caption": "অপারেশন কাশ্মীর\n\nঅপারেশন কাশ্মীর — কাশ্মীরে ভারতীয় দখলদারিত্বের বিরুদ্ধে সংঘটিত ঐতিহাসিক অভিযান ও সংগ্রামের বিবরণ।\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/operation-kashmir/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-operation-kashmir.jpg"
     },
     {
       "slot": "dhuhr",
       "prayer": "Dhuhr",
-      "time": "2027-01-01T12:26:00+06:00",
+      "time": "2027-01-02T12:27:00+06:00",
       "kind": "single",
-      "book_id": "monmatano-ghotonaboli",
-      "caption": "মনমাতানো ঘটনাবলী\n\nমনমাতানো ঘটনাবলী — বিচারপতি মুফতী মুহাম্মদ তাকী উসমানীর রচনা; ইতিহাস ও জীবন থেকে নেওয়া হৃদয়ছোঁয়া শিক্ষণীয় ঘটনার সংকলন (প্রকাশকাল ২০১৩)।\n\nলেখক: বিচারপতি মুফতী মুহাম্মদ তাকী উসমানী\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/monmatano-ghotonaboli/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-monmatano-ghotonaboli.jpg"
+      "book_id": "the-ministers-around-the-prophet-pbuh",
+      "caption": "The Ministers Around the Prophet (PBUH)\n\nইংরেজিতে লেখা এই বইটি জীবনী বিষয়ে। বিষয়টি সম্পর্কে জানতে চাইলে বইটি পড়ে দেখতে পারেন।\n\nলেখক: Abdul Aziz As-Shanawi\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/the-ministers-around-the-prophet-pbuh/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-the-ministers-around-the-prophet-pbuh.jpg"
     },
     {
       "slot": "asr",
       "prayer": "Asr",
-      "time": "2027-01-01T16:14:00+06:00",
+      "time": "2027-01-02T16:15:00+06:00",
       "kind": "category",
-      "category": "Tafsir",
+      "category": "Dua",
       "book_ids": [
-        "quraner-ortho-bujhar-sohoj-ovidhan",
-        "allama-sayeedi-rochonaboli-vol-1",
-        "quran-bekkhar-mulniti"
+        "collection-of-authentic-invocations-collected-and",
+        "sohih-dua-o-zikr",
+        "dua-zikr"
       ],
-      "caption": "তাফসীর — বইয়ের সংগ্রহ\n\nকুরআনের আয়াতের অর্থ ও ব্যাখ্যা জানতে তাফসীর দরকার। এই বিভাগের বইগুলো কুরআনের ব্যাখ্যা সহজ ভাষায় তুলে ধরে।\n\nআজকের তিনটি বই:\n\n১। কুরআনের অর্থ বুঝার সহজ অভিধান — আবদুল হালিম\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quraner-ortho-bujhar-sohoj-ovidhan/\n২। আল্লামা সাঈদী রচনাবলী ১ — মাওলানা দেলাওয়ার হোসাইন সাঈদী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/allama-sayeedi-rochonaboli-vol-1/\n৩। কুরআন ব্যাখ্যার মূলনীতি — শাহ ওয়ালিউল্লাহ মুহাদ্দিসে দেহলভী (রঃ)\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/quran-bekkhar-mulniti/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-quraner-ortho-bujhar-sohoj-ovidhan.jpg"
+      "caption": "দোয়া — বইয়ের সংগ্রহ\n\nদোয়া মুমিনের হাতিয়ার। এই বিভাগের বইয়ে দৈনন্দিন জীবনের দোয়া ও যিকির সংকলিত আছে, যাতে সহজে মুখস্থ করে আমল করা যায়।\n\nআজকের তিনটি বই:\n\n১। Collection Of Authentic Invocations: Collected And Compiled From The Works Of Shaykh al-Albani — Shaykh Muhammad Ibn Hasan Ali Shaykh\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/collection-of-authentic-invocations-collected-and/\n২। সহীহ দুআ ও যিক্‌র — আবদুল হামীদ ফাইযী\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/sohih-dua-o-zikr/\n৩। নামাযের দো‘আ ও যিক্‌র — পশ্চিম দীরাহ ইসলামী দাওয়াহ্ সেন্টার\nপড়ুন: https://mdtowfiqul.github.io/our-boighar/books/dua-zikr/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-collection-of-authentic-invocations-collected-and.jpg"
     },
     {
       "slot": "maghrib",
       "prayer": "Maghrib",
-      "time": "2027-01-01T17:50:00+06:00",
+      "time": "2027-01-02T17:51:00+06:00",
       "kind": "single",
-      "book_id": "sunnat-o-bidat",
-      "caption": "সুন্নাত ও বিদয়াত\n\nসুন্নাত ও বিদয়াত — মাওলানা মুহাম্মাদ আবদুর রহীমের (রহ.) রচনা; সুন্নাহর পরিচয় ও অনুসরণ এবং বিদআতের স্বরূপ ও পরিণতি নিয়ে আলোচনা।\n\nলেখক: মওলানা মুহাম্মাদ আবদুর রহীম (রহ.)\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/sunnat-o-bidat/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
-      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-sunnat-o-bidat.jpg"
+      "book_id": "shahosi-manusher-golpo-vol-1",
+      "caption": "সাহসী মানুষের গল্প (১ম খণ্ড)\n\nসাহসী মানুষের গল্প (১ম খণ্ড) — মোশাররফ হোসেন খানের শিশু-কিশোরদের জন্য রচিত সিরিজের প্রথম খণ্ড; ইতিহাসের সাহসী মুসলিম বীরদের জীবনকাহিনী।\n\nলেখক: মোশাররফ হোসেন খান\n\nপড়ুন বা ডাউনলোড করুন: https://mdtowfiqul.github.io/our-boighar/books/shahosi-manusher-golpo-vol-1/\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "cover": "https://mdtowfiqul.github.io/our-boighar/img/cover-shahosi-manusher-golpo-vol-1.jpg"
     },
     {
       "slot": "isha",
       "prayer": "Isha",
-      "time": "2027-01-01T19:10:00+06:00",
+      "time": "2027-01-02T19:10:00+06:00",
       "kind": "tip",
-      "tip": "বুকমার্ক করে রাখুন",
-      "caption": "ইবুক পড়ার টিপস: বুকমার্ক করে রাখুন\n\nবই পড়তে পড়তে যেখানে থামবেন, সেখানে বুকমার্ক দিয়ে রাখুন। বইঘরের পাঠকে বুকমার্ক সেভ থাকে, আর Our Reader-এও আপনার পড়ার জায়গা মনে থাকে। ফলে পরে ঠিক সেখান থেকেই পড়া শুরু করা যায়।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
+      "tip": "রাতে পড়ার সময় চোখের যত্ন",
+      "caption": "ইবুক পড়ার টিপস: রাতে পড়ার সময় চোখের যত্ন\n\nরাতে ফোনে পড়লে স্ক্রিনের আলো চোখে লাগে। ডার্ক মোড চালু করে নিন আর অক্ষর একটু বড় করে নিন। এতে চোখ কম ক্লান্ত হয় আর ঘুমেরও সমস্যা হয় না।\n\nআমাদের বইঘর — বাংলা ও ইংরেজি ইসলামিক বইয়ের উন্মুক্ত লাইব্রেরি। অনলাইনে পড়ুন, ফ্রি ডাউনলোড করুন।\n\nOur Reader-এ পড়তে চাইলে বইয়ের পাতা থেকে Our Reader-এ খুলুন।",
       "cover": null
     }
   ]
