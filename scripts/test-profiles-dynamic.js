@@ -71,3 +71,20 @@ const jp = profileBooks(tr, 'writer', 'abdullah-jahangir');
 assert.strictEqual(jp.books.length, 4, '3 translator books + Bible in Jahangir profile');
 assert.strictEqual(profileBooks(tr, 'writer', null, 'রাহমাতুল্লাহ কীরানবী').books.length, 1, 'original author keeps book');
 console.log('translator grouping: passed');
+
+/* Munajjid variants merge into one English-slug writer profile. */
+const mun = mergeBooks([
+  { book_id: 'm1', title: 'M1', author: 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ' },
+  { book_id: 'm2', title: 'M2', author: 'Salih Al-Munajjid' },
+  { book_id: 'm3', title: 'M3', author: 'Sheikh Muhammed Salih Al-Munajjid' },
+], { books: [
+  { slug: 'm4', title: 'M4', author: 'শাইখ মুহাম্মাদ সালিহ আল-মুনাজ্জিদ' },
+  { slug: 'm5', title: 'M5', author: 'মুহাম্মাদ ছালেহ আল-মুনাজ্জিদ' },
+  { slug: 'm6', title: 'M6', author: 'Muhammad Salih al-Munajjid' },
+] }, {});
+const mg = groupProfiles(mun, 'writer');
+assert.strictEqual(mg.length, 1, 'all Munajjid variants one profile');
+assert.strictEqual(mg[0].books.length, 6);
+assert.strictEqual(mg[0].slug, 'muhammad-salih-al-munajjid');
+assert.strictEqual(mg[0].name, 'মুহাম্মাদ সালেহ আল-মুনাজ্জিদ');
+console.log('munajjid grouping: passed');

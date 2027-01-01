@@ -10,7 +10,7 @@ categories: ["History", "Seerah"]
 language: "bn"
 language_label: "Bengali"
 alphabet: "আ"
-cover: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-5/cover.jpg"
+cover: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-5/cover.jpg?v=1798201272910"
 file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/al-bidayah-wan-nihayah-vol-5/full.epub"
 format: "EPUB"
 file_size: "0.86 MB"

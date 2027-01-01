@@ -101,7 +101,7 @@ DESC = {
 
 
 def slugify(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return re.sub(r"[^a-z0-9\u0980-\u09ff]+", "-", s.lower()).strip("-")
 
 
 def fm(path):

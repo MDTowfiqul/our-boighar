@@ -106,12 +106,42 @@ AUTHOR_ALIASES = {
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "শাইখ মুহাম্মাদ সালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "শাইখ মুহাম্মাদ সালিহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ সালিহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ ছালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ সালেহ আল-মুনাজ্জেদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মদ বিন সালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মদ বিন সালেহ আল-মুনাজ্জিদ · অনুবাদ: মুহাম্মদ শামাউন আলী": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Muhammad Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Muhammad Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Muhammed Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Muhammad Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
 }
 
 
 # English slugs for share-safe (Facebook) author URLs
 AUTHOR_SLUGS = {
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)": "abdullah-jahangir",
+    "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ": "muhammad-salih-al-munajjid",
+}
+
+
+# Old variant author URLs redirect to the canonical English-slug profile.
+AUTHOR_REDIRECTS = {
+    "ড-খন্দকার-আব্দুল্লাহ-জাহাঙ্গীর": ("abdullah-jahangir", "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)"),
+    "ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর": ("abdullah-jahangir", "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)"),
+    "ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ": ("abdullah-jahangir", "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)"),
+    "মুহাম্মাদ-সালেহ-আল-মুনাজ্জিদ": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "শাইখ-মুহাম্মাদ-সালেহ-আল-মুনাজ্জিদ": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "শাইখ-মুহাম্মাদ-সালিহ-আল-মুনাজ্জিদ": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "মুহাম্মদ-বিন-সালেহ-আল-মুনাজ্জিদ-অনুবাদ-মুহাম্মদ-শামাউন-আলী": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "salih-al-munajjid": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "salih-al-munajjid-2": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
+    "sheikh-muhammed-salih-al-munajjid": ("muhammad-salih-al-munajjid", "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"),
 }
 
 
@@ -124,6 +154,8 @@ def slugify(name):
     # keep latin letters/digits and Bengali range; everything else -> dash
     s = re.sub(r"[^a-z0-9\u0980-\u09ff]+", "-", s)
     s = s.strip("-")
+    if len(s.encode("utf-8")) > 120:  # filesystem component limit
+        s = s.encode("utf-8")[:120].decode("utf-8", "ignore").rsplit("-", 1)[0]
     return s or "author"
 
 
@@ -170,6 +202,8 @@ def main():
     mapping = {}
     for name in ordered:
         slug = AUTHOR_SLUGS.get(name) or existing.get(name)
+        if slug and len(slug.encode("utf-8")) > 120:
+            slug = slugify(name)
         if slug and slug not in used:
             used[slug] = name
             mapping[name] = slug
@@ -222,6 +256,16 @@ def main():
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(content)
 
+    for old_slug, (new_slug, name) in AUTHOR_REDIRECTS.items():
+        d = os.path.join(AUTHORS_DIR, old_slug)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write("---\nlayout: default\ntitle: \"%s — লেখক\"\n"
+                    "permalink: /authors/%s/\n---\n"
+                    "<meta http-equiv=\"refresh\" content=\"0; url={{ '/authors/%s/' | relative_url }}\">\n"
+                    "<link rel=\"canonical\" href=\"{{ '/authors/%s/' | relative_url }}\">\n"
+                    "<p><a href=\"{{ '/authors/%s/' | relative_url }}\">%s — লেখক প্রোফাইল</a></p>\n"
+                    % (name, old_slug, new_slug, new_slug, new_slug, name))
     print("authors: %d, pages written to %s" % (len(authors), AUTHORS_DIR))
     print("slug map written to %s" % DATA_FILE)
     return 0
