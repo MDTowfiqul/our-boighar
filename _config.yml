@@ -14,9 +14,429 @@ collections:
     output: true
     permalink: /books/:name/
 
+# Stale files left in the repo by the 2027-01-01 catalogue sync (PR #81).
+# Deleting them needs one approval per file, so instead they are excluded
+# from the build here and (for books/pages) also marked unpublished via
+# defaults below. They must not appear in search.json, browse, home,
+# author/series pages or OPDS. The old Bible duplicate book is excluded
+# so books/pobitro-bible-poriciti-o-porjalocona/index.html (redirect to
+# pobitro-bible-porichiti-o-porjalochona) is the only page at that URL.
+# Safe to remove an entry here once its file is actually deleted.
+exclude:
+  - "_books/bharat-ovhijan-5.md"
+  - "_books/crusade-series-gaji-salah-uddin.md"
+  - "_books/dr-zakir-naik-lecture-somogro.md"
+  - "_books/hejazer-tufan-vol-1.md"
+  - "_books/hejazer-tufan-vol-2.md"
+  - "_books/hisnul-muslim.md"
+  - "_books/imandipta-dastan-samagra.md"
+  - "_books/islami-fiqah-vol-1.md"
+  - "_books/jadukor-o-jyotishir-golay-dharalo-torbari.md"
+  - "_books/kisrar-mukut.md"
+  - "_books/kitabut-tawhid-bengali.md"
+  - "_books/nanga-tolowar-vol-1-2.md"
+  - "_books/nanga-tolowar-vol-3-4.md"
+  - "_books/nanga-tolowar-vol-5.md"
+  - "_books/nanga-tolowar-vol-6.md"
+  - "_books/operation-aleppo.md"
+  - "_books/pobitro-bible-poriciti-o-porjalocona.md"
+  - "_books/quran-o-adhunik-biggyan.md"
+  - "_books/shoytaner-behesto-vol-1.md"
+  - "_books/sonabou.md"
+  - "_books/traveller-of-the-dark-night-andhar-raater-musafir.md"
+  - "_books/yusuf-bin-tashfin.md"
+  - "opds/author-dr-ali-muhammad-as-sallabi.xml"
+  - "opds/author-salih-al-munajjid.xml"
+  - "opds/author-sheikh-muhammed-salih-al-munajjid.xml"
+  - "opds/author-এনায়েতুল্লাহ-আলতামাশ.xml"
+  - "opds/author-এনায়েতুল্লাহ.xml"
+  - "opds/author-ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ.xml"
+  - "opds/author-মুহাম্মাদ-সালেহ-আল-মুনাজ্জিদ.xml"
+  - "opds/book-al-quraner-ovidhan.xml"
+  - "opds/book-arab-konnar-artonad.xml"
+  - "opds/book-bharat-ovhijan-1.xml"
+  - "opds/book-bharat-ovhijan-2.xml"
+  - "opds/book-bharat-ovhijan-3.xml"
+  - "opds/book-bharat-ovhijan-4.xml"
+  - "opds/book-bharat-ovhijan-5.xml"
+  - "opds/book-crusade-series-gaji-salah-uddin.xml"
+  - "opds/book-dr-zakir-naik-lecture-somogro.xml"
+  - "opds/book-hejazer-tufan-vol-1.xml"
+  - "opds/book-hejazer-tufan-vol-2.xml"
+  - "opds/book-hisnul-muslim.xml"
+  - "opds/book-imandipta-dastan-samagra.xml"
+  - "opds/book-islami-fiqah-vol-1.xml"
+  - "opds/book-jadukor-o-jyotishir-golay-dharalo-torbari.xml"
+  - "opds/book-khadija-ra-somporke-150-shikkhaniyo-ghotona.xml"
+  - "opds/book-kisrar-mukut.xml"
+  - "opds/book-kitabut-tawhid-bengali.xml"
+  - "opds/book-nanga-tolowar-vol-1-2.xml"
+  - "opds/book-nanga-tolowar-vol-3-4.xml"
+  - "opds/book-nanga-tolowar-vol-5.xml"
+  - "opds/book-nanga-tolowar-vol-6.xml"
+  - "opds/book-omar-ra-somporke-150-shikkhaniyo-ghotona.xml"
+  - "opds/book-operation-aleppo.xml"
+  - "opds/book-pobitro-bible-poriciti-o-porjalocona.xml"
+  - "opds/book-quran-o-adhunik-biggyan.xml"
+  - "opds/book-shoytaner-behesto-vol-1.xml"
+  - "opds/book-sonabou.xml"
+  - "opds/book-traveller-of-the-dark-night-andhar-raater-musafir.xml"
+  - "opds/book-usman-ra-somporke-150-shikkhaniyo-ghotona.xml"
+  - "opds/book-yusuf-bin-tashfin.xml"
+  - "authors/অধ্যক্ষ-এ-কিউ-এম-আবদুল-হাকীম-আল-মাদানী-ও-ড-মুহাম্মাদ-আবদুস-সামাদ/index.html"
+  - "authors/আল্লামা-মুহাম্মাদ-আল-আমীন-আশ-শানক্বীতী-অনুবাদ-মুহাম্মাদ-আবদুল্লাহ-আল-কাফী/index.html"
+  - "authors/আল্লামা-শাইখ-আব্দুর-রহমান-ইবন-নাসির-ইবন-সা-দী-আত-তামীমী-আন-নাজদী-আল-হাম্বলী/index.html"
+  - "authors/আল্লামা-শাইখ-মুহাম্মাদ-ইব্-ন-সালেহ্-আল-উসাইমীন/index.html"
+  - "authors/আহমদ-আবদুল-আলী-তাহতাভী/index.html"
+  - "authors/ইবনে-হিশাম/index.html"
+  - "authors/ইলমী-গবেষণা-ডীনশীপ-ইসলামী-বিশ্ববিদ্যালয়-মদিনা-মুনাওয়ারা/index.html"
+  - "authors/এনায়েতুল্লাহ-আলতামাশ/index.html"
+  - "authors/এনায়েতুল্লাহ/index.html"
+  - "authors/ড-জাকির-নায়েক-বক্তৃতা-সংকলন/index.html"
+  - "authors/ড-মরিস-বুকাইলি-রূপান্তর-খন্দকার-মাশহুদ-উল-হাছান/index.html"
+  - "authors/ডঃ-মরিস-বুকাইলি-ডঃ-কিথ-এল-মূর-গ্যারি-মিলার/index.html"
+  - "authors/ডক্টর-সাদ-ইবনে-নাসির-ইবনে-আব্দুল-আযিয-আশ-শাসরী/index.html"
+  - "authors/নসীম-হিজাযী/index.html"
+  - "authors/ফজলে-রাব্বী-ও-মুহাম্মদ-গোলাম-মোস্তাফা/index.html"
+  - "authors/বিশিষ্ট-উলামায়ে-কেরাম-সংকলন-আব্দুল-আলীম-ইবনে-কাওছার-মাদানী/index.html"
+  - "authors/মাওলানা-নাসীম-আরাফাত/index.html"
+  - "authors/মাওলানা-মুহাম্মাদ-তাকী-উসমানী-মাওলানা-সাঈদ-আহমদ-পালনপুরী/index.html"
+  - "authors/মাওলানা-শাহ-হাকীম-মুহাম্মদ-আখতার-অনুবাদ-মাওলানা-আব্দুল-মতিন-বিন-হুসাইন/index.html"
+  - "authors/মুফতি-মুহাম্মাদ-নু-মান-আবুল-বাশার-ও-মাওলানা-আলী-হাসান-তৈয়ব/index.html"
+  - "authors/মুয়াল্লীমা-মোরশেদা-বেগম/index.html"
+  - "authors/মুস্তফা-মুহাম্মদ-আবুল-মা-আতী-অনুবাদ-শাইখ-আবদুর-রহমান-বিন-মোবারক-আলী/index.html"
+  - "authors/মুহিউদ্দীন-খান/index.html"
+  - "authors/মোঃ-নূরুল-ইসলাম-মণি-ডা-হুমায়ুন-কবীর-মোহাম্মদ-বিপ্লব/index.html"
+  - "authors/রহমতুল্লাহ-কিরানভী-সংক্ষেপণ-মুহাম্মদ-আহমদ-মালকাবী/index.html"
+  - "authors/শাইখ-আবদুল-কারীম-পারেখ/index.html"
+  - "authors/শাইখ-আব্দুর-রহমান-নাসির-আস-সা-দী-বাংলা-অনুবাদ-মোঃ-তরিকুল-ইসলাম/index.html"
+  - "authors/শাইখ-আব্দুর-রাহমান-বিন-হাসান-বিন-মুহাম্মাদ-বিন-আব্দুল-ওয়াহাব-রহ/index.html"
+  - "authors/শাইখ-আব্দুল-আযীয-ইবন-আব্দুল্লাহ-ইবন-বায-রাহিমাহুল্লাহ/index.html"
+  - "authors/শাইখ-ওয়াহীদ-বিন-আব্দুস-সালাম-বালী/index.html"
+  - "authors/শাইখ-বিন-বায-ইবন-উসাইমীন-প্রমুখ-অনুবাদ-জাকেরুল্লাহ-আবুল-খায়ের/index.html"
+  - "authors/শাইখ-মুহাম্মদ-ইবনে-আব্দুল-ওয়াহহাব-রহ/index.html"
+  - "authors/শাইখ-যাইনুদ্দীন-আব্দুর-রহমান-ইবনে-রজব-আল-হাম্বলী-রহ/index.html"
+  - "authors/শাইখুল-ইসলাম-মুহাম্মাদ-ইবন-আব্দুল-ওয়াহহাব-রহ/index.html"
+  - "authors/শাইখুল-হাদীস-আল্লামা-সফিউর-রহমান-মুবারকপুরী-রহঃ/index.html"
+  - "authors/শামীম-রেজায়ী-মূল-গ্রন্থ-রিয়াদুস-সালেহীন-ইমাম-নববী/index.html"
+  - "authors/শায়খ-আব্দুল-আযীয-ইব্-ন-আব্দুল্লাহ-ইব্-ন-বায-রাহিমাহুল্লাহ/index.html"
+  - "authors/সালেহ-ইবনে-আব্দুর-রহমান-আল-হুসাইন-অনুবাদ-আব্দুল্লাহ-আল-মামুন-আল-আযহারী/index.html"
+  - "series/150-shikkhaniyo-ghatona/index.html"
+  - "series/bharat-ovhijan/index.html"
+  - "series/hejazer-tufan/index.html"
+  - "series/nanga-tolowar/index.html"
+  - "series/riyadus-saleheen/index.html"
+  # stale book basenames (collection-entry matching)
+  - "**/bharat-ovhijan-5.md"
+  - "**/crusade-series-gaji-salah-uddin.md"
+  - "**/dr-zakir-naik-lecture-somogro.md"
+  - "**/hejazer-tufan-vol-1.md"
+  - "**/hejazer-tufan-vol-2.md"
+  - "**/hisnul-muslim.md"
+  - "**/imandipta-dastan-samagra.md"
+  - "**/islami-fiqah-vol-1.md"
+  - "**/jadukor-o-jyotishir-golay-dharalo-torbari.md"
+  - "**/kisrar-mukut.md"
+  - "**/kitabut-tawhid-bengali.md"
+  - "**/nanga-tolowar-vol-1-2.md"
+  - "**/nanga-tolowar-vol-3-4.md"
+  - "**/nanga-tolowar-vol-5.md"
+  - "**/nanga-tolowar-vol-6.md"
+  - "**/operation-aleppo.md"
+  - "**/pobitro-bible-poriciti-o-porjalocona.md"
+  - "**/quran-o-adhunik-biggyan.md"
+  - "**/shoytaner-behesto-vol-1.md"
+  - "**/sonabou.md"
+  - "**/traveller-of-the-dark-night-andhar-raater-musafir.md"
+  - "**/yusuf-bin-tashfin.md"
+
 defaults:
   - scope:
       path: ""
       type: "books"
     values:
       layout: "book"
+  # Stale catalogue-sync leftovers: unpublished, so they are absent from
+  # site.books (search/browse/home) and produce no output page.
+  - scope:
+      path: "_books/bharat-ovhijan-5.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/crusade-series-gaji-salah-uddin.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/dr-zakir-naik-lecture-somogro.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/hejazer-tufan-vol-1.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/hejazer-tufan-vol-2.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/hisnul-muslim.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/imandipta-dastan-samagra.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/islami-fiqah-vol-1.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/jadukor-o-jyotishir-golay-dharalo-torbari.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/kisrar-mukut.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/kitabut-tawhid-bengali.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/nanga-tolowar-vol-1-2.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/nanga-tolowar-vol-3-4.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/nanga-tolowar-vol-5.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/nanga-tolowar-vol-6.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/operation-aleppo.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/pobitro-bible-poriciti-o-porjalocona.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/quran-o-adhunik-biggyan.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/shoytaner-behesto-vol-1.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/sonabou.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/traveller-of-the-dark-night-andhar-raater-musafir.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "_books/yusuf-bin-tashfin.md"
+      type: "books"
+    values:
+      published: false
+  - scope:
+      path: "authors/অধ্যক্ষ-এ-কিউ-এম-আবদুল-হাকীম-আল-মাদানী-ও-ড-মুহাম্মাদ-আবদুস-সামাদ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/আল্লামা-মুহাম্মাদ-আল-আমীন-আশ-শানক্বীতী-অনুবাদ-মুহাম্মাদ-আবদুল্লাহ-আল-কাফী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/আল্লামা-শাইখ-আব্দুর-রহমান-ইবন-নাসির-ইবন-সা-দী-আত-তামীমী-আন-নাজদী-আল-হাম্বলী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/আল্লামা-শাইখ-মুহাম্মাদ-ইব্-ন-সালেহ্-আল-উসাইমীন/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/আহমদ-আবদুল-আলী-তাহতাভী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ইবনে-হিশাম/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ইলমী-গবেষণা-ডীনশীপ-ইসলামী-বিশ্ববিদ্যালয়-মদিনা-মুনাওয়ারা/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/এনায়েতুল্লাহ-আলতামাশ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/এনায়েতুল্লাহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ড-জাকির-নায়েক-বক্তৃতা-সংকলন/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ড-মরিস-বুকাইলি-রূপান্তর-খন্দকার-মাশহুদ-উল-হাছান/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ডঃ-মরিস-বুকাইলি-ডঃ-কিথ-এল-মূর-গ্যারি-মিলার/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ডক্টর-সাদ-ইবনে-নাসির-ইবনে-আব্দুল-আযিয-আশ-শাসরী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/নসীম-হিজাযী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/ফজলে-রাব্বী-ও-মুহাম্মদ-গোলাম-মোস্তাফা/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/বিশিষ্ট-উলামায়ে-কেরাম-সংকলন-আব্দুল-আলীম-ইবনে-কাওছার-মাদানী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মাওলানা-নাসীম-আরাফাত/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মাওলানা-মুহাম্মাদ-তাকী-উসমানী-মাওলানা-সাঈদ-আহমদ-পালনপুরী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মাওলানা-শাহ-হাকীম-মুহাম্মদ-আখতার-অনুবাদ-মাওলানা-আব্দুল-মতিন-বিন-হুসাইন/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মুফতি-মুহাম্মাদ-নু-মান-আবুল-বাশার-ও-মাওলানা-আলী-হাসান-তৈয়ব/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মুয়াল্লীমা-মোরশেদা-বেগম/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মুস্তফা-মুহাম্মদ-আবুল-মা-আতী-অনুবাদ-শাইখ-আবদুর-রহমান-বিন-মোবারক-আলী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মুহিউদ্দীন-খান/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/মোঃ-নূরুল-ইসলাম-মণি-ডা-হুমায়ুন-কবীর-মোহাম্মদ-বিপ্লব/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/রহমতুল্লাহ-কিরানভী-সংক্ষেপণ-মুহাম্মদ-আহমদ-মালকাবী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-আবদুল-কারীম-পারেখ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-আব্দুর-রহমান-নাসির-আস-সা-দী-বাংলা-অনুবাদ-মোঃ-তরিকুল-ইসলাম/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-আব্দুর-রাহমান-বিন-হাসান-বিন-মুহাম্মাদ-বিন-আব্দুল-ওয়াহাব-রহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-আব্দুল-আযীয-ইবন-আব্দুল্লাহ-ইবন-বায-রাহিমাহুল্লাহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-ওয়াহীদ-বিন-আব্দুস-সালাম-বালী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-বিন-বায-ইবন-উসাইমীন-প্রমুখ-অনুবাদ-জাকেরুল্লাহ-আবুল-খায়ের/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-মুহাম্মদ-ইবনে-আব্দুল-ওয়াহহাব-রহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখ-যাইনুদ্দীন-আব্দুর-রহমান-ইবনে-রজব-আল-হাম্বলী-রহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখুল-ইসলাম-মুহাম্মাদ-ইবন-আব্দুল-ওয়াহহাব-রহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শাইখুল-হাদীস-আল্লামা-সফিউর-রহমান-মুবারকপুরী-রহঃ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শামীম-রেজায়ী-মূল-গ্রন্থ-রিয়াদুস-সালেহীন-ইমাম-নববী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/শায়খ-আব্দুল-আযীয-ইব্-ন-আব্দুল্লাহ-ইব্-ন-বায-রাহিমাহুল্লাহ/index.html"
+    values:
+      published: false
+  - scope:
+      path: "authors/সালেহ-ইবনে-আব্দুর-রহমান-আল-হুসাইন-অনুবাদ-আব্দুল্লাহ-আল-মামুন-আল-আযহারী/index.html"
+    values:
+      published: false
+  - scope:
+      path: "series/150-shikkhaniyo-ghatona/index.html"
+    values:
+      published: false
+  - scope:
+      path: "series/bharat-ovhijan/index.html"
+    values:
+      published: false
+  - scope:
+      path: "series/hejazer-tufan/index.html"
+    values:
+      published: false
+  - scope:
+      path: "series/nanga-tolowar/index.html"
+    values:
+      published: false
+  - scope:
+      path: "series/riyadus-saleheen/index.html"
+    values:
+      published: false
