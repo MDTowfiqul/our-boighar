@@ -1,17 +1,22 @@
 ---
 book_id: "quran-odhyaner-mulniti"
 title: "কুরআন অধ্যয়নের মূলনীতি"
-title_en: "Principles of Studying the Quran"
+title_en: "কুরআন অধ্যয়নের মূলনীতি"
 author: "সাইয়েদ আবুল হাসান আলী নদভী"
-creator: "মোঃ তৌফিকুল ইসলাম"
-category: "Qur'an"
-categories: ["Qur'an"]
+creator: "Our Boighar"
+category: "কুরআন"
+categories: ["কুরআন"]
 language: "bn"
 language_label: "Bengali"
 alphabet: "ক"
-cover: "/img/cover-quran-odhyaner-mulniti.jpg"
-file: "/books/quran-odhyaner-mulniti.epub"
+cover: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/quran-odhyaner-mulniti/cover.jpg?v=1798693502581"
+file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/quran-odhyaner-mulniti/full.epub"
 format: "EPUB"
-file_size: "0.8 MB"
+file_size: "0.19 MB"
+summary_file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/quran-odhyaner-mulniti/summary.epub"
+quiz_count: 100
+publisher: "বইঘর"
+publisher_en: "Boighor"
 ---
-কুরআন কীভাবে পড়তে, বুঝতে ও তা থেকে উপকৃত হতে হয় — তার মূলনীতি নিয়ে সাইয়েদ আবুল হাসান আলী নদভীর গ্রন্থ। অনুবাদ করেছেন মুহাম্মদ যাইনুল আবিদীন। কুরআন অধ্যয়নের সঠিক পদ্ধতি জানতে চাওয়া পাঠকদের জন্য সহজ ও নির্ভরযোগ্য একটি বই।
+
+কুরআন অধ্যয়নের মূলনীতি — সাইয়েদ আবুল হাসান আলী নদভী. Our Boighar final digital edition: full book, summary and sectioned quiz. Editorial note: summary is an editorial condensation, not the author's own writing; no Arabic or references invented.

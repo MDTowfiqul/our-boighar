@@ -1,222 +1,474 @@
 {
  "abu-bakar-ra-150-shikkhaniyo-ghatona": {
-  "quiz_count": 80,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 80
+ },
+ "ahlus-sunnah-wal-jamaater-aqeedar-mulniti": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "ahmad-deedat-rochonaboli": {
-  "quiz_count": 50,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 50
  },
  "al-bidayah-wan-nihayah-vol-1": {
-  "quiz_count": 150,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 150
  },
  "al-bidayah-wan-nihayah-vol-10": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-11": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-12": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-13": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-14": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-2": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-3": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-4": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-5": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-6": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-7": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-8": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "al-bidayah-wan-nihayah-vol-9": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "al-fiqhul-akbar-bonganubad-o-bekkha": {
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "al-mauzuat": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "al-quran-bangla-onubad-muhiuddin-khan": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "al-quran-ek-mohabismoy": {
+  "has_summary": true,
+  "quiz_count": 80
  },
  "al-qurane-narider-25-sura": {
-  "quiz_count": 60,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "ali-ibn-abi-talib-vol-1": {
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "ali-ibn-abi-talib-vol-2": {
+  "has_summary": true,
+  "quiz_count": 120
  },
  "ali-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 72,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 72
+ },
+ "allahor-pothe-dawat": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "allahr-bhoye-kada": {
-  "quiz_count": 84,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 84
  },
  "amader-jiboner-uddeshya-ki": {
-  "quiz_count": 84,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 84
+ },
+ "ami-tawba-korte-chai-kintu": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "ashabe-rasuler-jibonkotha-vol-1": {
-  "quiz_count": 100,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 100
  },
  "ashabe-rasuler-jibonkotha-vol-2": {
-  "quiz_count": 150,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 150
  },
  "ashabe-rasuler-jibonkotha-vol-3": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "ashabe-rasuler-jibonkotha-vol-4": {
-  "quiz_count": 150,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 150
  },
  "ashabe-rasuler-jibonkotha-vol-5": {
-  "quiz_count": 100,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 100
  },
  "ashabe-rasuler-jibonkotha-vol-6": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "ashokti-somaj-dhongser-hatiyar": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "asma-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 72,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 72
+ },
+ "attosamalochona": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "ayesha-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 70,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 70
+ },
+ "bangladeshe-ushor": {
+  "has_summary": true,
+  "quiz_count": 50
+ },
+ "bestotar-e-juge-ilm-onneshon": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "biyer-age-o-pore-sukhi-poribar": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "dealing-with-worries-and-stress": {
+  "has_summary": true,
+  "quiz_count": 40
+ },
+ "deeds-of-the-heart-ontorer-amol": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "developing-khushoo-in-salaah": {
+  "has_summary": true,
+  "quiz_count": 50
+ },
+ "diseases-of-the-heart-ontorer-rog": {
+  "has_summary": true,
+  "quiz_count": 120
  },
  "dr-zakir-naik-lecture-somogro-combined": {
-  "quiz_count": 250,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 250
  },
  "dua-kobuler-shorto": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "duniyar-mohe-porben-na": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "ehyaus-sunan-revival-of-sunnah": {
+  "has_summary": true,
+  "quiz_count": 150
  },
  "fatema-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 36,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 36
+ },
+ "fiqhus-sunani-wal-asar-vol-1": {
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "fiqhus-sunani-wal-asar-vol-2": {
+  "has_summary": true,
+  "quiz_count": 200
+ },
+ "fiqhus-sunani-wal-asar-vol-3": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "forbidden": {
+  "has_summary": true,
+  "quiz_count": 100
  },
  "hadise-kudsi-100": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "hadiser-name-jaliyati": {
+  "has_summary": true,
+  "quiz_count": 250
  },
  "hasi-kanna-jikir": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
  },
  "hindudhormo-ebong-islam": {
-  "quiz_count": 70,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 70
  },
  "hotash-hoben-na": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "i-want-to-repent-but": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "iman-durbolotar-alamot-karon-o-chikitsa": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "imaner-77-shakha": {
-  "quiz_count": 80,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 80
  },
  "islam-objections-bn": {
-  "quiz_count": 30,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 30
+ },
+ "islam-qa-fatwa": {
+  "has_summary": true,
+  "quiz_count": 130
+ },
+ "islamer-name-jongibad": {
+  "has_summary": true,
+  "quiz_count": 200
+ },
+ "islami-aqeeda": {
+  "has_summary": true,
+  "quiz_count": 250
  },
  "islami-fiqah": {
-  "quiz_count": 165,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 165
+ },
+ "izharul-haq-vol-1": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "izharul-haq-vol-2": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "izharul-haq-vol-3": {
+  "has_summary": true,
+  "quiz_count": 80
+ },
+ "jamayat-o-oikkyo": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "jannati-20-romoni": {
-  "quiz_count": 72,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 72
+ },
+ "je-sokal-haramke-manush-halka-mone-kore": {
+  "has_summary": true,
+  "quiz_count": 70
+ },
+ "jhogra-bibad-korben-na": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "jiggasaa-o-jabab-vol-2": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "jiggasaa-o-jabab-vol-3": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "jiggasaa-o-jabab-vol-4": {
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "jiggasaa-o-jabab-vol-5": {
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "jiggasha-o-jobab-vol-1": {
+  "has_summary": true,
+  "quiz_count": 100
  },
  "jishu-ki-sottiyi-krushbiddho-hoyechilen": {
-  "quiz_count": 30,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 30
  },
  "keno-poschimara-islam-grohon-korche": {
-  "quiz_count": 84,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 84
  },
  "khadija-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 40,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 40
+ },
+ "khutbatul-islam": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "kitabul-mokaddos-injil-sharif-o-isayi-dhormo": {
+  "has_summary": true,
+  "quiz_count": 160
  },
  "lokman-upodesh": {
-  "quiz_count": 70,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 70
+ },
+ "matters-related-to-fasting": {
+  "has_summary": true,
+  "quiz_count": 50
+ },
+ "muharram-and-aashooraa": {
+  "has_summary": true,
+  "quiz_count": 30
+ },
+ "munafiki-porihar-korun": {
+  "has_summary": true,
+  "quiz_count": 70
  },
  "netritto-gupto-rohossho": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "pobitro-bible-porichiti-o-porjalochona": {
+  "has_summary": true,
+  "quiz_count": 200
  },
  "poribesh-o-shastho-biggyane-muhammad": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
+ },
+ "poshak-porda-o-deho-sojja": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "probrittir-onushoron-korben-na": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "quran-hadis-dua-365-diner-diary": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "quran-o-adhunik-biggan-zakir-naik": {
-  "quiz_count": 30,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 30
+ },
+ "quran-odhyaner-mulniti": {
+  "has_summary": true,
+  "quiz_count": 100
+ },
+ "rahe-belayat": {
+  "has_summary": true,
+  "quiz_count": 120
  },
  "ramadaner-60-shikkha": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
  },
  "rasul-24-ghonta": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "riyadus-saleheen-vol-1": {
+  "has_summary": true,
+  "quiz_count": 150
+ },
+ "riyadus-saleheen-vol-2": {
+  "has_summary": true,
+  "quiz_count": 150
+ },
+ "ruling-on-participating-in-non-muslim-religious": {
+  "has_summary": true,
+  "quiz_count": 40
+ },
+ "salate-ekagroto-orjoner-33ti-upay": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "save-your-family-before-they-burn": {
+  "has_summary": true,
+  "quiz_count": 50
  },
  "shobde-shobde-hisnul-muslim": {
-  "quiz_count": 96,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 96
+ },
+ "sirat-ibn-hisham": {
+  "has_summary": true,
+  "quiz_count": 150
+ },
+ "stories-of-repentance": {
+  "has_summary": true,
+  "quiz_count": 50
+ },
+ "the-muslim-home-40-recommendations": {
+  "has_summary": true,
+  "quiz_count": 50
+ },
+ "the-prophets-methods-for-correcting-peoples": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "things-that-destroy-the-heart-antor-bidhongshi": {
+  "has_summary": true,
+  "quiz_count": 60
  },
  "umar-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 70,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 70
  },
  "usman-ra-somporke-150ti-sikkhonio-ghatona": {
-  "quiz_count": 70,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 70
  },
  "usul-at-tafsir-quran-bojhar-mulniti": {
-  "quiz_count": 120,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 120
  },
  "vocabulary-holy-quran": {
-  "quiz_count": 132,
-  "has_summary": true
+  "has_summary": true,
+  "quiz_count": 132
+ },
+ "vul-songshodhone-nababi-poddhoti": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "weakness-of-faith": {
+  "has_summary": true,
+  "quiz_count": 60
+ },
+ "which-son-prophet-ibrahim-was": {
+  "has_summary": true,
+  "quiz_count": 30
  }
 }

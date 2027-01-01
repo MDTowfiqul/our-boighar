@@ -45,11 +45,31 @@ SERIES_OVERRIDES = {
 }
 
 
+# Duplicate old-slug entries folded into the canonical final slug:
+# never write them back into the static catalogue.
+DUPLICATE_SLUGS = {
+    "pobitro-bible-poriciti-o-porjalocona": "pobitro-bible-porichiti-o-porjalochona",
+}
+
 AUTHOR_ALIASES = {
     "ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
     "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)": "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)",
+    "শাইখ মুহাম্মাদ সালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "শাইখ মুহাম্মাদ সালিহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ সালিহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ ছালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মাদ সালেহ আল-মুনাজ্জেদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মদ বিন সালেহ আল-মুনাজ্জিদ": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "মুহাম্মদ বিন সালেহ আল-মুনাজ্জিদ · অনুবাদ: মুহাম্মদ শামাউন আলী": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Muhammad Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Muhammad Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Muhammed Salih Al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Muhammad Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
+    "Sheikh Salih al-Munajjid": "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ",
 }
 
 
@@ -135,13 +155,16 @@ def patch_existing(path, b):
 
 
 def main():
-    with urllib.request.urlopen(API + "/api/catalogue/dynamic", timeout=30) as r:
-        data = json.load(r)
+    if len(sys.argv) > 1:  # local copy of /api/catalogue/dynamic JSON
+        data = json.load(open(sys.argv[1], encoding="utf-8"))
+    else:
+        with urllib.request.urlopen(API + "/api/catalogue/dynamic", timeout=30) as r:
+            data = json.load(r)
     changed = []
     final_books = {
         b["slug"]: {"quiz_count": int(b.get("quiz_count") or 0),
                     "has_summary": bool(b.get("summary_url"))}
-        for b in data.get("books", []) if b.get("full_url")
+        for b in data.get("books", []) if b.get("full_url") and b["slug"] not in DUPLICATE_SLUGS
     }
     fb_path = os.path.join(os.path.dirname(os.path.dirname(
         os.path.abspath(__file__))), "_data", "final_books.json")
@@ -152,6 +175,8 @@ def main():
         open(fb_path, "w", encoding="utf-8").write(fb_new)
         changed.append(("updated", "_data/final_books.json"))
     for b in data.get("books", []):
+        if b["slug"] in DUPLICATE_SLUGS:
+            continue
         if b["slug"] in SERIES_OVERRIDES and not b.get("series"):
             b = {**b, "series": "১৫০টি শিক্ষণীয় ঘটনা",
                  "series_en": "150 Shikkhaniyo Ghatona",
@@ -205,7 +230,15 @@ def main():
         if old != new:
             open(path, "w", encoding="utf-8").write(new)
             changed.append(("updated" if old else "added", path))
-    for slug in data.get("removed_slugs", []):
+    for slug in list(data.get("removed_slugs", [])) + list(DUPLICATE_SLUGS):
+        if slug in DUPLICATE_SLUGS:
+            recent = os.path.join(os.path.dirname(fb_path), "recent.yml")
+            if os.path.exists(recent):
+                lines = open(recent, encoding="utf-8").read().splitlines(True)
+                kept = [l for l in lines if l.strip() not in ("- " + slug, slug)]
+                if kept != lines:
+                    open(recent, "w", encoding="utf-8").write("".join(kept))
+                    changed.append(("updated", "_data/recent.yml"))
         path = f"_books/{slug}.md"
         if os.path.exists(path):
             os.remove(path)

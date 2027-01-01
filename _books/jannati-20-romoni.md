@@ -1,18 +1,20 @@
 ---
 book_id: "jannati-20-romoni"
-title: "জান্নাতী ২০ রমণী – মুয়াল্লীমা মোরশেদা বেগম"
+title: "জান্নাতী ২০ রমণী"
 title_en: "Jannati 20 Romoni"
-author: "মুয়াল্লীমা মোরশেদা বেগম"
-creator: "ইসলামিক ইপাব ও মোবি ক্রিয়েটর টিম"
-category: "Biography"
-categories: ["Biography", "Women"]
+author: "মুসাল্লীমা মোরশেদা বেগম"
+creator: "Our Boighar"
+category: "Islamic Biography"
+categories: ["Islamic Biography"]
 language: "bn"
 language_label: "Bengali"
 alphabet: "জ"
-cover: "/img/cover-jannati-20-romoni.jpg"
-file: "/books/jannati-20-romoni.epub"
+cover: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/jannati-20-romoni/cover.jpg?v=1798338880121"
+file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/jannati-20-romoni/full.epub"
 format: "EPUB"
-file_size: "0.35 MB"
+file_size: "0.32 MB"
+summary_file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/jannati-20-romoni/summary.epub"
+quiz_count: 72
 ---
 
-জান্নাতী ২০ রমণী — মুয়াল্লীমা মোরশেদা বেগমের রচনা; জান্নাতের সুসংবাদপ্রাপ্ত ও আদর্শিক জীবন যাপনকারী ২০ জন মহিলা সাহাবী ও মহীয়সী নারীর জীবনী (প্রকাশকাল ২০১১)।
+কুরআন ও হাদীসের আলোকে জান্নাতী রমণীদের জীবনী। সংকলনে মুসাল্লীমা মোরশেদা বেগম, সম্পাদনায় মুফতি মুহাম্মদ আবুল কাসেম গাজী ও হাফেজ মাওঃ আরিফ হোসাইন। পিস পাবলিকেশন, ঢাকা, অক্টোবর ২০১১। Our Boighar ডিজিটাল সংস্করণ: পূর্ণ বই, সংক্ষেপিত সংস্করণ ও অংশভিত্তিক কুইজসহ।

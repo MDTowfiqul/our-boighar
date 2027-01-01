@@ -1,18 +1,20 @@
 ---
 book_id: "ashokti-somaj-dhongser-hatiyar"
-title: "আসক্তি: সমাজ ধ্বংসের হাতিয়ার"
-title_en: "Ashokti Somaj Dhongser Hatiyar"
+title: "অন্তর বিধ্বংসী বিষয়: আসক্তি"
+title_en: "অন্তর বিধ্বংসী বিষয়: আসক্তি"
 author: "মুহাম্মাদ সালেহ আল-মুনাজ্জিদ"
-creator: "ইসলামিক ইপাব ও মোবি ক্রিয়েটর টিম"
-category: "Spirituality"
-categories: ["Spirituality", "Manners & Character"]
+creator: "Our Boighar"
+category: "Akhlaq"
+categories: ["Akhlaq"]
 language: "bn"
 language_label: "Bengali"
-alphabet: "আ"
-cover: "/img/cover-ashokti-somaj-dhongser-hatiyar.jpg"
-file: "/books/ashokti-somaj-dhongser-hatiyar.epub"
+alphabet: "অ"
+cover: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/ashokti-somaj-dhongser-hatiyar/cover.jpg?v=1798693600417"
+file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/ashokti-somaj-dhongser-hatiyar/full.epub"
 format: "EPUB"
 file_size: "0.09 MB"
+summary_file: "https://our-boighar-api.towfiqulislam1010.workers.dev/api/files/ashokti-somaj-dhongser-hatiyar/summary.epub"
+quiz_count: 60
 ---
 
-আসক্তি: সমাজ ধ্বংসের হাতিয়ার — মুহাম্মাদ সালেহ আল-মুনাজ্জিদের অন্তর-বিধ্বংসী বিষয়সমূহ সিরিজের পুস্তিকা: কামনা-বাসনা ও আসক্তি কীভাবে ব্যক্তি ও সমাজকে ধ্বংস করে এবং কুরআন-সুন্নাহর আলোকে তা থেকে বাঁচার উপায়।
+অন্তর বিধ্বংসী বিষয়: আসক্তি — মুহাম্মাদ সালেহ আল-মুনাজ্জেদ. Our Boighar final digital edition: full book, summary and sectioned quiz. Editorial note: summary is an editorial condensation, not the author's own writing; no Arabic or references invented.
