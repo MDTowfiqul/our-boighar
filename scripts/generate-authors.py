@@ -109,6 +109,12 @@ AUTHOR_ALIASES = {
 }
 
 
+# English slugs for share-safe (Facebook) author URLs
+AUTHOR_SLUGS = {
+    "ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)": "abdullah-jahangir",
+}
+
+
 def canonical_author(name):
     return AUTHOR_ALIASES.get(" ".join(str(name or "").split()), name)
 
@@ -163,7 +169,7 @@ def main():
     used = {}
     mapping = {}
     for name in ordered:
-        slug = existing.get(name)
+        slug = AUTHOR_SLUGS.get(name) or existing.get(name)
         if slug and slug not in used:
             used[slug] = name
             mapping[name] = slug

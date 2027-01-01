@@ -51,7 +51,7 @@ const jah = mergeBooks([
 const jg = groupProfiles(jah, 'writer');
 assert.strictEqual(jg.length, 1, 'all Jahangir variants one profile');
 assert.strictEqual(jg[0].books.length, 5);
-assert.strictEqual(jg[0].slug, 'ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ');
+assert.strictEqual(jg[0].slug, 'abdullah-jahangir');
 assert.strictEqual(profileBooks(jah, 'writer', null, 'ড. খন্দকার আব্দুল্লাহ জাহাঙ্গীর').books.length, 5);
 
 console.log('profiles-dynamic: all assertions passed');
@@ -67,7 +67,7 @@ const tr = mergeBooks([
   { slug: 'pobitro-bible-porichiti-o-porjalochona', title: 'Bible', author: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর' },
 ] }, {}, { 'al-fiqhul-akbar-bonganubad-o-bekkha': { translator: 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)' } });
 assert.strictEqual(tr.filter(b => b.slug.includes('pobitro')).length, 1, 'duplicate Bible folded');
-const jp = profileBooks(tr, 'writer', 'ড-খোন্দকার-আব্দুল্লাহ-জাহাঙ্গীর-রহ');
+const jp = profileBooks(tr, 'writer', 'abdullah-jahangir');
 assert.strictEqual(jp.books.length, 4, '3 translator books + Bible in Jahangir profile');
 assert.strictEqual(profileBooks(tr, 'writer', null, 'রাহমাতুল্লাহ কীরানবী').books.length, 1, 'original author keeps book');
 console.log('translator grouping: passed');

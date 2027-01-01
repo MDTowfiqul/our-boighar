@@ -30,6 +30,10 @@
     'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহঃ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)',
     'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রাহিমাহুল্লাহ)': 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)'
   };
+  var AUTHOR_SLUGS = {
+    'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (রহ.)': 'abdullah-jahangir'
+  };
+  function authorSlug(name) { return AUTHOR_SLUGS[canonicalAuthor(name)] || slugify(name); }
   function canonicalAuthor(name) {
     var n = String(name || '').trim().replace(/\s+/g, ' ');
     return AUTHOR_ALIASES[n] || n;
@@ -107,7 +111,7 @@
       var seen = {};
       names.forEach(function (name) {
         if (!name) return;
-        var slug = kind === 'publisher' ? publisherSlug(b) : slugify(name);
+        var slug = kind === 'publisher' ? publisherSlug(b) : authorSlug(name);
         if (!slug || seen[slug]) return;
         seen[slug] = 1;
         if (!groups[slug]) groups[slug] = {
@@ -132,7 +136,7 @@
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { mergeBooks: mergeBooks, groupProfiles: groupProfiles,
-      profileBooks: profileBooks, slugify: slugify, cleanPublisher: cleanPublisher, canonicalAuthor: canonicalAuthor };
+      profileBooks: profileBooks, slugify: slugify, cleanPublisher: cleanPublisher, canonicalAuthor: canonicalAuthor, authorSlug: authorSlug };
     return;
   }
 
@@ -192,8 +196,9 @@
         index.innerHTML = groups.map(function (g) {
           var href = base + (kind === 'publisher'
             ? '/publishers/' + g.slug + '/'
-            : '/profile/?type=writer&slug=' + encodeURIComponent(g.slug) +
-              '&name=' + encodeURIComponent(g.name));
+            : (AUTHOR_SLUGS[g.name] ? '/authors/' + AUTHOR_SLUGS[g.name] + '/'
+              : '/profile/?type=writer&slug=' + encodeURIComponent(g.slug) +
+              '&name=' + encodeURIComponent(g.name)));
           var cover = (g.books[0] && g.books[0].cover) || '';
           return '<a href="' + esc(href) + '" class="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-4 shadow-sm flex items-center gap-3">' +
             (cover ? '<img src="' + esc(cover) + '" alt="" class="w-11 aspect-[2/3] object-cover rounded shadow">' : '') +

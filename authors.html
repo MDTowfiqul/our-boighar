@@ -25,12 +25,12 @@ permalink: /authors/
     {% for g in ag %}
     {% assign aslug = site.data.author_slugs[g.name] %}
     <div class="author-card bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-2xl p-4 shadow-sm flex items-center gap-3" data-name="{{ g.name | downcase }}">
-      <a href="{% if aslug %}{{ '/authors/' | relative_url }}{{ aslug }}/{% else %}{{ '/authors/' | relative_url }}{% endif %}" class="accent-bg w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-extrabold flex-shrink-0">{{ g.name | slice: 0 }}</a>
-      <a href="{% if aslug %}{{ '/authors/' | relative_url }}{{ aslug }}/{% else %}{{ '/authors/' | relative_url }}{% endif %}" class="flex-1 min-w-0">
+      <a href="{% if aslug %}{{ '/authors/' | relative_url }}{{ aslug | url_encode }}/{% else %}{{ '/authors/' | relative_url }}{% endif %}" class="accent-bg w-12 h-12 rounded-full flex items-center justify-center text-white text-xl font-extrabold flex-shrink-0">{{ g.name | slice: 0 }}</a>
+      <a href="{% if aslug %}{{ '/authors/' | relative_url }}{{ aslug | url_encode }}/{% else %}{{ '/authors/' | relative_url }}{% endif %}" class="flex-1 min-w-0">
         <span class="block font-bold leading-snug line-clamp-2 hover:text-emerald-700 dark:hover:text-emerald-400">{{ g.name }}</span>
         <span class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mt-0.5">{{ g.size }} <span data-bn="টি বই" data-en="books">টি বই</span></span>
       </a>
-      {% if aslug %}<button class="follow-btn border border-neutral-300 dark:border-neutral-600 font-bold rounded-lg px-3 py-1.5 text-xs flex-shrink-0" data-slug="{{ aslug }}" data-bn="+ ফলো" data-en="+ Follow">+ ফলো</button>{% endif %}
+      {% if aslug %}<button class="follow-btn border border-neutral-300 dark:border-neutral-600 font-bold rounded-lg px-3 py-1.5 text-xs flex-shrink-0" data-slug="{{ aslug | url_encode }}" data-bn="+ ফলো" data-en="+ Follow">+ ফলো</button>{% endif %}
     </div>
     {% endfor %}
   </div>
